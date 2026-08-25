@@ -1,8 +1,6 @@
 # Arquitectura y Lógica de Fusión
 
 > Página 2c de la sección **Solución Propuesta**. Ver también: [Selección de Sensores](02b-Seleccion-de-Sensores), [Esquemático ESP32](02d-Esquematico-ESP32), [Diagramas UML](02e-Diagramas-UML).
->
-> ⭐ Esta es la página con mayor peso relativo dentro del criterio de **diseño de ingeniería (60%)** — aquí se concentra la mayor parte de la diferenciación "aceptable vs. experto" del proyecto completo.
 
 ---
 
