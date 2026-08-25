@@ -1,0 +1,1 @@
+![alt](https://github.com/laurareyma/IoT/blob/main/Anexos/esquematico_esp32.png)
