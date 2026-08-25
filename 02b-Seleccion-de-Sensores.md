@@ -27,7 +27,7 @@ Cada sensor fue elegido para alimentar directamente una de las variables que ent
 El LDR es el punto más discutible del diseño y **debe presentarse ante el jurado como limitación conocida y compensada**, no como medición exacta:
 
 - Un LDR no mide radiación solar en W/m² como lo haría un piranómetro real — solo responde a intensidad lumínica relativa.
-- **Compensación de diseño:** se combina la lectura del LDR con la hora del día (vía RTC), de forma que el sistema puede contextualizar la lectura relativa dentro del ciclo solar esperado, en lugar de tratarla como un valor absoluto aislado.
+- **Compensación de diseño:** se combina la lectura del LDR con la hora del día (vía RTC), de forma que el sistema puede contextualizar la lectura relativa dentro del ciclo solar esperado, en lugar de tratarla como un valor absoluto aislado.----------
 
 > Este es exactamente el tipo de trade-off que la rúbrica de "diseño de ingeniería" premia cuando se reconoce y justifica explícitamente, en vez de presentarse sin comentario como si fuera una medición precisa.
 
