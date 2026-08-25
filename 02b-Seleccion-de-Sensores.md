@@ -16,8 +16,8 @@ Cada sensor fue elegido para alimentar directamente una de las variables que ent
 |---|---|---|
 | **Nivel de agua (primario)** | HC-SR04 (ultrasónico) | No invasivo, mide distancia a la superficie desde la boca del tanque. Económico, estándar en prototipado. |
 | **Temperatura y humedad** | DHT22 (o SHT31) | Insumo directo para el cálculo de evaporación potencial. |
-| **Presión atmosférica** | BME280 (preferido sobre BMP280) | Añade humedad → redundancia/verificación cruzada contra el DHT22. |
-| **Radiación solar (proxy)** | LDR + RTC | Alternativa de bajo costo a un piranómetro; se documenta como aproximación relativa, no medición absoluta en W/m². |
+| **Presión atmosférica** | BMP280  | Añade humedad → redundancia/verificación cruzada contra el DHT22. |
+| **Radiación solar (proxy)** | LDR  | Alternativa de bajo costo a un piranómetro; se documenta como aproximación relativa, no medición absoluta en W/m². |
 
 
 ---
