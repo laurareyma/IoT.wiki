@@ -41,13 +41,7 @@ El LDR está conectado a GPIO 34, dentro del rango **ADC1 (pines 32–39)**. Est
 
 > **Nota de coherencia con la restricción del reto:** en este diseño, WiFi/BLE permanecen apagados de todas formas (por la restricción de "sin redes de comunicación"), así que esta elección de pines no es estrictamente necesaria para el funcionamiento actual — pero es una decisión de diseño robusta de cara a futuro, en caso de que el proyecto evolucione hacia una versión con conectividad opcional para telemetría remota (fuera del alcance de este Challenge).
 
-### 3.3 Aislamiento eléctrico del relé
-
-El relé (que activa el buzzer) es **optoacoplado**, lo que aísla eléctricamente la etapa de alta corriente/12V del lado de lógica del ESP32 (3.3V/5V).
-
-> Esto protege al microcontrolador de picos de corriente o ruido eléctrico generados por la conmutación del buzzer/sirena — especialmente relevante en instalación de campo con condiciones eléctricas menos controladas que un laboratorio.
-
-### 3.4 Bus I2C compartido (BME280 + OLED)
+### 3.3 Bus I2C compartido (BME280 + OLED)
 
 Ambos módulos comparten el mismo bus I2C (GPIO 21/22). Esto es válido siempre que tengan **direcciones I2C distintas** — el caso por defecto en ambos módulos, así que no se requiere configuración adicional en la mayoría de los casos.
 
@@ -59,9 +53,8 @@ Lista de verificación antes de energizar el circuito por primera vez:
 
 - [ ] Divisor resistivo instalado correctamente en ECHO del HC-SR04
 - [ ] Pull-up de 10kΩ instalado en DATA del DHT22
-- [ ] Direcciones I2C de BME280 y OLED confirmadas como distintas
+- [ ] Direcciones I2C de BMP280 y DLC confirmadas como distintas
 - [ ] Resistencias de 220Ω instaladas en cada canal del LED RGB
-- [ ] Relé optoacoplado correctamente orientado (polaridad de control)
 - [ ] TP4056 y step-up probados de forma aislada antes de conectar al ESP32
 - [ ] Protección física adicional para el HC-SR04 instalada (ver riesgo de intemperie en [Arquitectura y Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion))
 
