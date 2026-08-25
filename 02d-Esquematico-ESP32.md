@@ -63,5 +63,4 @@ Lista de verificación antes de energizar el circuito por primera vez:
 ## Navegación
 
 - ⬅️ [Arquitectura y Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion)
-- ➡️ [Diagramas UML](02e-Diagramas-UML)
 - 🏠 [Home](Home)
