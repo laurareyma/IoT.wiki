@@ -54,7 +54,7 @@ Lista de verificación antes de energizar el circuito por primera vez:
 - [ ] Divisor resistivo instalado correctamente en ECHO del HC-SR04
 - [ ] Pull-up de 10kΩ instalado en DATA del DHT22
 - [ ] Direcciones I2C de BMP280 y DLC confirmadas como distintas
-- [ ] Resistencias de 220Ω instaladas en cada canal del LED RGB
+- [ ] Resistencias de 220Ω instaladas en cada canal del LED RGY
 - [ ] TP4056 y step-up probados de forma aislada antes de conectar al ESP32
 - [ ] Protección física adicional para el HC-SR04 instalada (ver riesgo de intemperie en [Arquitectura y Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion))
 
