@@ -47,13 +47,13 @@ El LDR es el punto más discutible del diseño y **debe presentarse ante el jura
 | Componente | Cantidad | Costo unitario estimado | Costo total estimado |
 |---|---|---|---|
 | ESP32 (dev board) | 1 | 32k | 32k |
-| HC-SR04 | 1 | [PENDIENTE] | [PENDIENTE] |
+| HC-SR04 | 1 | 10K | 10k |
 | DHT22 | 1 | 15k | 15k |
-| BMP280 | 1 | [PENDIENTE] | [PENDIENTE] |
-| LDR + resistencia divisora | 1 | [PENDIENTE] | [PENDIENTE] |
-| LCD 16×2 con módulo I²C | 1 | [PENDIENTE] | [PENDIENTE] |
+| BMP280 | 1 | 14K | 14K |
+| LDR + resistencia divisora | 1 | 12K | 12K |
+| LCD 16×2 con módulo I²C | 1 | 16K | 16K |
 | LEDs | 3 | 200 | 600 |
-| buzzer | 1 | [PENDIENTE] | [PENDIENTE] |
+| buzzer | 1 | 1,500K | 1,500K |
 | **Total** | | | **101,100** |
 
 ---
