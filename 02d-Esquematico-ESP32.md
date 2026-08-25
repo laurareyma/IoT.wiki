@@ -6,7 +6,7 @@
 
 ## 1. Diagrama visual
 
-📎 Esquemático completo (artifact SVG + tabla de pines): `esquematico_esp32.html` — ver [Anexos: Esquemáticos Completos](08b-Esquematicos-Completos)
+📎 Esquemático completo (artifact SVG + tabla de pines): `esquematico_esp32.html` — ver ![Anexos: Esquemáticos Completos](https://github.com/laurareyma/IoT/blob/main/Anexos/esquematico_esp32.png)
 ---
 
 ## 2. Tabla completa de pines
