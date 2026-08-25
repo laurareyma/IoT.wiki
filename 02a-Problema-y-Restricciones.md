@@ -52,7 +52,7 @@ No basta con un nivel bajo instantáneo — puede ser normal en época seca. Se 
 | Categoría | Restricción específica |
 |---|---|
 | **Técnica** | ESP32 (no Raspberry Pi); operación 100% standalone, sin WiFi/BLE/LoRa activos para la alerta; autonomía mínima de varios días. |
-| **Económica** | Presupuesto bajo (sensores tipo YF-S201, DHT22, BMP280, LDR — pocos dólares c/u). |
+| **Económica** | Presupuesto bajo (sensores tipo DHT22, BMP280, LDR — pocos dólares c/u). |
 | **Regulatoria** | Instalación sobre cuerpo de agua natural puede requerir permiso CAR; prototipo de curso simula el punto (tanque/reservorio controlado). |
 | **Espacio** | Nodo compacto, resistente a intemperie (IP54+ deseable), montable sin obra civil. |
 | **Escalabilidad** | Umbrales configurables (no hardcodeados) para replicar el nodo en múltiples puntos. |
@@ -64,7 +64,7 @@ No basta con un nivel bajo instantáneo — puede ser normal en época seca. Se 
 | Restricción del enunciado | Cómo se cumple en este diseño |
 |---|---|
 | Microcontrolador ESP32/Arduino/Intel Galileo (no Raspberry Pi) | ESP32 — ver justificación completa en [Esquemático ESP32](02d-Esquematico-ESP32) |
-| Alerta in situ sin redes de comunicación | WiFi/BLE del ESP32 presentes en el chip pero **no usados** para la función de alerta; notificación 100% local vía OLED + LED semáforo + buzzer/relé |
+| Alerta in situ sin redes de comunicación | WiFi/BLE del ESP32 presentes en el chip pero **no usados** para la función de alerta; notificación 100% local vía LCD + LED semáforo + buzzer |
 
 ---
 
