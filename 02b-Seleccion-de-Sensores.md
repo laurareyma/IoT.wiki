@@ -54,7 +54,7 @@ El LDR es el punto más discutible del diseño y **debe presentarse ante el jura
 | LCD 16×2 con módulo I²C | 1 | [PENDIENTE] | [PENDIENTE] |
 | LEDs | 3 | 200 | 600 |
 | buzzer | 1 | [PENDIENTE] | [PENDIENTE] |
-| **Total** | | | **[PENDIENTE]** |
+| **Total** | | | **101,100** |
 
 ---
 
