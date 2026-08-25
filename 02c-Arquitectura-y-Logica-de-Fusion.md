@@ -32,7 +32,7 @@ riesgo = w1·(1 − nivel_normalizado) + w2·tasa_descenso_nivel + w3·índice_e
 |---|---|
 | `nivel_normalizado` | Nivel de agua actual, normalizado (probablemente 0–1) respecto a la capacidad del reservorio/tanque |
 | `tasa_descenso_nivel` | Velocidad de caída del nivel en una ventana de tiempo — es lo que permite distinguir descenso normal de descenso anómalo |
-| `índice_evaporación_potencial` | Forma simplificada de Penman o proxy Hargreaves, calculada a partir de temperatura + humedad + radiación estimada (LDR + RTC) |
+| `índice_evaporación_potencial` | Forma simplificada de Penman o proxy Hargreaves, calculada a partir de temperatura + humedad + radiación estimada (LDR) |
 | `w1, w2, w3` | Pesos de ponderación de cada componente |
 
 ### Condición de disparo de alerta
@@ -49,9 +49,9 @@ Toda la decisión y ejecución de la alerta ocurre **localmente en el ESP32**, s
 
 | Canal | Componente | Función |
 |---|---|---|
-| Visual (datos) | OLED/LCD I2C | Muestra nivel, temperatura, humedad, y estado (verde/amarillo/rojo) |
+| Visual (datos) | LCD I2C | Muestra nivel, temperatura, humedad, y estado (verde/amarillo/rojo) |
 | Visual (estado) | LED RGB | Semáforo de estado — codificación rápida visible a distancia |
-| Sonora/física | Buzzer o sirena vía relé | Alerta audible cuando el riesgo sostenido supera el umbral |
+| Sonora/física | Buzzer | Alerta audible cuando el riesgo sostenido supera el umbral |
 
 Ver tabla completa de pines y notas de aislamiento eléctrico en [Esquemático ESP32](02d-Esquematico-ESP32).
 
@@ -96,7 +96,7 @@ Distingue dos causas de escasez que un sistema más simple confundiría:
 
 Flujo completo del sistema:
 
-**Sensado** (HC-SR04, DHT22, BME280, LDR, YF-S201 opcional) → **Adquisición/ADC** (lectura periódica + buffer circular de ventana móvil) → **Lógica de fusión** (cálculo de nivel normalizado, tasa de descenso, índice de evaporación → score de riesgo ponderado) → **Decisión de alerta** (¿riesgo > umbral sostenido?) → **Actuación in situ** (OLED + LED semáforo + buzzer/relé)
+**Sensado** (HC-SR04, DHT22, BMP280, LDR) → **Adquisición/ADC** (lectura periódica + buffer circular de ventana móvil) → **Lógica de fusión** (cálculo de nivel normalizado, tasa de descenso, índice de evaporación → score de riesgo ponderado) → **Decisión de alerta** (¿riesgo > umbral sostenido?) → **Actuación in situ** (LDC + LED semáforo + buzzer)
 
 Bloque transversal de **gestión de energía** (panel solar + LiPo + deep-sleep) controla el ciclo de todo el sistema.
 
