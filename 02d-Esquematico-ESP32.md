@@ -18,13 +18,10 @@
 | DHT22 | DATA | GPIO 4 | Digital 1-Wire | Pull-up 10kΩ a 3.3V |
 | BME280 | SDA/SCL | GPIO 21/22 | I2C | Dirección típica 0x76 |
 | LDR | Divisor | GPIO 34 (ADC) | Analógica | Pin ADC1, no interfiere con WiFi apagado |
-| YF-S201 (opc.) | Señal | GPIO 27 | Digital (interrupción) | ~450 pulsos/L |
-| OLED SSD1306 | SDA/SCL | GPIO 21/22 | I2C | Bus compartido con BME280 |
-| LED RGB | R/G/B | GPIO 25/26/33 | Digital OUT | Resistencias 220Ω por canal |
-| Relé + Buzzer | IN | GPIO 32 | Digital OUT | Relé optoacoplado, aísla 12V |
-| Panel solar + LiPo | VOUT | VIN / 5V | Alimentación | TP4056 + step-up a 5V |
+| LCD 16×2 I²C | SDA/SCL | GPIO 21/22 | I2C | Bus compartido con BMP280 |
+| LED RGY | R/G/Y | GPIO 25/26/33 | Digital OUT | Resistencias 220Ω por canal |
+| Buzzer | IN | GPIO 32 | Digital OUT | GPIO controla la base del 2N2222A mediante 1 kΩ |
 
-⚠️ **Nota sobre YF-S201:** este módulo depende de la decisión pendiente en [Selección de Sensores](02b-Seleccion-de-Sensores) sobre si el prototipo final incluye medición de caudal. Si se descarta, el GPIO 27 queda libre y esta fila puede eliminarse de la tabla final.
 
 ---
 
