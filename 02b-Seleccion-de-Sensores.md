@@ -37,7 +37,7 @@ El LDR es el punto más discutible del diseño y **debe presentarse ante el jura
 
 | Alternativa descartada | Alternativa elegida | Razón |
 |---|---|---|
-| Piranómetro real | LDR + RTC | Costo — un piranómetro es significativamente más caro y no se justifica para un prototipo de bajo costo replicable |
+| Piranómetro real | LDR  | Costo — un piranómetro es significativamente más caro y no se justifica para un prototipo de bajo costo replicable |
 | BME280 | BMP280 | El BMP280 añade sensor de humedad, permitiendo verificación cruzada contra el DHT22 (redundancia de una variable crítica para el índice de evaporación) |
 
 ---
