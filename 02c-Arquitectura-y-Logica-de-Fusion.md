@@ -37,8 +37,6 @@ riesgo = w1·(1 − nivel_normalizado) + w2·tasa_descenso_nivel + w3·índice_e
 | `índice_evaporación_potencial` | Forma simplificada de Penman o proxy Hargreaves, calculada a partir de temperatura + humedad + radiación estimada (LDR + RTC) |
 | `w1, w2, w3` | Pesos de ponderación de cada componente |
 
-⚠️ **[PENDIENTE: valores numéricos de w1, w2, w3]** — no están definidos en el planteamiento actual. Esto normalmente se calibra empíricamente durante las pruebas (ver [Configuración Experimental](03-Configuracion-Experimental)), no se define a priori. **No inventar estos valores antes de tener datos de calibración reales.**
-
 ### Condición de disparo de alerta
 
 > La alerta se dispara si `riesgo > umbral` **sostenido** en una ventana de tiempo — no por un pico instantáneo.
