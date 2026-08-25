@@ -46,16 +46,14 @@ El LDR es el punto más discutible del diseño y **debe presentarse ante el jura
 
 | Componente | Cantidad | Costo unitario estimado | Costo total estimado |
 |---|---|---|---|
-| ESP32 (dev board) | 1 | [PENDIENTE] | [PENDIENTE] |
+| ESP32 (dev board) | 1 | 32k | 32k |
 | HC-SR04 | 1 | [PENDIENTE] | [PENDIENTE] |
-| DHT22 | 1 | [PENDIENTE] | [PENDIENTE] |
-| BME280 | 1 | [PENDIENTE] | [PENDIENTE] |
+| DHT22 | 1 | 15k | 15k |
+| BMP280 | 1 | [PENDIENTE] | [PENDIENTE] |
 | LDR + resistencia divisora | 1 | [PENDIENTE] | [PENDIENTE] |
-| YF-S201 (si aplica) | 1 | [PENDIENTE] | [PENDIENTE] |
-| OLED SSD1306 | 1 | [PENDIENTE] | [PENDIENTE] |
-| LED RGB | 1 | [PENDIENTE] | [PENDIENTE] |
-| Relé + buzzer | 1 | [PENDIENTE] | [PENDIENTE] |
-| Panel solar + LiPo + TP4056 + step-up | 1 set | [PENDIENTE] | [PENDIENTE] |
+| LCD 16×2 con módulo I²C | 1 | [PENDIENTE] | [PENDIENTE] |
+| LEDs | 3 | 200 | 600 |
+| buzzer | 1 | [PENDIENTE] | [PENDIENTE] |
 | **Total** | | | **[PENDIENTE]** |
 
 ---
