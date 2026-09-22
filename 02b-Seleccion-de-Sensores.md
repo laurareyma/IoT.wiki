@@ -4,57 +4,69 @@
 
 ---
 
-## 1. Criterio de selección
+## 1. Criterios de selección
 
-Cada sensor fue elegido para alimentar directamente una de las variables que entran en el **score de riesgo ponderado** (ver [Arquitectura y Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion)): nivel de agua, tasa de descenso, e índice de evaporación potencial (temperatura + humedad + radiación).
-
----
-
-## 2. Tabla de sensores seleccionados
-
-| Variable | Sensor | Justificación |
+| # | Criterio | Por qué |
 |---|---|---|
-| **Nivel de agua (primario)** | HC-SR04 (ultrasónico) | No invasivo, mide distancia a la superficie desde la boca del tanque. Económico, estándar en prototipado. |
-| **Temperatura y humedad** | DHT22 (o SHT31) | Insumo directo para el cálculo de evaporación potencial. |
-| **Presión atmosférica** | BMP280  | Añade humedad → redundancia/verificación cruzada contra el DHT22. |
-| **Radiación solar (proxy)** | LDR  | Alternativa de bajo costo a un piranómetro; se documenta como aproximación relativa, no medición absoluta en W/m². |
-
-
----
-
-## 3. Nota de rigor — limitación conocida del LDR
-
-El LDR es el punto más discutible del diseño y **debe presentarse ante el jurado como limitación conocida y compensada**, no como medición exacta:
-
-- Un LDR no mide radiación solar en W/m² como lo haría un piranómetro real — solo responde a intensidad lumínica relativa.
-- **Compensación de diseño:** se combina la lectura del LDR con la hora del día (vía RTC), de forma que el sistema puede contextualizar la lectura relativa dentro del ciclo solar esperado, en lugar de tratarla como un valor absoluto aislado.----------
-
-> Este es exactamente el tipo de trade-off que la rúbrica de "diseño de ingeniería" premia cuando se reconoce y justifica explícitamente, en vez de presentarse sin comentario como si fuera una medición precisa.
+| 1 | Cada sensor alimenta una variable de la lógica de fusión o un requisito mínimo del enunciado | Evita componentes sin función en la alerta |
+| 2 | Interfaz compatible con el ESP32 a 3.3 V (I²C, digital o ADC) | Reduce componentes de adaptación |
+| 3 | Bajo costo y disponible en tiendas locales | Restricción económica y temporal |
+| 4 | Precisión suficiente para distinguir un descenso normal de uno peligroso | Un error de nivel mayor que la tasa de descenso esperada haría inútil la alerta |
+| 5 | Librería Arduino mantenida | Reduce el tiempo de desarrollo |
 
 ---
 
-## 4. Trade-off costo vs. precisión (síntesis)
+## 2. Sensores seleccionados
 
-| Alternativa descartada | Alternativa elegida | Razón |
+| Variable | Sensor | Interfaz | Rango y precisión (hoja de datos) | Uso en el sistema |
+|---|---|---|---|---|
+| Nivel de agua | HC-SR04 (ultrasónico) [9] | Digital (TRIG/ECHO) | 2–400 cm, resolución 3 mm | Nivel normalizado y tasa de descenso |
+| Temperatura y humedad relativa | DHT22 / AM2302 [7] | Digital, bus de un hilo propietario | −40 a 80 °C (±0.5 °C); 0–100 %HR (±2 %HR, máx. ±5 %HR) | Índice de evaporación potencial |
+| Presión atmosférica | BMP280 [8] | I²C (0x76) | 300–1100 hPa (±1 hPa absoluta) | Monitoreo y tablero (ver [por qué no entra en la fusión](02c-Arquitectura-y-Logica-de-Fusion#34-por-qué-la-presión-no-entra-en-la-fórmula)) |
+| Radiación solar (proxy) | LDR + resistencia en divisor | ADC1 (GPIO 34) | 0–4095 cuentas, valor relativo | Índice de evaporación potencial |
+
+El HC-SR04 mide la distancia desde la tapa hasta la superficie del agua sin tocarla. El nivel se calcula como `altura del tanque − distancia medida`.
+
+---
+
+## 3. Limitación conocida del LDR
+
+El LDR **no mide radiación solar en W/m²** como un piranómetro: solo responde a la intensidad de luz relativa, y su curva depende de la resistencia del divisor y de la temperatura. Por eso:
+
+- Se usa como **proxy relativo** normalizado entre 0 y 1 (`lecturaLDR / 4095`), no como valor absoluto.
+- Tiene el peso más bajo dentro del índice de evaporación y ese índice tiene el peso más bajo del riesgo (ver [Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion#3-lógica-de-fusión)).
+- Para una versión de campo se propone un piranómetro o un sensor de irradiancia calibrado (trabajo futuro).
+
+---
+
+## 4. Alternativas descartadas
+
+| Alternativa descartada | Elegida | Razón |
 |---|---|---|
-| Piranómetro real | LDR  | Costo — un piranómetro es significativamente más caro y no se justifica para un prototipo de bajo costo replicable |
-| BME280 | BMP280 | El BMP280 añade sensor de humedad, permitiendo verificación cruzada contra el DHT22 (redundancia de una variable crítica para el índice de evaporación) |
+| Piranómetro | LDR | Un piranómetro cuesta mucho más que el resto del nodo; para el prototipo basta una medida relativa |
+| BME280 (presión + humedad + temperatura) | BMP280 (presión + temperatura) | La humedad ya la mide el DHT22; el BMP280 es más barato y más fácil de conseguir |
+| Sensor de nivel sumergible (presión hidrostática) | HC-SR04 | No toca el agua (no se ensucia ni se corroe) y cuesta menos; a cambio es sensible a la condensación (ver riesgos en [02c](02c-Arquitectura-y-Logica-de-Fusion#6-riesgos-y-trade-offs)) |
+| Caudalímetro YF-S201 | Solo nivel | El enunciado pide nivel **y/o** caudal; el nivel responde directamente a "cuánta agua queda" en un tanque o reservorio |
 
 ---
 
 ## 5. Lista de materiales y costos
 
-| Componente | Cantidad | Costo unitario estimado | Costo total estimado |
+Precios de referencia en pesos colombianos (COP), septiembre de 2026.
+
+| Componente | Cantidad | Costo unitario (COP) | Costo total (COP) |
 |---|---|---|---|
-| ESP32 (dev board) | 1 | 32k | 32k |
-| HC-SR04 | 1 | 10K | 10k |
-| DHT22 | 1 | 15k | 15k |
-| BMP280 | 1 | 14K | 14K |
-| LDR + resistencia divisora | 1 | 12K | 12K |
-| LCD 16×2 con módulo I²C | 1 | 16K | 16K |
-| LEDs | 3 | 200 | 600 |
-| buzzer | 1 | 1,500K | 1,500K |
-| **Total** | | | **101,100** |
+| ESP32 DevKit | 1 | 32.000 | 32.000 |
+| HC-SR04 | 1 | 10.000 | 10.000 |
+| DHT22 | 1 | 15.000 | 15.000 |
+| BMP280 | 1 | 14.000 | 14.000 |
+| LDR + resistencia del divisor | 1 | 12.000 | 12.000 |
+| LCD 16×2 con módulo I²C | 1 | 16.000 | 16.000 |
+| LEDs (verde, ámbar, rojo) | 3 | 200 | 600 |
+| Buzzer | 1 | 1.500 | 1.500 |
+| **Total sensores y actuadores** | | | **101.100** |
+
+[PENDIENTE: agregar resistencias (220 Ω, 1 kΩ, 2 kΩ, 10 kΩ), transistor 2N2222A, protoboard, cables, fuente de 5 V y carcasa, con su precio real]
 
 ---
 

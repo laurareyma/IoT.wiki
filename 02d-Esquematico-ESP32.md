@@ -4,63 +4,76 @@
 
 ---
 
-## 1. Diagrama visual
+## 1. Esquemático
 
-📎 Esquemático completo (artifact SVG + tabla de pines): `esquematico_esp32.html` — ver ![Anexos: Esquemáticos Completos](https://github.com/laurareyma/IoT/blob/main/Anexos/esquematico_esp32.png)
+[PENDIENTE: insertar aquí el esquemático de circuito (KiCad, Fritzing o Wokwi) con componentes, resistencias y pines, que coincida con la tabla de la sección 2. La imagen `esquematico_esp32.png` del Challenge 1 no sirve: es un diagrama de bloques y muestra OLED, BME280, LED RGB, relé de 12 V, panel solar y YF-S201, que ya no forman parte del diseño]
+
 ---
 
-## 2. Tabla completa de pines
+## 2. Tabla de conexiones
 
-| Módulo | Pin módulo | Pin ESP32 | Tipo de señal | Nota |
+| Módulo | Pin del módulo | Pin ESP32 | Tipo de señal | Componentes y notas |
 |---|---|---|---|---|
-| HC-SR04 | TRIG | GPIO 5 | Digital OUT | Pulso de disparo 10µs |
-| HC-SR04 | ECHO | GPIO 18 | Digital IN | **Requiere divisor resistivo** (echo es 5V) |
-| DHT22 | DATA | GPIO 4 | Digital 1-Wire | Pull-up 10kΩ a 3.3V |
-| BME280 | SDA/SCL | GPIO 21/22 | I2C | Dirección típica 0x76 |
-| LDR | Divisor | GPIO 34 (ADC) | Analógica | Pin ADC1, no interfiere con WiFi apagado |
-| LCD 16×2 I²C | SDA/SCL | GPIO 21/22 | I2C | Bus compartido con BMP280 |
-| LED RGY | R/G/Y | GPIO 25/26/33 | Digital OUT | Resistencias 220Ω por canal |
-| Buzzer | IN | GPIO 32 | Digital OUT | GPIO controla la base del 2N2222A mediante 1 kΩ |
-
-
----
-
-## 3. Notas críticas de diseño
-
-Estas son las decisiones de ingeniería no obvias detrás de la tabla de pines — es lo que el jurado suele preguntar cuando ve un esquemático ("¿por qué ese pin y no otro?"):
-
-### 3.1 Protección del ECHO en HC-SR04
-
-El pin ECHO del HC-SR04 trabaja a 5V, pero las entradas GPIO del ESP32 son de 3.3V. Se requiere un **divisor resistivo (1kΩ/2kΩ)** entre ECHO y el GPIO 18 para evitar dañar el microcontrolador.
-
-> Sin este divisor, el pin de entrada del ESP32 quedaría expuesto a un voltaje fuera de su rango tolerado — este es un punto de falla físico real, no solo teórico, si se arma el circuito sin la protección.
-
-### 3.2 Elección de pines ADC1 (32–39)
-
-El LDR está conectado a GPIO 34, dentro del rango **ADC1 (pines 32–39)**. Esto se eligió específicamente porque los pines ADC1 siguen funcionando aunque WiFi/BLE estén activos — a diferencia de los pines ADC2, que el ESP32 comparte internamente con el radio WiFi y dejan de ser confiables cuando este está encendido.
-
-> **Nota de coherencia con la restricción del reto:** en este diseño, WiFi/BLE permanecen apagados de todas formas (por la restricción de "sin redes de comunicación"), así que esta elección de pines no es estrictamente necesaria para el funcionamiento actual — pero es una decisión de diseño robusta de cara a futuro, en caso de que el proyecto evolucione hacia una versión con conectividad opcional para telemetría remota (fuera del alcance de este Challenge).
-
-### 3.3 Bus I2C compartido (BME280 + OLED)
-
-Ambos módulos comparten el mismo bus I2C (GPIO 21/22). Esto es válido siempre que tengan **direcciones I2C distintas** — el caso por defecto en ambos módulos, así que no se requiere configuración adicional en la mayoría de los casos.
+| HC-SR04 | VCC / GND | 5 V (VIN) / GND | Alimentación | Funciona a 5 V |
+| HC-SR04 | TRIG | GPIO 5 | Digital OUT | Pulso de disparo de 10 µs |
+| HC-SR04 | ECHO | GPIO 18 | Digital IN | **Divisor 1 kΩ / 2 kΩ** (5 V → 3.3 V) |
+| DHT22 | DATA | GPIO 4 | Digital, un hilo | Pull-up de 10 kΩ a 3.3 V |
+| BMP280 | SDA / SCL | GPIO 21 / 22 | I²C | Dirección 0x76; alimentado a 3.3 V |
+| LCD 16×2 (módulo PCF8574) | SDA / SCL | GPIO 21 / 22 | I²C | Dirección 0x27; comparte bus con el BMP280 |
+| LDR | Nodo del divisor | GPIO 34 | Analógica (ADC1) | Divisor con resistencia fija de 10 kΩ a 3.3 V |
+| LED verde | Ánodo | GPIO 26 | Digital OUT | 220 Ω en serie |
+| LED ámbar | Ánodo | GPIO 33 | Digital OUT | 220 Ω en serie |
+| LED rojo | Ánodo | GPIO 25 | Digital OUT | 220 Ω en serie |
+| Buzzer | Base del 2N2222A | GPIO 32 | Digital OUT | 1 kΩ a la base; el transistor conmuta el buzzer a 5 V |
+| ESP32 | USB | — | Alimentación | 5 V desde fuente o computador |
 
 ---
 
-## 4. Checklist de armado físico (previo a pruebas)
+## 3. Decisiones de diseño
 
-Lista de verificación antes de energizar el circuito por primera vez:
+### 3.1 Protección del ECHO del HC-SR04
 
-- [ ] Divisor resistivo instalado correctamente en ECHO del HC-SR04
-- [ ] Pull-up de 10kΩ instalado en DATA del DHT22
-- [ ] Direcciones I2C de BMP280 y DLC confirmadas como distintas
-- [ ] Resistencias de 220Ω instaladas en cada canal del LED RGY
-- [ ] TP4056 y step-up probados de forma aislada antes de conectar al ESP32
-- [ ] Protección física adicional para el HC-SR04 instalada (ver riesgo de intemperie en [Arquitectura y Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion))
+El pin ECHO entrega 5 V y las entradas del ESP32 trabajan a 3.3 V, sin tolerancia oficial a 5 V [6]. El divisor de 1 kΩ y 2 kΩ baja la señal a:
+
+```
+V = 5 V · 2 kΩ / (1 kΩ + 2 kΩ) = 3.33 V
+```
+
+Sin el divisor, la entrada del ESP32 quedaría expuesta a un voltaje fuera de su rango y podría dañarse.
+
+### 3.2 LDR en un pin del ADC1
+
+El ESP32 tiene dos convertidores. El **ADC2 no se puede usar mientras el Wi-Fi está activo**, porque el controlador de radio lo ocupa [14]. Como el nodo ahora mantiene el Wi-Fi encendido para el tablero, el LDR **debe** ir en un pin del ADC1 (GPIO 32–39). Se usa el GPIO 34, que además es solo de entrada y no tiene otra función en el diseño.
+
+### 3.3 Bus I²C compartido (BMP280 + LCD)
+
+Ambos módulos comparten GPIO 21 (SDA) y 22 (SCL), lo cual es válido porque tienen direcciones distintas (0x76 y 0x27) [13]. El bus trabaja en modo estándar (100 kHz).
+
+> **Atención:** los módulos PCF8574 del LCD suelen traer resistencias pull-up a su propio VCC. Si el LCD se alimenta a 5 V, las líneas SDA/SCL quedan a 5 V y entran así al ESP32. Hay tres soluciones: quitar esas pull-ups y dejar solo las de 3.3 V, usar un conversor de nivel, o alimentar el módulo a 3.3 V si el contraste del LCD lo permite. [PENDIENTE: indicar cuál se usó en el prototipo]
+
+### 3.4 Buzzer con transistor
+
+Un GPIO del ESP32 entrega como máximo unos 40 mA a 3.3 V [6]. El 2N2222A permite alimentar el buzzer desde 5 V sin cargar el pin. La resistencia de 1 kΩ limita la corriente de base a unos 2.6 mA, suficiente para saturar el transistor con la corriente del buzzer.
+
+> En el firmware del Challenge 1 (`reto1.ino`) el pin se llamaba `PIN_RELAY_BUZZ`, pero el circuito usa un transistor y no un relé. En el firmware actual se llama `PIN_BUZZER`. El firmware asume un **buzzer activo** (suena con nivel alto); si fuera pasivo habría que generar el tono con `tone()`.
+
+---
+
+## 4. Checklist de armado (antes de energizar)
+
+- [ ] Divisor 1 kΩ / 2 kΩ instalado en el ECHO del HC-SR04
+- [ ] Pull-up de 10 kΩ en el DATA del DHT22
+- [ ] Escaneo I²C: aparecen 0x27 (LCD) y 0x76 (BMP280). Si las direcciones son otras, cambiar `LCD_ADDR` y `BMP280_ADDR` en `config.h`
+- [ ] SDA/SCL no superan 3.3 V con el LCD conectado (medir con multímetro)
+- [ ] Resistencia de 220 Ω en serie con cada LED
+- [ ] Resistencia de 1 kΩ en la base del 2N2222A; buzzer entre 5 V y el colector
+- [ ] LDR conectado al GPIO 34 (ADC1), no a un pin del ADC2
+- [ ] GND común entre todos los módulos
 
 ---
 
 ## Navegación
 
 - ⬅️ [Arquitectura y Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion)
+- ➡️ [Tablero Web y Seguridad](02e-Tablero-Web-y-Seguridad)
 - 🏠 [Home](Home)
