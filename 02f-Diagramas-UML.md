@@ -252,5 +252,5 @@ flowchart TD
 ## Navegación
 
 - ⬅️ [Tablero Web y Seguridad](02e-Tablero-Web-y-Seguridad)
-- ➡️ [Configuración Experimental](03-Configuracion-Experimental)
+- ➡️ [Estándares y Criterios de Diseño](02g-Estandares-y-Criterios-de-Diseno)
 - 🏠 [Home](Home)

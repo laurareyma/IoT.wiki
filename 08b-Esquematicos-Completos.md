@@ -29,4 +29,5 @@ El diagrama de conexión de la primera entrega se conserva como registro de la e
 ## Navegación
 
 - ⬅️ [Anexos](08a-Anexos)
+- ➡️ [Equipo: Roles y Contribuciones](09-Equipo-Roles-y-Contribuciones)
 - 🏠 [Home](Home)

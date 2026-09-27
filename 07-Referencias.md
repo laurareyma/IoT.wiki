@@ -30,7 +30,25 @@
 
 [14] Espressif Systems, "Analog to Digital Converter (ADC) Oneshot Mode Driver," *ESP-IDF Programming Guide (ESP32)*. [En línea]. Disponible: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/adc_oneshot.html
 
-[PENDIENTE: la rúbrica pide que la mayoría de las referencias sean de los últimos 5 años (2021–2026). Hoy solo [1]–[4], [13] y los manuales en línea cumplen. Agregar artículos recientes, por ejemplo de IEEE Xplore o ScienceDirect, sobre monitoreo IoT de nivel de agua o de sequía, servidores web embebidos en ESP32 y FreeRTOS en sistemas de medición, y citarlos en las páginas donde se usen]
+[15] *IEEE Standard for Information Technology — Telecommunications and Information Exchange between Systems — Local and Metropolitan Area Networks — Specific Requirements — Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications*, IEEE Std 802.11-2020, 2021.
+
+[16] R. Fielding, M. Nottingham y J. Reschke, "HTTP Semantics," IETF, RFC 9110, jun. 2022.
+
+[17] R. Shekh-Yusef, D. Ahrens y S. Bremer, "HTTP Digest Access Authentication," IETF, RFC 7616, sep. 2015.
+
+[18] WHATWG, "Server-sent events," en *HTML Living Standard*. [En línea]. Disponible: https://html.spec.whatwg.org/multipage/server-sent-events.html
+
+[19] T. Bray, Ed., "The JavaScript Object Notation (JSON) Data Interchange Format," IETF, RFC 8259, dic. 2017.
+
+[20] *Internet of Things (IoT) — Reference architecture*, ISO/IEC 30141:2024, International Organization for Standardization, Ginebra, Suiza, 2024.
+
+[21] Object Management Group, "OMG Unified Modeling Language (OMG UML), Version 2.5.1," dic. 2017.
+
+[22] S. Cheshire y M. Krochmal, "Multicast DNS," IETF, RFC 6762, feb. 2013.
+
+[23] *Systems and software engineering — Life cycle processes — Requirements engineering*, ISO/IEC/IEEE 29148:2018, 2018.
+
+[PENDIENTE: la rúbrica pide que la mayoría de las referencias sean de los últimos 5 años (2021–2026). Hoy cumplen [1]–[4], [13], [15], [16], [20] y los manuales en línea. Agregar artículos recientes, por ejemplo de IEEE Xplore o ScienceDirect, sobre monitoreo IoT de nivel de agua o de sequía, servidores web embebidos en ESP32 y FreeRTOS en sistemas de medición, y citarlos en las páginas donde se usen]
 
 ---
 
