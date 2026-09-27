@@ -26,8 +26,6 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden:
 | 3 | "empecemos por los borradores" |
 | 4 | "primero la correccion de las paginas existentes" |
 | 5 | "sigamos con el firmware" |
-| 6 | "Si continua con eso" |
-| 7 | "si sigue" |
 | … | [PENDIENTE: agregar las instrucciones posteriores, si las hay] |
 
 ---
