@@ -33,13 +33,12 @@ El nodo propuesto llena ese vacío: es de bajo costo, se instala sin obra civil,
 | Concepto | Costo (COP) | Fuente |
 |---|---|---|
 | Sensores y actuadores | 101.100 | [Lista de materiales](02b-Seleccion-de-Sensores#5-lista-de-materiales-y-costos) |
-| Componentes pasivos, transistor, protoboard o PCB, cables | [PENDIENTE] | Completar en 02b |
-| Fuente de 5 V | [PENDIENTE] | Completar en 02b |
+| Componentes pasivos, transistor, protoboard o PCB, cables | [PENDIENTE] | |
+| Fuente de 5 V | [PENDIENTE] |  |
 | Carcasa IP54 | [PENDIENTE] | Cotizar |
 | **Costo directo de hardware** | **[PENDIENTE]** | |
 
-El precio de venta debe cubrir el hardware, el ensamble y pruebas, la instalación con capacitación y un margen. [PENDIENTE: definir el precio con cotizaciones reales]
-
+El precio de venta debe cubrir el hardware, el ensamble y pruebas, la instalación con capacitación y un margen.
 ---
 
 ## 4. Comparación con alternativas
