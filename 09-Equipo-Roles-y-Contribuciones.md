@@ -8,8 +8,8 @@
 
 | Integrante | Rol | Responsabilidades del rol |
 |---|---|---|
-| Laura Vanesa Reyes Martínez | [PENDIENTE] | [PENDIENTE] |
-| Ana María Cordero Escobar | [PENDIENTE] | [PENDIENTE] |
+| Laura Vanesa Reyes Martínez | Diseño y documentación | Definir restricciones, sensores, lógica de fusión, esquemático y diagramas UML; redactar y mantener la wiki |
+| Ana María Cordero Escobar | Implementación y pruebas | Montar el hardware, cargar y ajustar el firmware, y ejecutar y registrar el protocolo de pruebas |
 
 ---
 

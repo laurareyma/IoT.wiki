@@ -4,7 +4,7 @@ Ante la crisis hídrica agravada por el Fenómeno de El Niño 2026 en Sabana Cen
 
 ## 🎥 Videos
 
-- **Challenge 2 — validación del prototipo:** [PENDIENTE: enlace al video de máximo 5 minutos]
+- **Challenge 2 — validación del prototipo:** [Video de validación — Corte 2](https://youtu.be/eUURwKq-KeM)
 - Challenge 1: [Video del proyecto — Corte 1](https://youtu.be/0chmTnOnVls)
 
 ## 🎯 Acceso rápido
@@ -40,8 +40,8 @@ Ante la crisis hídrica agravada por el Fenómeno de El Niño 2026 en Sabana Cen
 
 | Integrante | Rol |
 |---|---|
-| Laura Vanesa Reyes Martínez | [PENDIENTE] |
-| Ana María Cordero Escobar | [PENDIENTE] |
+| Laura Vanesa Reyes Martínez | Diseño y documentación |
+| Ana María Cordero Escobar | Implementación y pruebas |
 
 Actividades y contribuciones detalladas en [Equipo: roles y contribuciones](09-Equipo-Roles-y-Contribuciones).
 
