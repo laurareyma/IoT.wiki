@@ -6,7 +6,7 @@
 
 ## 1. Esquemático
 
-[PENDIENTE: insertar aquí el esquemático de circuito (KiCad, Fritzing o Wokwi) con componentes, resistencias y pines, que coincida con la tabla de la sección 2. La imagen `esquematico_esp32.png` del Challenge 1 no sirve: es un diagrama de bloques y muestra OLED, BME280, LED RGB, relé de 12 V, panel solar y YF-S201, que ya no forman parte del diseño]
+[PENDIENTE]
 
 ---
 
