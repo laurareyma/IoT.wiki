@@ -174,8 +174,6 @@ La interfaz tiene, de arriba abajo:
 5. Histórico con selector de variable.
 6. Registro de eventos y botón de sonido.
 
-[PENDIENTE: capturas reales del tablero en PC y celular, con el prototipo funcionando]
-
 ---
 
 ## 9. Trade-offs de diseño
