@@ -10,7 +10,6 @@
 |---|---|---|---|---|
 | Claude Code (asistente en terminal) | Anthropic | Claude Opus 5.5 | Leyó los archivos del proyecto (wiki, firmware del Challenge 1, rúbrica, enunciado, artículo de referencia), propuso cambios, redactó páginas, escribió el firmware y ejecutó verificaciones en el computador del equipo | 22/09/2026 |
 | Claude Code (segunda sesión) | Anthropic | Claude Opus 5.5 | Revisó la coherencia entre la wiki y el firmware, ejecutó las pruebas unitarias, preparó la guía y la lista de chequeo del protocolo de pruebas, subió el firmware al repositorio, hizo la presentación y el guion del video, y corrigió la wiki | 28/09/2026 |
-| [PENDIENTE: otras IA usadas en el Challenge 1 o en el 2, por ejemplo para la redacción inicial de la wiki o las pautas de diseño] | | | | |
 
 ---
 
