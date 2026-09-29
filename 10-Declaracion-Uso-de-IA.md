@@ -9,6 +9,7 @@
 | Herramienta | Proveedor | Modelo | Forma de uso | Fecha |
 |---|---|---|---|---|
 | Claude Code (asistente en terminal) | Anthropic | Claude Opus 5.5 | Leyó los archivos del proyecto (wiki, firmware del Challenge 1, rúbrica, enunciado, artículo de referencia), propuso cambios, redactó páginas, escribió el firmware y ejecutó verificaciones en el computador del equipo | 22/09/2026 |
+| Claude Code (segunda sesión) | Anthropic | Claude Opus 5.5 | Revisó la coherencia entre la wiki y el firmware, ejecutó las pruebas unitarias, preparó la guía y la lista de chequeo del protocolo de pruebas, subió el firmware al repositorio, hizo la presentación y el guion del video, y corrigió la wiki | 28/09/2026 |
 | [PENDIENTE: otras IA usadas en el Challenge 1 o en el 2, por ejemplo para la redacción inicial de la wiki o las pautas de diseño] | | | | |
 
 ---
@@ -26,7 +27,16 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden:
 | 3 | "empecemos por los borradores" |
 | 4 | "primero la correccion de las paginas existentes" |
 | 5 | "sigamos con el firmware" |
-| … | [PENDIENTE: agregar las instrucciones posteriores, si las hay] |
+| … | [PENDIENTE: instrucciones de la primera sesión posteriores a la 5, si las hay] |
+| 6 | "podrias ayudarme a verificar que @IoT.wiki/ y tambien firmware?" |
+| 7 | "quiero hacer las pruebas manualmente, dime que tengo que hacer para hacerlo" |
+| 8 | "si" (respuesta a la oferta de una lista de chequeo para las pruebas) |
+| 9 | "todo funiciono perfecto, podrias subirlo al repo?" |
+| 10 | "como se registran los resultados de las pruebas?" |
+| 11 | "hazme un guion y una ppt para el video de la sustentacion" |
+| 12 | "que hace falta de la wiki?" |
+| 13 | "vinculo del video: https://youtu.be/eUURwKq-KeM rol vane; diseño y documentacion ana implementacion y pruebas" |
+| 14 | "si" (respuesta a la oferta de corregir las inconsistencias entre la wiki y el código) |
 
 ---
 
@@ -41,6 +51,9 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden:
 | Firmware `firmware/monitor_hidrico` | Escribió los 7 módulos: ISR + FreeRTOS, fusión, máquina de alarma, actuación, histórico, servidor web con Digest y filtro de IP, tablero HTML | Firmware del prototipo |
 | Pruebas unitarias y script de análisis | `firmware/pruebas/test_fusion.cpp` y `analizar_csv.py` | Validación de la lógica y procesamiento de resultados |
 | Referencias | Propuso referencias en formato IEEE (hojas de datos, normas, RFC, FAO-56, Hargreaves) | Página 07 |
+| Revisión wiki–firmware | Comparó cada página con el código y listó contradicciones (librería de la gráfica, textos del LCD, transiciones de la alarma, núcleo del servidor, un ejemplo de JSON mal calculado) | Correcciones en 02a, 02c, 02e, 02f, 02g, 05 y 06 |
+| Guía y lista de chequeo de pruebas | Explicó paso a paso cómo ejecutar el protocolo y creó una lista de chequeo compartida para registrar los resultados | Ejecución del protocolo (página 05) |
+| Presentación y guion del video | Diapositivas y guion de 5 minutos con tiempos y responsables | Video de validación |
 
 ---
 

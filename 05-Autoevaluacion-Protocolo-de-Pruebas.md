@@ -63,7 +63,7 @@ Con los pesos actuales (`W1 = 0.5`, `W2 = 0.3`, `W3 = 0.2`) y la fórmula `riesg
 
 | ID | Prueba | Procedimiento | Criterio de aceptación | Resultado | Estado |
 |---|---|---|---|---|---|
-| C-04 | Umbrales | Llevar el riesgo lentamente de 0.3 a 0.7 | Cambio a PRECAUCION al pasar 0.40 y a ALERTA al pasar 0.65 | | ⏳ |
+| C-04 | Umbrales | Llevar el riesgo lentamente de 0.3 a 0.7 | Cambio a PRECAUCION apenas el riesgo pasa de 0.40, y a ALERTA después de 3 muestras seguidas por encima de 0.65 con la ventana llena | | ⏳ |
 | C-05 | Persistencia e histéresis | Provocar una sola muestra > 0.65 (ola en el agua); luego mantener el riesgo oscilando entre 0.62 y 0.67 | Una muestra aislada no dispara la alerta; el buzzer no se prende y apaga en cada oscilación | | ⏳ |
 
 **Análisis previo a la prueba (para discutir en Resultados):**
@@ -92,7 +92,7 @@ Con los pesos actuales (`W1 = 0.5`, `W2 = 0.3`, `W3 = 0.2`) y la fórmula `riesg
 | T-03 | Latencia de actualización | Medir el tiempo entre la medición (marca `t`) y la llegada del evento SSE (consola del navegador) en 30 muestras | Latencia media ≤ 1 s | | ⏳ |
 | T-04 | Histórico | Dejar el sistema 30 min y abrir el tablero desde un dispositivo nuevo | La gráfica muestra los 30 min anteriores sin huecos | | ⏳ |
 | T-05 | Notificación | Provocar ALERTA con el tablero abierto | Banner rojo y sonido en ≤ 2 s | | ⏳ |
-| T-06 | Silenciar alarma física | Clic en *Silenciar* durante una ALERTA | Buzzer apagado en ≤ 1 s; LED sigue en rojo; LCD muestra "SILENCIADA"; queda en el registro de eventos | | ⏳ |
+| T-06 | Silenciar alarma física | Clic en *Silenciar* durante una ALERTA | Buzzer apagado en ≤ 1 s; LED sigue en rojo; LCD muestra "ALERTA SILENC."; queda en el registro de eventos | | ⏳ |
 | T-07 | Rearme automático | Después de T-06, bajar el riesgo a < 0.60 y volver a subirlo a > 0.65 | El buzzer vuelve a sonar en la nueva alerta | | ⏳ |
 | T-08 | Clientes simultáneos | 3 dispositivos con el tablero abierto durante 10 min | Los 3 reciben todas las actualizaciones; el ESP32 no se reinicia | | ⏳ |
 

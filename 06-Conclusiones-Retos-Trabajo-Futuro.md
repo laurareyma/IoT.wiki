@@ -8,7 +8,7 @@
 
 1. **La fusión de señales evita las falsas alarmas más comunes.** Con pesos de 0.5 para el nivel, 0.3 para la tasa de descenso y 0.2 para la evaporación, el clima por sí solo no puede superar un riesgo de 0.50. Un día caluroso con el tanque lleno no genera alarma, mientras que un nivel bajo acompañado de descenso o de alta evaporación sí la genera. La persistencia de tres muestras y la histéresis de 0.05 evitan que una lectura aislada del ultrasónico prenda o apague la alarma. [PENDIENTE: confirmar con los resultados de C-03 y C-05]
 
-2. **Separar la medición del servidor web en tareas y núcleos distintos protege el periodo de muestreo.** La ISR del timer solo notifica y la tarea de medición en el núcleo 0 hace la lectura lenta, así que atender el tablero en el núcleo 1 no debería retrasar las mediciones. [PENDIENTE: citar el *jitter* medido en C-01 y C-02]
+2. **Separar la medición del servidor web en tareas y núcleos distintos protege el periodo de muestreo.** La ISR del timer solo notifica y la tarea de medición en el núcleo 0 hace la lectura lenta, así que atender el tablero, que corre en su propia tarea, no debería retrasar las mediciones. [PENDIENTE: citar el *jitter* medido en C-01 y C-02]
 
 3. **La alerta local sigue siendo el canal principal y el tablero es un complemento.** Como la decisión y la actuación se ejecutan en el ESP32, una caída del Wi-Fi no deja a la comunidad sin aviso. [PENDIENTE: confirmar con R-01 y R-02]
 

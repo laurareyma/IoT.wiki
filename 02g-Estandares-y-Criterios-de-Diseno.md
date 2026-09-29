@@ -13,7 +13,7 @@ Los criterios se derivan de las restricciones del enunciado y de las restriccion
 | CD-01 | La alerta física debe funcionar aunque no haya red | Seguridad de la comunidad; 02a | Fusión y actuación corren en el ESP32; el servidor web solo lee el estado | R-01 |
 | CD-02 | Una alerta requiere nivel bajo **y** al menos un agravante (descenso o evaporación) | Criterio de alerta válida; 02a | Pesos 0.5 / 0.3 / 0.2 y umbral 0.65: el clima solo llega a 0.50 | C-03a a C-03e |
 | CD-03 | Una lectura aislada no debe disparar ni apagar la alarma | Ruido del ultrasónico | Persistencia de 3 muestras e histéresis de 0.05 | C-05 |
-| CD-04 | La medición debe mantener su periodo aunque el tablero esté en uso | Restricción 1 del enunciado | ISR de timer + tarea en el núcleo 0; servidor asíncrono en el núcleo 1 | C-01, C-02 |
+| CD-04 | La medición debe mantener su periodo aunque el tablero esté en uso | Restricción 1 del enunciado | ISR de timer + tarea de medición dedicada en el núcleo 0; servidor asíncrono en su propia tarea (AsyncTCP) | C-01, C-02 |
 | CD-05 | Una falla de sensor no debe bloquear el sistema ni ocultar un tanque vacío | Robustez | Se reusa el último valor válido; tras 3 fallas del ultrasónico se asume vacío | R-03 |
 | CD-06 | Solo dispositivos autorizados de la WLAN pueden ver datos o actuar | Restricción 3 del enunciado | Filtro de subred/IP + Digest en todas las rutas | S-01 a S-06 |
 | CD-07 | El tablero debe funcionar sin acceso a internet | La WLAN de la alcaldía puede estar aislada | Página y gráfica en la flash, sin CDN; hora calculada en el navegador sin NTP | T-01 |

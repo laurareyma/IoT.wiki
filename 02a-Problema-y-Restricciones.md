@@ -63,7 +63,7 @@ El desarrollo completo, con pesos y umbrales, está en [Arquitectura y Lógica d
 
 | Categoría | Restricción | Consecuencia en el diseño |
 |---|---|---|
-| **Técnica** | ESP32 (no Raspberry Pi); medición en ISR o hilo aparte; tablero embebido; sin MQTT | ESP32 de doble núcleo con FreeRTOS: timer de hardware + tarea de medición en el core 0; servidor web asíncrono en el core 1 |
+| **Técnica** | ESP32 (no Raspberry Pi); medición en ISR o hilo aparte; tablero embebido; sin MQTT | ESP32 de doble núcleo con FreeRTOS: timer de hardware + tarea de medición en el core 0; fusión y alarma en el core 1; servidor web asíncrono en su propia tarea (AsyncTCP) |
 | **Red y seguridad** | Solo dispositivos autorizados de la WLAN de la alcaldía | Sin exposición a internet, filtro de subred/IP y autenticación HTTP Digest ([Tablero Web y Seguridad](02e-Tablero-Web-y-Seguridad#7-seguridad-acceso-solo-a-dispositivos-autorizados)) |
 | **Disponibilidad** | La alerta física no puede depender de la red | La lógica de fusión y la actuación corren en el ESP32; el servidor web solo lee el estado |
 | **Energía** | El servidor web necesita el Wi-Fi siempre encendido | Se descarta el deep-sleep propuesto en el Challenge 1; alimentación de 5 V por USB en el prototipo |

@@ -77,7 +77,7 @@ Todas las rutas pasan primero por el filtro de IP (**403**) y luego por la auten
   "uptime_ms": 612300, "t": 610000, "muestras": 122,
   "nivel_cm": 14.2, "nivel_pct": 14.2, "tasa_cm_muestra": 1.60,
   "temp_c": 29.4, "hum_pct": 34.0, "presion_hpa": 752.1, "ldr": 3320,
-  "evaporacion": 0.720, "riesgo": 0.710,
+  "evaporacion": 0.720, "riesgo": 0.669,
   "estado": "ALERTA", "alarma_silenciada": false, "causa": "EVAPORACION",
   "ventana_llena": true,
   "sensores": { "nivel": true, "dht22": true, "bmp280": true }
@@ -94,7 +94,7 @@ Todas las rutas pasan primero por el filtro de IP (**403**) y luego por la auten
 | `evaporacion`, `riesgo` | índice 0–1 | Ver [Lógica de Fusión](02c-Arquitectura-y-Logica-de-Fusion#3-lógica-de-fusión) |
 | `estado` | texto | `NORMAL`, `PRECAUCION`, `ALERTA` o `SILENCIADA` |
 | `causa` | texto | `NINGUNA`, `FUGA` o `EVAPORACION` ([causa probable](02c-Arquitectura-y-Logica-de-Fusion#5-elementos-de-diferenciación)) |
-| `ventana_llena` | booleano | `false` durante los primeros 30 s: la tasa todavía no es confiable y no se alerta |
+| `ventana_llena` | booleano | `false` hasta completar las primeras 6 muestras (≈ 30 s): la tasa todavía no es confiable y no se alerta |
 | `sensores` | booleanos | `false` si la última lectura de ese sensor falló (se muestra el último valor válido) |
 
 ### Formato de `/api/historico`

@@ -11,7 +11,7 @@
 | Núcleos | 2 (Xtensa LX6, 240 MHz) | 1 (Cortex-M4, 48 MHz) + ESP32-S3 como módulo Wi-Fi | El segundo núcleo permite separar la medición del servidor web |
 | Sistema operativo en tiempo real | FreeRTOS integrado en el núcleo de Arduino-ESP32 | Requiere agregarlo | Tareas, colas y mutex disponibles sin librerías extra |
 | Wi-Fi | Integrado, IEEE 802.11 b/g/n | A través del módulo | El servidor web corre en el mismo chip que la lógica |
-| RAM | 520 KB SRAM | 32 KB | Alcanza para el servidor asíncrono y el histórico (~14 KB) |
+| RAM | 520 KB SRAM | 32 KB | Alcanza para el servidor asíncrono y el histórico (~11.5 KB) |
 | ADC | ADC1 funciona con Wi-Fi activo | 14 bits | Suficiente para el LDR |
 | Costo | ~32.000 COP | Mayor | ESP32 |
 
@@ -31,7 +31,7 @@ Siguiendo el enfoque modular de Terán et al. [5], el sistema se divide en subsi
 | **Procesamiento y fusión** | Calcular tasa de descenso, evaporación y riesgo; decidir el estado | ESP32 | `TareaFusionAlerta` (core 1); módulos `fusion.cpp` e `historico.cpp` |
 | **Actuación local** | Avisar en el sitio | LCD 16×2 I²C, 3 LEDs, buzzer con transistor 2N2222A | `actuacionActualizar()` cada 250 ms; módulo `actuacion.cpp` |
 | **Servidor y tablero** | Mostrar datos, histórico y notificaciones; recibir la orden de silenciar | Radio Wi-Fi del ESP32 + router de la alcaldía | `ESPAsyncWebServer` + SSE; página HTML en flash (`tablero_html.h`); módulo `servidor.cpp` |
-| **Cliente** | Interfaz de la autoridad | PC o celular | Navegador web (HTML, JS, Chart.js) |
+| **Cliente** | Interfaz de la autoridad | PC o celular | Navegador web (HTML, JS y gráfica SVG propia, sin librerías externas) |
 
 ### Diagrama de bloques (hardware y software)
 

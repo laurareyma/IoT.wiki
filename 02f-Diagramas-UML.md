@@ -21,9 +21,9 @@ Los diagramas siguen la notación UML 2.5 y están escritos en Mermaid, que GitH
 flowchart LR
     subgraph CAMPO["Punto de monitoreo (tanque / reservorio)"]
         subgraph ESP["«device» ESP32 DevKit"]
-            FW["«artifact» firmware.ino<br/>FreeRTOS + fusión"]
+            FW["«artifact» monitor_hidrico.ino<br/>FreeRTOS + fusión"]
             WEB["«artifact» Servidor web<br/>ESPAsyncWebServer"]
-            FS["«artifact» LittleFS<br/>index.html, app.js, chart.js"]
+            FS["«artifact» tablero_html.h (flash)<br/>HTML, CSS, JS y gráfica SVG"]
         end
         SEN["«device» Sensores<br/>HC-SR04 · DHT22 · BMP280 · LDR"]
         ACT["«device» Actuadores<br/>LCD 16x2 · LEDs · Buzzer"]
@@ -160,20 +160,22 @@ stateDiagram-v2
     [*] --> NORMAL
     NORMAL --> PRECAUCION : riesgo > 0.40
     PRECAUCION --> NORMAL : riesgo ≤ 0.40
-    PRECAUCION --> ALERTA : riesgo > 0.65 en 3 muestras seguidas
+    PRECAUCION --> ALERTA : riesgo > 0.65 en 3 muestras seguidas, ventana llena
     ALERTA --> SILENCIADA : POST /api/alarma/silenciar
-    ALERTA --> PRECAUCION : riesgo < 0.60 (histéresis)
-    SILENCIADA --> PRECAUCION : riesgo < 0.60 (rearme automático)
+    ALERTA --> PRECAUCION : 0.40 < riesgo < 0.60 (histéresis)
+    ALERTA --> NORMAL : riesgo ≤ 0.40
+    SILENCIADA --> PRECAUCION : 0.40 < riesgo < 0.60 (rearme automático)
+    SILENCIADA --> NORMAL : riesgo ≤ 0.40 (rearme automático)
     SILENCIADA --> ALERTA : POST /api/alarma/rearmar
 
     note right of ALERTA
         LED rojo + buzzer
-        LCD "ALERTA"
+        LCD "!!! ALERTA !!!"
         evento SSE "alerta"
     end note
     note right of SILENCIADA
         LED rojo, buzzer apagado
-        LCD "SILENCIADA"
+        LCD "ALERTA SILENC."
     end note
 ```
 
@@ -181,8 +183,8 @@ stateDiagram-v2
 |---|---|---|---|---|
 | `NORMAL` | Verde | Apagado | Variables | Indicador verde |
 | `PRECAUCION` | Ámbar | Apagado | Variables + "PRECAUCION" | Indicador ámbar |
-| `ALERTA` | Rojo | Encendido | "ALERTA" + riesgo | Banner rojo, sonido, botón *Silenciar* |
-| `SILENCIADA` | Rojo | Apagado | "SILENCIADA" | Banner rojo sin sonido, botón *Rearmar* |
+| `ALERTA` | Rojo | Intermitente (500 ms) | "!!! ALERTA !!!" + IP, alternando con las variables | Banner rojo, sonido, botón *Silenciar* |
+| `SILENCIADA` | Rojo | Apagado | "ALERTA SILENC." + IP, alternando con las variables | Banner rojo sin sonido, botón *Rearmar* |
 
 > ALERTA exige además que la ventana móvil esté llena (6 muestras, 30 s tras el arranque), para no alertar con una tasa de descenso calculada sobre pocos datos. **Cambio frente al Challenge 1:** `reto1.ino` alertaba en cuanto el riesgo superaba 0.65, sin persistencia ni histéresis, aunque la wiki decía que la alerta era "sostenida". El firmware actual implementa la persistencia de 3 muestras y la histéresis de 0.05 en `MaquinaAlarma` (`fusion.cpp`), que se validan con la prueba C-05.
 ---
@@ -210,8 +212,8 @@ sequenceDiagram
     end
     A->>N: clic en "Silenciar alarma"
     N->>W: POST /api/alarma/silenciar
-    W->>AL: silenciar(usuario)
-    AL->>B: buzzer OFF, LCD "SILENCIADA"
+    W->>AL: alarmaSilenciar(IP del cliente)
+    AL->>B: buzzer OFF, LCD "ALERTA SILENC."
     W-->>N: 200 {estado: "SILENCIADA"}
     W-->>N: SSE: lectura con alarma_silenciada = true
 ```
