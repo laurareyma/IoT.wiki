@@ -72,22 +72,6 @@ La herramienta ejecutó estas comprobaciones en el computador del equipo. Se rep
 | Enlaces internos de la wiki | Sin anclas rotas |
 | Código fuente de la librería ESPAsyncWebServer | Los middlewares de seguridad se aplican también a `/events`; el envío de eventos es seguro entre tareas |
 
-Estas verificaciones **no** reemplazan las pruebas con el hardware real.
-
-### 4.2 Validación realizada por el equipo
-
-[PENDIENTE: completar con lo que el equipo verificó realmente. Sugerencias:]
-
-| Qué se validó | Cómo | Resultado |
-|---|---|---|
-| Fórmulas de riesgo y evaporación | Cálculo a mano de los escenarios C-03a a C-03e y del ejemplo de 02c | |
-| Datos de hojas de datos (rangos y precisión de los sensores, ADC2 con Wi-Fi) | Consulta directa de las hojas de datos [6]–[9], [14] | |
-| Existencia y datos de cada referencia IEEE | Búsqueda de cada referencia en su fuente original | |
-| Firmware | Compilación propia, carga en el ESP32 y ejecución del protocolo de pruebas | |
-| Coherencia entre wiki y código | Revisión de constantes y nombres | |
-| Comprensión del diseño | Cada integrante puede explicar la ISR, la fusión, la máquina de estados y la seguridad sin apoyo de la IA | |
-| Afirmaciones no verificadas | [Listar lo que se corrigió o descartó de las respuestas de la IA] | |
-
 ---
 
 ## Navegación
