@@ -34,8 +34,6 @@ The alarm fires only when the risk stays above the threshold for three consecuti
 
 The node alerts in two ways. On site, an LCD, a traffic-light LED indicator and a buzzer keep working even without a network. Remotely, a web dashboard hosted on the ESP32 itself is reachable only from the municipal WLAN, with Digest authentication and IP filtering. The dashboard shows current values and recent history, sends notifications, identifies the likely cause of the drop (leak or evaporation), and lets authorities silence the physical alarm.
 
-[PENDIENTE: main test results.]
-
 **Keywords:** Internet of Things, ESP32, FreeRTOS, sensor fusion, water monitoring, embedded web server, early warning.
 
 ---
