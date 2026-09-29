@@ -48,7 +48,6 @@
 
 [23] *Systems and software engineering — Life cycle processes — Requirements engineering*, ISO/IEC/IEEE 29148:2018, 2018.
 
-[PENDIENTE: la rúbrica pide que la mayoría de las referencias sean de los últimos 5 años (2021–2026). Hoy cumplen [1]–[4], [13], [15], [16], [20] y los manuales en línea. Agregar artículos recientes, por ejemplo de IEEE Xplore o ScienceDirect, sobre monitoreo IoT de nivel de agua o de sequía, servidores web embebidos en ESP32 y FreeRTOS en sistemas de medición, y citarlos en las páginas donde se usen]
 
 ---
 
