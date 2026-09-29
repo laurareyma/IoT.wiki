@@ -15,7 +15,7 @@
 
 ## 2. Conversación e instrucciones enviadas
 
-La sesión se realizó en Claude Code, una herramienta de línea de comandos que no genera un enlace público. La transcripción completa se exportó con el comando `/export` y está en [PENDIENTE: ruta del archivo exportado en el repositorio o en los anexos].
+La sesión se realizó en Claude Code, una herramienta de línea de comandos que no genera un enlace público.
 
 Instrucciones enviadas a la IA, transcritas textualmente y en orden:
 
