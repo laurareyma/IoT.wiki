@@ -18,8 +18,6 @@ La alerta requiere que el riesgo supere el umbral durante tres muestras seguidas
 
 El nodo avisa por dos vías. En el sitio usa un LCD, un semáforo de LEDs y un buzzer, que funcionan aunque no haya red. A distancia ofrece un tablero web alojado en el propio ESP32 y accesible solo desde la WLAN de la alcaldía, con autenticación Digest y filtro de IP. En el tablero las autoridades ven los valores actuales y el histórico, reciben notificaciones, conocen la causa probable del descenso (fuga o evaporación) y pueden silenciar la alarma física.
 
-[PENDIENTE: una o dos frases con los resultados principales del protocolo de pruebas, por ejemplo "X de Y pruebas superadas, latencia media de Z s entre la medición y el tablero".]
-
 **Palabras clave:** Internet de las Cosas, ESP32, FreeRTOS, lógica de fusión, monitoreo hídrico, servidor web embebido, alerta temprana.
 
 ## Abstract
