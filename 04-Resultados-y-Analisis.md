@@ -2,142 +2,76 @@
 
 > Sección 4 de la documentación. Ver también: [Configuración Experimental](03-Configuracion-Experimental), [Autoevaluación del Protocolo de Pruebas](05-Autoevaluacion-Protocolo-de-Pruebas).
 
-Las tablas de estadísticas y las gráficas se generan con `firmware/pruebas/analizar_csv.py` a partir del log serie de cada prueba:
+> **Estado de la validación (28/09/2026).** El prototipo está armado y funcionando, pero el protocolo de pruebas con el hardware ([página 05](05-Autoevaluacion-Protocolo-de-Pruebas)) **no se ejecutó formalmente** antes de la entrega por falta de tiempo. Esta página reporta solo lo que sí se verificó: la lógica de fusión y la máquina de alarma, con pruebas unitarias en el computador. No se presentan mediciones del prototipo porque no se registraron.
+
+---
+
+## 1. Resultados disponibles
+
+### 1.1 Pruebas unitarias de la lógica: 25 de 25
+
+`firmware/pruebas/test_fusion.cpp` compila `fusion.cpp`, el mismo archivo que corre en el ESP32, y lo prueba en el computador con valores conocidos:
+
+```
+c++ -std=c++17 -I stub -I ../monitor_hidrico test_fusion.cpp ../monitor_hidrico/fusion.cpp -o test_fusion && ./test_fusion
+```
+
+| Grupo | Qué se verifica | Pruebas | Resultado |
+|---|---|---|---|
+| Escenarios de riesgo C-03a a C-03e | El riesgo calculado coincide con el esperado del protocolo (0.16, 0.44, 0.675, 0.54 y 0.225), con tolerancia de ±0.006 | 5 | ✅ 5 de 5 |
+| Índice de evaporación | Ejemplo de la página 02c (T = 30 °C, HR = 30 %, LDR = 3500 → 0.785) y caso sin dato del DHT22 | 2 | ✅ 2 de 2 |
+| Causa probable | Casos de fuga, evaporación y ninguna | 3 | ✅ 3 de 3 |
+| Ventana móvil | Se llena con 6 muestras; un descenso de 2 cm por muestra da una tasa de 2.0 cm/muestra | 2 | ✅ 2 de 2 |
+| Máquina de alarma | No alerta sin la ventana llena; una muestra alta solo da PRECAUCION; hacen falta 3 muestras seguidas para ALERTA; histéresis (0.62 sigue en ALERTA); silenciar, rearmar y rearme automático; silenciar fuera de ALERTA se rechaza; ALERTA → NORMAL directo | 13 | ✅ 13 de 13 |
+| **Total** | | **25** | **✅ 25 de 25** |
+
+### 1.2 Firmware en el prototipo
+
+El firmware compila con el core esp32 3.x y está cargado en el ESP32 del prototipo, que funciona. No se registraron mediciones de ese funcionamiento (periodo real, lecturas, tiempos de respuesta), así que no se reportan aquí.
+
+---
+
+## 2. Qué muestran las pruebas unitarias
+
+- **La fórmula y los umbrales están implementados como se diseñaron.** Los cinco escenarios de la página 05 dan el riesgo calculado a mano.
+- **El clima por sí solo no dispara la alerta.** Con el tanque casi lleno y evaporación máxima (C-03e) el riesgo es 0.225, lejos del umbral de 0.65.
+- **Una fuga con el tanque sobre el 38 % solo llega a PRECAUCION.** C-03d (nivel 60 %, descenso máximo, clima normal) da 0.54. Esto confirma, en los cálculos, la limitación señalada en la [página 02c](02c-Arquitectura-y-Logica-de-Fusion#35-justificación-de-los-pesos): con los pesos actuales una fuga se detecta tarde.
+- **Una muestra aislada no dispara la alarma, y la alarma no se prende y apaga cerca del umbral.** Lo confirman las pruebas de persistencia e histéresis.
+
+**Límite de estas pruebas:** verifican los cálculos con valores dados. No dicen nada sobre la exactitud de los sensores, el periodo real de medición, la latencia del tablero, la seguridad en una red real ni el comportamiento con agua real.
+
+---
+
+## 3. Pruebas con el prototipo: no ejecutadas
+
+El procedimiento y el criterio de aceptación de cada prueba están en la [página 05](05-Autoevaluacion-Protocolo-de-Pruebas).
+
+| Grupo | Pruebas | Qué queda por saber |
+|---|---|---|
+| Percepción | P-01 a P-05 | Error real del nivel frente a una regla; exactitud de temperatura, humedad y presión; si el LDR responde en el sentido que espera el firmware (P-04) |
+| Computación | C-01 a C-05 | Si el periodo de 5 s se mantiene con el tablero en uso; si la fusión se comporta igual con agua y sensores reales |
+| Actuación | A-01 a A-03 | Registro formal del semáforo, el buzzer y el LCD en cada estado |
+| Tablero | T-01 a T-08 | Tiempo de carga, latencia, histórico sin huecos, notificación, silenciar y varios clientes |
+| Seguridad | S-01 a S-06 | Respuestas 401 y 403 en la red real |
+| Robustez | R-01 a R-05 | Funcionamiento sin Wi-Fi, reconexión, falla de sensor, reinicio y operación continua |
+
+Cuando se ejecuten, el firmware ya imprime una línea CSV por medición, y `firmware/pruebas/analizar_csv.py` genera las tablas y gráficas para esta página:
 
 ```
 python3 analizar_csv.py P-01_nivel20.csv --ref-nivel 20
 ```
 
-Los CSV originales están en [Anexos](08a-Anexos#e-material-complementario).
-
 ---
 
-## 1. Percepción
+## 4. Discusión
 
-### 1.1 Exactitud del nivel (P-01)
+Lo que se puede afirmar hoy es que la lógica de decisión hace lo que se diseñó: combina nivel, tasa de descenso y evaporación, no alerta por el clima solo, exige persistencia y aplica histéresis. Como `fusion.cpp` no accede al hardware, lo que se probó en el computador es el mismo código que corre en el ESP32.
 
-30 lecturas por nivel con el agua quieta.
+Lo que no se puede afirmar todavía es que el sistema completo cumpla los criterios de la página 05. Las mayores incertidumbres son la exactitud del HC-SR04 con olas o condensación, la orientación del divisor del LDR (si con más luz la lectura baja, el índice de evaporación sale invertido; lo revela la prueba P-04), si la separación de la medición en su propia tarea mantiene el periodo con el tablero en uso (C-01 y C-02) y el comportamiento de la seguridad en la red real.
 
-| Nivel real (regla) | Media medida | σ | Error medio | ¿Cumple ≤ 1 cm y σ ≤ 0.5 cm? |
-|---|---|---|---|---|
-| [PENDIENTE] cm | | | | |
-| [PENDIENTE] cm | | | | |
-| [PENDIENTE] cm | | | | |
-| [PENDIENTE] cm | | | | |
-| [PENDIENTE] cm | | | | |
+Terán et al. [5] validan su sistema IoT con mediciones experimentales sobre el prototipo. Este proyecto tiene la misma arquitectura modular y un protocolo con criterios de aceptación definidos de antemano, pero hasta ahora su validación cubre solo la lógica. Ejecutar el protocolo es el primer paso del [trabajo futuro](06-Conclusiones-Retos-Trabajo-Futuro#3-trabajo-futuro).
 
-**Análisis:** [PENDIENTE: ¿el error es constante (se corrige con un ajuste en `TANQUE_ALTURA_CM`) o crece con la distancia? ¿Afecta la temperatura a la velocidad del sonido?]
-
-### 1.2 Variables meteorológicas en reposo (P-02, P-03, P-04)
-
-[PENDIENTE: pegar la tabla que genera el script: media, máximo, mínimo y σ de cada variable durante 5 min, con la referencia y el error]
-
-| Variable | Media | Máximo | Mínimo | σ | Referencia | Error |
-|---|---|---|---|---|---|---|
-| Temperatura (°C) | | | | | | |
-| Humedad (%HR) | | | | | | |
-| Presión (hPa) | | | | | | |
-| LDR, oscuridad / interior / lámpara | | | | | — | — |
-
-### 1.3 Índice de evaporación (P-05)
-
-| T (°C) | HR (%) | LDR | `e` calculado a mano | `e` en el LCD | `e` en el tablero | Diferencia |
-|---|---|---|---|---|---|---|
-| | | | | | | |
-
----
-
-## 2. Computación
-
-### 2.1 Periodo de medición (C-01, C-02)
-
-| Condición | Periodo mín. (µs) | Periodo máx. (µs) | *Jitter* (ms) | Lecturas perdidas | ¿Cumple? |
-|---|---|---|---|---|---|
-| Sin clientes web (C-01) | | | | | |
-| 3 clientes web (C-02) | | | | | |
-
-Valores tomados de `/api/diag` después de 10 min.
-
-**Análisis:** [PENDIENTE: ¿el servidor web afecta al periodo? Si no, esto demuestra que separar la medición en otra tarea y otro núcleo cumple la restricción 1]
-
-### 2.2 Lógica de fusión (C-03 a C-05)
-
-| Escenario | Riesgo esperado | Riesgo medido | Estado esperado | Estado obtenido | Causa mostrada |
-|---|---|---|---|---|---|
-| C-03a Condición normal | 0.16 | | NORMAL | | |
-| C-03b Nivel bajo, clima frío | 0.44 | | PRECAUCION | | |
-| C-03c Sequía | 0.68 | | ALERTA | | EVAPORACION |
-| C-03d Fuga | 0.54 | | PRECAUCION | | FUGA |
-| C-03e Calor con tanque lleno | 0.23 | | NORMAL | | |
-
-Los escenarios de la maqueta no reproducen exactamente los valores de n, t y e de la tabla. Lo que se evalúa es que el riesgo medido coincida con el calculado a mano para los n, t y e que realmente se midieron, y que el estado sea el correcto.
-
-[PENDIENTE: Figura 1. Riesgo durante la prueba C-03c, con los umbrales y el intervalo de alarma activa (archivo `_riesgo.png` que genera el script, subido al repositorio e insertado como imagen)]
-
-**Análisis:** [PENDIENTE: ¿en cuántas muestras pasó de PRECAUCION a ALERTA? ¿Una ola aislada (C-05) disparó la alarma? ¿Se confirmó que una fuga con el tanque sobre el 38 % solo da PRECAUCION? ¿Conviene subir W2?]
-
----
-
-## 3. Actuación local (A-01 a A-03)
-
-| Prueba | Resultado | Evidencia |
-|---|---|---|
-| A-01 Semáforo | | [PENDIENTE: foto o minuto del video] |
-| A-02 Buzzer | | |
-| A-03 LCD | | |
-
----
-
-## 4. Tablero web
-
-| Prueba | Métrica | Resultado | Criterio | ¿Cumple? |
-|---|---|---|---|---|
-| T-01 Carga en PC / celular | Tiempo de carga | | ≤ 3 s | |
-| T-02 Valor actual | Coincidencia con el LCD | | Idénticos | |
-| T-03 Latencia | Media de 30 muestras | | ≤ 1 s | |
-| T-04 Histórico | Minutos sin huecos | | 30 min | |
-| T-05 Notificación | Tiempo hasta el banner | | ≤ 2 s | |
-| T-06 Silenciar | Tiempo hasta apagar el buzzer | | ≤ 1 s | |
-| T-07 Rearme automático | ¿Vuelve a sonar? | | Sí | |
-| T-08 3 clientes | ¿Reciben todas las actualizaciones? | | Sí | |
-
-[PENDIENTE: capturas del tablero en PC y celular en estado NORMAL y ALERTA]
-
----
-
-## 5. Seguridad
-
-| Prueba | Código HTTP esperado | Código obtenido | ¿Cumple? |
-|---|---|---|---|
-| S-01 Sin credenciales | 401 | | |
-| S-02 Credenciales incorrectas | 401 | | |
-| S-03 `POST` sin autorización | 401, y el buzzer sigue sonando | | |
-| S-04 IP no autorizada | 403 | | |
-| S-05 Fuera de la WLAN | Sin conexión | | |
-| S-06 `/events` sin credenciales | 401 | | |
-
----
-
-## 6. Robustez
-
-| Prueba | Resultado | Observaciones |
-|---|---|---|
-| R-01 Wi-Fi caído | | |
-| R-02 Reconexión (tiempo) | | |
-| R-03 Falla del DHT22 | | |
-| R-04 Reinicio | | |
-| R-05 2 h continuas (heap al inicio / al final) | | |
-
----
-
-## 7. Discusión
-
-[PENDIENTE: 3–5 párrafos que respondan:
-- ¿El sistema distingue un descenso normal de uno peligroso? Evidencia de C-03.
-- ¿Qué tan confiables son las mediciones frente a las referencias? ¿Qué limita la precisión (LDR, olas, condensación)?
-- ¿El tablero y la seguridad cumplen lo que pide el enunciado?
-- ¿Qué haría falta para instalarlo en campo?
-Comparar con el trabajo de Terán et al. [5] en cuanto a arquitectura modular y validación experimental.]
+Las referencias [n] están en [Referencias](07-Referencias).
 
 ---
 

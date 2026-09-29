@@ -8,11 +8,13 @@
 
 El protocolo verifica que el prototipo cumple **cada requisito mínimo del enunciado** y **cada restricción de diseño**. Cada prueba tiene un identificador, un procedimiento repetible y un criterio de aceptación medible definido **antes** de ejecutarla.
 
-- **Condiciones generales:** montaje descrito en [Configuración Experimental](03-Configuracion-Experimental); periodo de medición de 5 s; WLAN simulada con [PENDIENTE: router/hotspot]; clientes: [PENDIENTE: modelo de PC y celular].
+- **Condiciones generales:** montaje descrito en [Configuración Experimental](03-Configuracion-Experimental); periodo de medición de 5 s; WLAN simulada con un router o hotspot de 2.4 GHz; clientes: un PC y un celular. El equipo concreto se registra en la página 03 al ejecutar el protocolo.
 - **Registro:** cada prueba se ejecuta al menos 3 veces. Se anotan fecha, quién la ejecutó y la evidencia (foto, captura, video con minuto exacto o archivo de datos en [Anexos](08a-Anexos)).
 - **Datos:** el firmware imprime por el Monitor Serie una línea CSV por medición (`t_ms,nivel_cm,temp_c,hum_pct,presion_hpa,ldr,evaporacion,tasa_cm,riesgo,estado,causa`). `/api/diag` entrega el periodo real de medición, la memoria libre y la señal Wi-Fi.
-- **Pruebas previas de la lógica:** los escenarios C-03a a C-03e, el ejemplo de evaporación de la página 02c y todas las transiciones de la máquina de alarma se verificaron con 26 pruebas unitarias ejecutadas en computador sobre `fusion.cpp`, antes de cargar el firmware. Todas pasaron. Esto valida los cálculos, **no** reemplaza las pruebas con el prototipo.
-- **Estado:** ✅ pasa · ⚠️ pasa con observaciones · ❌ falla · ⏳ pendiente.
+- **Pruebas previas de la lógica:** los escenarios C-03a a C-03e, el ejemplo de evaporación de la página 02c y todas las transiciones de la máquina de alarma se verificaron con 25 pruebas unitarias ejecutadas en computador sobre `fusion.cpp`, antes de cargar el firmware. Todas pasaron. Esto valida los cálculos, **no** reemplaza las pruebas con el prototipo.
+- **Estado:** ✅ pasa · ⚠️ pasa con observaciones · ❌ falla · ⏳ pendiente (no ejecutada).
+
+> **Estado de ejecución (28/09/2026):** el prototipo está armado y funcionando, pero **ninguna de las 40 pruebas con el hardware se ejecutó formalmente** antes de la entrega, por falta de tiempo. Por eso todas figuran como ⏳. Lo único verificado son los cálculos de la lógica, con 25 pruebas unitarias ([Resultados](04-Resultados-y-Analisis#11-pruebas-unitarias-de-la-lógica-25-de-25)). El protocolo queda definido, con procedimiento y criterio de aceptación, para ejecutarse como primer paso del trabajo futuro.
 
 | Grupo | Prefijo | Requisito que cubre |
 |---|---|---|
@@ -31,7 +33,7 @@ El protocolo verifica que el prototipo cumple **cada requisito mínimo del enunc
 | ID | Prueba | Procedimiento | Criterio de aceptación | Resultado | Estado |
 |---|---|---|---|---|---|
 | P-01 | Exactitud del nivel (HC-SR04) | Fijar el agua en 5 niveles conocidos (medidos con regla). Tomar 30 lecturas por nivel | Error medio ≤ 1 cm y σ ≤ 0.5 cm en cada nivel | | ⏳ |
-| P-02 | Temperatura y humedad (DHT22) | Comparar 30 lecturas contra un termohigrómetro de referencia [PENDIENTE: cuál] | Diferencia ≤ 1 °C y ≤ 5 %HR | | ⏳ |
+| P-02 | Temperatura y humedad (DHT22) | Comparar 30 lecturas contra un termohigrómetro de referencia | Diferencia ≤ 1 °C y ≤ 5 %HR | | ⏳ |
 | P-03 | Presión (BMP280) | Comparar contra la estación IDEAM más cercana o una app de referencia, ajustando por altitud | Diferencia ≤ 2 hPa | | ⏳ |
 | P-04 | Respuesta del LDR | Leer en oscuridad, luz interior y luz de lámpara o sol directo | Lectura monótona: oscuridad < interior < lámpara/sol | | ⏳ |
 | P-05 | Índice de evaporación | Con T, HR y LDR conocidos, calcular a mano `e = (fT + fH + fR)/3` y comparar con el valor del LCD y del tablero | Diferencia ≤ 0.01; el valor **aparece en el LCD y en el tablero** | | ⏳ |
@@ -154,20 +156,20 @@ Se completa después de ejecutar todas las pruebas.
 
 | Requisito mínimo | Pruebas | Cumple | Observaciones |
 |---|---|---|---|
-| Nivel y/o caudal del agua | P-01 | ⏳ | |
-| Evaporación potencial | P-05 | ⏳ | |
-| Radiación, temperatura, humedad, presión | P-02, P-03, P-04 | ⏳ | |
-| Medición en ISR/hilo | C-01, C-02 | ⏳ | |
-| Umbrales definidos para todas las variables | C-04 | ⏳ | |
-| Fusión de múltiples señales | C-03a–e, C-05 | ⏳ | |
-| Alarma física in situ | A-01, A-02 | ⏳ | |
-| Visualización en tiempo real in situ | A-03 | ⏳ | |
-| Tablero: valor actual e histórico | T-01 a T-04 | ⏳ | |
-| Tablero: notificaciones | T-05 | ⏳ | |
-| Tablero: desactivar alarma física | T-06, T-07 | ⏳ | |
-| Acceso restringido a dispositivos autorizados | S-01 a S-06 | ⏳ | |
+| Nivel y/o caudal del agua | P-01 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Evaporación potencial | P-05 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Radiación, temperatura, humedad, presión | P-02, P-03, P-04 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Medición en ISR/hilo | C-01, C-02 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Umbrales definidos para todas las variables | C-04 | ⏳ | Umbrales definidos y justificados en 02c; su aplicación está verificada con pruebas unitarias; falta la prueba con el prototipo |
+| Fusión de múltiples señales | C-03a–e, C-05 | ⏳ | Cálculos de C-03a–e, persistencia e histéresis verificados con pruebas unitarias; falta la prueba con el prototipo |
+| Alarma física in situ | A-01, A-02 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Visualización en tiempo real in situ | A-03 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Tablero: valor actual e histórico | T-01 a T-04 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Tablero: notificaciones | T-05 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Tablero: desactivar alarma física | T-06, T-07 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
+| Acceso restringido a dispositivos autorizados | S-01 a S-06 | ⏳ | No ejecutada formalmente; el prototipo funciona pero no se registraron mediciones |
 
-**Resumen:** [PENDIENTE: X de Y pruebas pasaron. Para cada prueba ❌ o ⚠️: causa identificada, qué se intentó y qué queda como trabajo futuro en [Conclusiones](06-Conclusiones-Retos-Trabajo-Futuro).]
+**Resumen:** 0 de 40 pruebas con el prototipo se ejecutaron formalmente, así que no se puede afirmar con evidencia medida que el prototipo cumpla los requisitos mínimos, aunque esté armado y funcionando. La lógica de fusión y la máquina de alarma sí están verificadas: 25 de 25 pruebas unitarias. Las pruebas más importantes para cerrar esa brecha, y las más rápidas, son P-04 (orientación del LDR), C-01 (periodo de la ISR), C-03c y C-03d (fusión con agua real), A-01 y A-02 (alarma física), T-05 y T-06 (notificar y silenciar), S-01 y S-03 (acceso sin credenciales) y R-01 (alerta sin Wi-Fi). Ejecutar el protocolo completo es el primer punto del [trabajo futuro](06-Conclusiones-Retos-Trabajo-Futuro#3-trabajo-futuro).
 
 ---
 

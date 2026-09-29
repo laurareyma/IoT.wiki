@@ -66,7 +66,7 @@ La herramienta ejecutó estas comprobaciones en el computador del equipo. Se rep
 | Verificación | Resultado reportado |
 |---|---|
 | Compilación del firmware con `arduino-cli` y el core esp32 3.3.12, con todos los avisos activados | Compiló; 80 % de la flash y 19 % de la RAM |
-| 26 pruebas unitarias de `fusion.cpp` en el computador | 26 de 26 superadas |
+| Pruebas unitarias de `fusion.cpp` en el computador | La primera sesión reportó 26 de 26. Al volver a ejecutarlas el 28/09/2026 se contaron 25 de 25; el número se corrigió en toda la wiki |
 | Tablero probado en Chromium sin interfaz contra un servidor simulado | Sin errores de JavaScript; el botón de silenciar funciona |
 | Renderizado de los diagramas Mermaid | Todos se generan sin errores |
 | Enlaces internos de la wiki | Sin anclas rotas |

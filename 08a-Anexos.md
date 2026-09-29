@@ -117,7 +117,7 @@ Configuración del punto de monitoreo, estructuras de datos compartidas, mutex y
 c++ -std=c++17 -I stub -I ../monitor_hidrico test_fusion.cpp ../monitor_hidrico/fusion.cpp -o test_fusion && ./test_fusion
 ```
 
-Resultado: **26 de 26 pruebas superadas**.
+Resultado: **25 de 25 pruebas superadas**.
 
 ---
 

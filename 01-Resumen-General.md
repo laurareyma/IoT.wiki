@@ -18,6 +18,8 @@ La alerta requiere que el riesgo supere el umbral durante tres muestras seguidas
 
 El nodo avisa por dos vías. En el sitio usa un LCD, un semáforo de LEDs y un buzzer, que funcionan aunque no haya red. A distancia ofrece un tablero web alojado en el propio ESP32 y accesible solo desde la WLAN de la alcaldía, con autenticación Digest y filtro de IP. En el tablero las autoridades ven los valores actuales y el histórico, reciben notificaciones, conocen la causa probable del descenso (fuga o evaporación) y pueden silenciar la alarma física.
 
+El prototipo quedó armado y en funcionamiento. La lógica de fusión y la máquina de estados de la alarma se verificaron con 25 pruebas unitarias, todas superadas. El protocolo de 40 pruebas con el hardware quedó diseñado, con criterios de aceptación definidos, pero no se alcanzó a ejecutar antes de la entrega; es el primer paso del trabajo futuro.
+
 **Palabras clave:** Internet de las Cosas, ESP32, FreeRTOS, lógica de fusión, monitoreo hídrico, servidor web embebido, alerta temprana.
 
 ## Abstract
@@ -33,6 +35,8 @@ This project presents an ESP32-based IoT node that measures water level (HC-SR04
 The alarm fires only when the risk stays above the threshold for three consecutive samples, and it clears with hysteresis. As a result, a hot day with a full tank or a single noisy reading does not trigger false alarms.
 
 The node alerts in two ways. On site, an LCD, a traffic-light LED indicator and a buzzer keep working even without a network. Remotely, a web dashboard hosted on the ESP32 itself is reachable only from the municipal WLAN, with Digest authentication and IP filtering. The dashboard shows current values and recent history, sends notifications, identifies the likely cause of the drop (leak or evaporation), and lets authorities silence the physical alarm.
+
+The prototype is assembled and running. The fusion logic and the alarm state machine were verified with 25 unit tests, all passed. A 40-test hardware protocol with predefined acceptance criteria was designed but could not be executed before the deadline; running it is the first item of future work.
 
 **Keywords:** Internet of Things, ESP32, FreeRTOS, sensor fusion, water monitoring, embedded web server, early warning.
 
