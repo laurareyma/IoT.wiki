@@ -3,6 +3,8 @@
 > Sección 4 de la documentación. Ver también: [Configuración Experimental](03-Configuracion-Experimental), [Autoevaluación del Protocolo de Pruebas](05-Autoevaluacion-Protocolo-de-Pruebas).
 
 > **Estado de la validación (28/09/2026).** El prototipo está armado y funcionando, pero el protocolo de pruebas con el hardware ([página 05](05-Autoevaluacion-Protocolo-de-Pruebas)) **no se ejecutó formalmente** antes de la entrega por falta de tiempo. Esta página reporta solo lo que sí se verificó: la lógica de fusión y la máquina de alarma, con pruebas unitarias en el computador. No se presentan mediciones del prototipo porque no se registraron.
+>
+> **Challenge 3 (09/11/2026).** Tampoco hay resultados medidos del gateway, la nube ni el módulo de IA. La conexión entre el ESP32 y el broker Mosquitto de la Raspberry Pi (T-14 del [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance)) no estaba resuelta al cerrar esta página, y de ella dependen las pruebas M, N e IA del [protocolo](05-Autoevaluacion-Protocolo-de-Pruebas#8-pruebas-de-mqtt-y-del-gateway). Las 25 pruebas unitarias de esta página siguen siendo válidas, porque la lógica de fusión del ESP32 no cambió en el Challenge 3.
 
 ---
 

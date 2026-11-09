@@ -18,7 +18,7 @@ Cada conclusión indica las pruebas del [protocolo](05-Autoevaluacion-Protocolo-
 
 5. **Procesar en el gateway antes de enviar reduce el tráfico sin retrasar las alertas.** Promediar por minuto disminuye unas 12 veces el número de datos enviados a Ubidots, mientras que los cambios de estado de la alarma se envían de inmediato. *Pruebas: M-03, N-02.*
 
-6. **Elegir el QoS según la importancia del mensaje equilibra confiabilidad y tráfico.** Las lecturas, frecuentes y reemplazables, van con QoS 0; las alertas y las órdenes de silenciar, con QoS 1. Como silenciar una alarma que ya está silenciada no tiene efecto, un mensaje duplicado no causa problemas. *Pruebas: M-01, N-04.*
+6. **Elegir el QoS según la importancia del mensaje equilibra confiabilidad y tráfico.** Las lecturas, frecuentes y reemplazables, van con QoS 0; las órdenes de silenciar, con QoS 1. Las alertas se publican con QoS 0 porque la librería del ESP32 no publica con QoS 1, así que se protegen de otra forma: esperan en una cola hasta que el broker responde y quedan retenidas. Como silenciar una alarma que ya está silenciada no tiene efecto, un mensaje duplicado no causa problemas. *Pruebas: M-01, N-04.*
 
 7. **El acceso restringido debe protegerse en cada punto de entrada, no solo en el tablero.** El sistema tiene cuatro puntos de acceso: tablero local, broker, enlace a la nube y tablero global. Cada uno tiene su propia protección. La principal limitación es que el tráfico dentro de la WLAN (HTTP y MQTT local) no va cifrado; el que sale a internet sí. *Pruebas: S-01 a S-06, M-05, N-05.*
 
@@ -70,6 +70,7 @@ Cada conclusión indica las pruebas del [protocolo](05-Autoevaluacion-Protocolo-
 
 | Mejora | Motivo |
 |---|---|
+| Publicar las alertas del ESP32 con QoS 1, cambiando PubSubClient por una librería que lo soporte (por ejemplo espMqttClient) | PubSubClient solo publica con QoS 0; hoy las alertas se protegen con una cola y mensaje retenido, pero un mensaje se puede perder si la conexión se cae justo al enviarlo |
 | Cifrado dentro de la WLAN (HTTPS en el tablero local y MQTT sobre TLS entre nodo y gateway) | Hoy solo va cifrado el enlace que sale a internet. HTTPS permitiría además notificaciones del sistema operativo en el tablero local |
 | Pronóstico entrenado con datos de una temporada seca completa | Hoy el pronóstico extrapola la tendencia reciente; con meses de datos en SQLite se podría modelar el consumo por hora y día de la semana |
 | Validar las recomendaciones de la IA con operadores y funcionarios | Comprobar que las recomendaciones son útiles y comprensibles para quien decide los racionamientos |

@@ -244,7 +244,7 @@ sequenceDiagram
         W-->>N: SSE: alerta → banner + sonido
         F->>QM: encolar alerta
         QM->>TQ: xQueueReceive
-        TQ->>B: PUBLISH sabana/tanque01/alerta (QoS 1)
+        TQ->>B: PUBLISH sabana/tanque01/alerta (retenido)
         B-->>TQ: PUBACK
     end
 ```
@@ -277,7 +277,7 @@ sequenceDiagram
         end
     end
 
-    TQ->>B: PUBLISH sabana/tanque01/alerta (QoS 1)
+    TQ->>B: PUBLISH sabana/tanque01/alerta (retenido)
     B->>G: entrega
     G->>DB: INSERT en eventos
     G->>U: estado_alarma (inmediato, sin esperar el promedio)
@@ -310,7 +310,7 @@ stateDiagram-v2
     note right of ALERTA
         LED rojo + buzzer
         LCD "!!! ALERTA !!!"
-        SSE "alerta" + MQTT alerta (QoS 1)
+        SSE "alerta" + MQTT alerta (retenido)
     end note
     note right of SILENCIADA
         LED rojo, buzzer apagado
@@ -359,7 +359,7 @@ sequenceDiagram
     W-->>N: 200 {estado: "SILENCIADA"}
     W-->>N: SSE: lectura con alarma_silenciada = true
     AL->>TQ: encolar alerta (estado SILENCIADA, origen IP)
-    TQ->>G: PUBLISH sabana/tanque01/alerta (QoS 1)
+    TQ->>G: PUBLISH sabana/tanque01/alerta (retenido)
     Note over G: Guarda el evento y actualiza estado_alarma en Ubidots
 ```
 
@@ -388,7 +388,7 @@ sequenceDiagram
     alt la alarma estaba en ALERTA
         AL->>BZ: buzzer OFF, LCD "ALERTA SILENC."
         AL->>TQ: encolar alerta (estado SILENCIADA)
-        TQ->>B: PUBLISH sabana/tanque01/alerta (QoS 1)
+        TQ->>B: PUBLISH sabana/tanque01/alerta (retenido)
         B->>G: entrega
         G->>U: estado_alarma = 3
     else la alarma no estaba en ALERTA

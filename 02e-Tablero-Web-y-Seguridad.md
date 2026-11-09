@@ -78,8 +78,8 @@ La medición corre en una tarea propia, activada por la interrupción de un time
 |---|---|---|---|
 | `onTimerMedicion()` (ISR) | — | — | Se dispara cada `PERIODO_MEDICION_MS` (5 s) y solo notifica a `TareaMedicion` con `vTaskNotifyGiveFromISR()` |
 | `TareaMedicion` | 0 | 3 | Lee HC-SR04, DHT22, BMP280 y LDR; envía una estructura `Lectura` a la cola `qLecturas`; mide el periodo real para el diagnóstico |
-| `TareaFusionAlerta` | 1 | 2 | Espera lecturas con un tiempo máximo de 250 ms. Con cada lectura calcula el riesgo, actualiza la alarma, guarda en el histórico, publica el evento SSE y deja el mensaje para MQTT en la cola `qMQTT`. En cada ciclo de 250 ms actualiza LCD, LEDs y buzzer |
-| `TareaMQTT` | 0 | 1 | Mantiene la conexión con el broker, publica los mensajes de `qMQTT` y recibe las órdenes del gateway. Si el broker no responde, reintenta sin bloquear las demás tareas |
+| `TareaFusionAlerta` | 1 | 2 | Espera lecturas con un tiempo máximo de 250 ms. Con cada lectura calcula el riesgo, actualiza la alarma, guarda en el histórico, publica el evento SSE, deja los cambios de estado de la alarma en la cola `qMQTT` y avisa a `TareaMQTT` que hay una lectura nueva. En cada ciclo de 250 ms actualiza LCD, LEDs y buzzer |
+| `TareaMQTT` | 0 | 1 | Mantiene la conexión con el broker, publica la última lectura y los cambios de `qMQTT`, y recibe las órdenes del gateway. Si el broker no responde, reintenta cada 5 s sin bloquear las demás tareas (`mqtt_cliente.cpp`) |
 | Servidor web (`AsyncTCP`) | la define la librería | la define la librería | Atiende HTTP y SSE sin bloquear las otras tareas |
 | `loop()` | 1 | 1 | Solo vigila la conexión Wi-Fi y reconecta cada 10 s si se cayó |
 
@@ -94,7 +94,7 @@ La medición corre en una tarea propia, activada por la interrupción de un time
 | Estado actual, histórico y eventos | Mutex `mtxEstado` | Escribe `TareaFusionAlerta`; leen el servidor web, `TareaMQTT` y la tarea de Wi-Fi |
 | Bus I²C (BMP280 + LCD) | Mutex `mtxI2C` | El BMP280 se lee desde el núcleo 0 y el LCD se escribe desde el núcleo 1 |
 | Lecturas entre tareas | Cola `qLecturas` (4 posiciones) | Si se llena, se descarta la más antigua y se cuenta en el diagnóstico |
-| Mensajes por publicar | Cola `qMQTT` | Si el broker está caído y la cola se llena, se descartan las lecturas más antiguas; las alertas se conservan |
+| Cambios de estado de la alarma por publicar | Cola `qMQTT` (16 posiciones) | Esperan hasta que el broker responda; solo si la cola se llena se descarta el cambio más antiguo. Las lecturas no se encolan: con el broker caído se pierden y la siguiente las reemplaza |
 
 ---
 
@@ -107,14 +107,15 @@ Cada nodo usa su identificador (`<nodo>`, por ejemplo `tanque01`) en el tema. As
 | Tema | Dirección | QoS | Retenido | Contenido |
 |---|---|---|---|---|
 | `sabana/<nodo>/lectura` | ESP32 → gateway | 0 | No | JSON de cada medición (cada 5 s) |
-| `sabana/<nodo>/alerta` | ESP32 → gateway | 1 | No | JSON al cambiar el estado de la alarma (entrar en ALERTA, silenciar, rearmar, volver a NORMAL) |
+| `sabana/<nodo>/alerta` | ESP32 → gateway | 0, con cola en el ESP32 | Sí | JSON al cambiar el estado de la alarma (entrar en ALERTA, silenciar, rearmar, volver a NORMAL): `nodo`, `t`, `estado`, `riesgo`, `causa` y `origen` (`automatico`, `tablero_local` o `ubidots`) |
 | `sabana/<nodo>/conexion` | ESP32 → gateway | 1 | Sí | `en_linea` al conectarse; `desconectado` como *Last Will* si el nodo se cae |
-| `sabana/<nodo>/cmd/alarma` | gateway → ESP32 | 1 | No | `silenciar` o `rearmar` |
+| `sabana/<nodo>/cmd/alarma` | gateway → ESP32 | 1 (el ESP32 se suscribe con QoS 1) | No | `silenciar` o `rearmar` |
 
 **Por qué estos niveles de QoS:**
 
 - **Lecturas con QoS 0:** llega una cada 5 s. Si se pierde una, la siguiente la reemplaza, y el ESP32 la conserva en su histórico local.
-- **Alertas y órdenes con QoS 1:** perder una alerta o una orden de silenciar sí tiene consecuencias. QoS 1 garantiza que llega al menos una vez. Un duplicado no causa problemas: silenciar una alarma que ya está silenciada se rechaza (sección 8).
+- **Órdenes con QoS 1:** perder una orden de silenciar sí tiene consecuencias. QoS 1 garantiza que llega al menos una vez. Un duplicado no causa problemas: silenciar una alarma que ya está silenciada se rechaza (sección 8).
+- **Alertas con cola y mensaje retenido:** la librería del ESP32 (PubSubClient) solo publica con QoS 0. Para no perder una alerta, cada cambio de estado espera en la cola `qMQTT` hasta publicarse con la conexión activa, y se publica retenido: si el gateway se reinicia, recibe el último estado apenas se suscribe. Lo que QoS 0 no cubre es la pérdida de un mensaje justo cuando se cae la conexión; publicar alertas con QoS 1 requiere cambiar de librería ([trabajo futuro](06-Conclusiones-Retos-Trabajo-Futuro#3-trabajo-futuro)).
 - **Last Will:** si el ESP32 pierde la conexión sin avisar, el broker publica `desconectado` por él, y el tablero global muestra que el nodo dejó de reportar.
 
 ### 4.2 Formato del mensaje `lectura`
@@ -334,10 +335,10 @@ Se prefiere Digest sobre Basic porque Basic envía usuario y contraseña en Base
 |---|---|
 | Alarma en el ESP32 vs. en el gateway o la nube | En el ESP32: la alarma no puede depender de la WLAN, del gateway ni de internet |
 | Enviar cada lectura vs. promediar en el gateway | Promediar por minuto, salvo los cambios de estado, que van de inmediato. Reduce el tráfico y el consumo del plan de Ubidots sin retrasar las alertas |
-| QoS 0 vs. QoS 1 | QoS 0 para lecturas frecuentes y reemplazables; QoS 1 para alertas y órdenes, donde perder un mensaje sí importa |
+| QoS 0 vs. QoS 1 | QoS 0 para lecturas frecuentes y reemplazables; QoS 1 para las órdenes y el *Last Will*. Las alertas van con QoS 0 porque PubSubClient no publica con QoS 1, compensado con la cola `qMQTT` y el mensaje retenido |
 | Ubidots vs. plataforma propia | Ubidots (recomendado por el enunciado): tablero, eventos y notificaciones listos sin mantener un servidor propio con dirección pública. A cambio, depende de un proveedor externo y de los límites de su plan |
 | IA en el gateway vs. en el ESP32 | En el gateway: tiene internet, el histórico completo en SQLite y más capacidad de cómputo. El ESP32 se dedica a medir y alertar |
-| Tablero siempre disponible vs. deep-sleep | El servidor web y el cliente MQTT necesitan el Wi-Fi activo; se alimenta con 5 V. [Definir: consumo medido con Wi-Fi activo] |
+| Tablero siempre disponible vs. deep-sleep | El servidor web y el cliente MQTT necesitan el Wi-Fi activo; se alimenta con 5 V. El consumo con Wi-Fi activo no se midió en esta entrega; según la hoja de datos del ESP32 [6], la radio consume unos 95–100 mA al recibir y hasta unos 240 mA al transmitir |
 | Página en flash vs. sistema de archivos (LittleFS) | En flash: se carga junto con el firmware en un solo paso. A cambio, cualquier cambio del tablero implica recompilar |
 | Gráfica propia en SVG vs. Chart.js | SVG propio: el tablero local debe funcionar aunque la WLAN no tenga internet para descargar la librería de un CDN |
 | Seguridad vs. complejidad en la WLAN | Digest + filtro de subred + broker con contraseña, sin TLS local. TLS en el enlace que sale a internet. TLS local queda como trabajo futuro |

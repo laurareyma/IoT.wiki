@@ -15,7 +15,7 @@
 | Archivo | Contenido |
 |---|---|
 | [`images/esquematico_nodo.svg`](images/esquematico_nodo.svg) | Esquemático en formato vectorial (SVG): se amplía sin perder resolución y se edita con cualquier editor de SVG (Inkscape, Figma) |
-| Archivos STL de la carcasa: `prototipo2_Base arriba.stl`, `prototipo2_Carcasa.stl`, `prototipo2_Chasis.stl`, `prototipo2_Contenedor.stl` | Modelo 3D para impresión. _completar: enlace al repositorio o a la carpeta compartida_ |
+| Archivos STL de la carcasa: [`prototipo2_Base_arriba.stl`](archivos/carcasa/prototipo2_Base_arriba.stl), [`prototipo2_Carcasa.stl`](archivos/carcasa/prototipo2_Carcasa.stl), [`prototipo2_Chasis.stl`](archivos/carcasa/prototipo2_Chasis.stl), [`prototipo2_Contenedor.stl`](archivos/carcasa/prototipo2_Contenedor.stl) | Modelo 3D para impresión. GitHub los muestra en un visor 3D al abrirlos |
 
 ## 3. Carcasa del prototipo
 
@@ -28,7 +28,7 @@ Esta carcasa es para el prototipo de laboratorio: tiene aberturas para los senso
 
 ## 4. Fotografías del prototipo
 
-[PENDIENTE: fotos del montaje real del nodo y de la Raspberry Pi, con cada módulo señalado]
+Esta entrega no incluye fotos del montaje real del nodo ni de la Raspberry Pi. La ubicación de cada módulo se ve en los renders de la sección 3 y en el [esquemático](#1-esquemático-de-interconexión-del-nodo).
 
 ## 5. Versión del Challenge 1 (histórico)
 

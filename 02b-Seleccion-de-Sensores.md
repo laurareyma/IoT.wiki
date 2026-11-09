@@ -66,7 +66,7 @@ Precios de referencia en pesos colombianos (COP), septiembre de 2026.
 | Buzzer | 1 | 1.500 | 1.500 |
 | **Total sensores y actuadores** | | | **101.100** |
 
-[PENDIENTE: agregar resistencias (220 Ω, 1 kΩ, 2 kΩ, 10 kΩ), transistor 2N2222A, protoboard, cables, fuente de 5 V y carcasa, con su precio real]
+**No incluido en el total:** resistencias (220 Ω, 1 kΩ, 2 kΩ, 10 kΩ), transistor 2N2222A, protoboard, cables, fuente de 5 V y carcasa. No se cotizaron en esta entrega; su costo se trata en el [modelo de negocio](02h-Modelo-de-Negocio#31-costo-de-un-nodo).
 
 ---
 

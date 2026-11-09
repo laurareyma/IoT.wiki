@@ -10,7 +10,7 @@ Repositorio: [`laurareyma/IoT`](https://github.com/laurareyma/IoT)
 
 | Ruta | Contenido |
 |---|---|
-| [`firmware/monitor_hidrico/`](https://github.com/laurareyma/IoT/tree/main/firmware/monitor_hidrico) | Firmware del Challenge 2 (este prototipo) |
+| [`firmware/monitor_hidrico/`](https://github.com/laurareyma/IoT/tree/main/firmware/monitor_hidrico) | Firmware del nodo ESP32 (Challenge 2 + cliente MQTT del Challenge 3) |
 | [`firmware/monitor_hidrico/README.md`](https://github.com/laurareyma/IoT/blob/main/firmware/monitor_hidrico/README.md) | Cómo compilar y cargar, librerías, API |
 | [`firmware/pruebas/`](https://github.com/laurareyma/IoT/tree/main/firmware/pruebas) | Pruebas unitarias de la lógica de fusión y de la alarma; `analizar_csv.py` para obtener estadísticas y gráficas del log serie |
 | [`Anexos/reto1.ino`](https://github.com/laurareyma/IoT/blob/main/Anexos/reto1.ino) | Firmware del Challenge 1 (histórico) |
@@ -18,11 +18,11 @@ Repositorio: [`laurareyma/IoT`](https://github.com/laurareyma/IoT)
 ### Cómo compilar
 
 1. Arduino IDE 2 con el core **esp32 by Espressif** 3.x; placa *ESP32 Dev Module*.
-2. Librerías: `ESP Async WebServer` y `Async TCP` (autor ESP32Async), `DHT sensor library`, `Adafruit Unified Sensor`, `Adafruit BMP280 Library`, `LiquidCrystal I2C`.
-3. Copiar `secrets.h.example` como `secrets.h` y completar la red y las credenciales del tablero.
+2. Librerías: `ESP Async WebServer` y `Async TCP` (autor ESP32Async), `DHT sensor library`, `Adafruit Unified Sensor`, `Adafruit BMP280 Library`, `LiquidCrystal I2C`, `PubSubClient` (Nick O'Leary).
+3. Copiar `secrets.h.example` como `secrets.h` y completar la red, las credenciales del tablero y los datos del broker MQTT (IP de la Raspberry Pi, usuario y contraseña del nodo).
 4. Ajustar `TANQUE_ALTURA_CM` en `config.h`.
 
-Compilado con el core esp32 3.3.12: usa 1 053 171 bytes de flash (80 %) y 63 376 bytes de RAM estática (19 %).
+La versión del Challenge 2 compilada con el core esp32 3.3.12 usa 1 053 171 bytes de flash (80 %) y 63 376 bytes de RAM estática (19 %); los reporta el compilador al final de la compilación. La versión con el cliente MQTT no se ha compilado en el computador de documentación (no tiene `arduino-cli`); se verificó la sintaxis de `mqtt_cliente.cpp` y se repitieron las 25 pruebas unitarias.
 
 ---
 
@@ -39,7 +39,8 @@ Compilado con el core esp32 3.3.12: usa 1 053 171 bytes de flash (80 %) y 63 376
 | `TareaFusionAlerta()` | Núcleo 1, prioridad 2. Espera lecturas hasta 250 ms; procesa las que llegan y en cada ciclo actualiza LCD, LEDs y buzzer |
 | `procesarLectura()` | Fusión, máquina de alarma, histórico y eventos (con `mtxEstado`); imprime la línea CSV y publica los eventos SSE |
 | `alarmaSilenciar()` / `alarmaRearmar()` | Llamadas por el servidor web; cambian el estado de la alarma y registran la IP del cliente |
-| `loop()` | Llama a `servidorMantener()` cada segundo |
+| `alarmaSilenciarRemoto()` / `alarmaRearmarRemoto()` | Llamadas por `TareaMQTT` al recibir una orden del tablero global; registran "Ubidots" como origen |
+| `loop()` | Llama a `servidorMantener()` cada segundo; no publica nada (la transmisión está en `TareaMQTT`) |
 
 ### B.2 `sensores.cpp` — Adquisición
 
@@ -89,15 +90,29 @@ Quien llama estas funciones debe tener tomado `mtxEstado`.
 | `servidorIniciar()` | Wi-Fi en modo estación sin ahorro de energía, reconexión automática, mDNS y rutas |
 | `configurarRutas()` | Middleware de filtro de IP (403), middleware Digest (401) y rutas de la API; ver [02e](02e-Tablero-Web-y-Seguridad#62-api-del-servidor-embebido) |
 | `ipPermitida()` | Misma subred del ESP32 y, si `FILTRAR_POR_LISTA`, IP en `IPS_AUTORIZADAS` |
-| `escribirEstadoJSON()` | Serializa el estado actual |
+| `escribirEstadoJSON()` | Serializa el estado actual; con el identificador del nodo, también arma el mensaje MQTT `lectura` |
 | `servidorPublicarLectura()` / `servidorPublicarAlerta()` | Envía los eventos SSE `lectura` y `alerta` si hay clientes conectados |
 | `servidorMantener()` | Si no hay Wi-Fi, reintenta cada 10 s |
 
-### B.7 `tablero_html.h` — Tablero
+### B.7 `mqtt_cliente.cpp` — Transmisión MQTT
+
+Primera versión: Ana María Cordero (cliente PubSubClient, reintento de conexión y JSON de la medición). Temas y QoS en [02e, sección 4](02e-Tablero-Web-y-Seguridad#4-comunicación-mqtt-nodo--gateway).
+
+| Función | Qué hace |
+|---|---|
+| `mqttIniciar()` | Arma los temas `sabana/<nodo>/...`, configura el broker, el *keep-alive* (15 s) y el tiempo máximo de espera (5 s), crea la cola `qMQTT` y `TareaMQTT` (núcleo 0, prioridad 1) |
+| `TareaMQTT()` | Espera el aviso de una lectura nueva o 100 ms; reconecta cada 5 s si hace falta; atiende las órdenes; publica los cambios de `qMQTT` en orden y luego la lectura |
+| `conectarBroker()` | Se conecta con usuario y contraseña (si están en `secrets.h`) y *Last Will* `desconectado`; publica `en_linea` y se suscribe a `cmd/alarma`. Si falla, imprime el código de error de PubSubClient |
+| `alRecibirOrden()` | `silenciar` o `rearmar` → `alarmaSilenciarRemoto()` / `alarmaRearmarRemoto()`; una orden que no aplica se rechaza |
+| `mqttAvisarLectura()` | Lo llama `TareaFusionAlerta` después de cada medición |
+| `mqttAvisarCambioAlarma()` | Deja un cambio de estado en `qMQTT`; no bloquea |
+| `mqttConectado()` | Estado de la conexión para `/api/diag` |
+
+### B.8 `tablero_html.h` — Tablero
 
 Página HTML/CSS/JS de ~11 KB guardada en la flash. Carga el estado, el histórico y los eventos; se suscribe a `/events`; dibuja la gráfica en SVG; maneja los botones de silenciar y rearmar y el sonido de alerta (Web Audio). Modo claro y oscuro según el sistema.
 
-### B.8 `config.h`, `tipos.h`, `recursos.h`, `sistema.h`
+### B.9 `config.h`, `tipos.h`, `recursos.h`, `sistema.h`
 
 Configuración del punto de monitoreo, estructuras de datos compartidas, mutex y estado global. Toda constante ajustable está en `config.h`, con su justificación en [02c, sección 3.2](02c-Arquitectura-y-Logica-de-Fusion#32-parámetros-y-umbrales-de-todas-las-variables).
 
@@ -135,7 +150,8 @@ Las actas están en [Actas de Reunión](08c-Actas-de-Reunion).
 ## E. Material complementario
 
 - [Esquemáticos completos](08b-Esquematicos-Completos)
-- [PENDIENTE: fotos del prototipo, enlace a la simulación en Wokwi, archivos CSV de las pruebas]
+- Archivos STL de la carcasa: [`archivos/carcasa/`](08b-Esquematicos-Completos#2-archivos-fuente)
+- Fotos del montaje y archivos CSV de las pruebas: no se incluyen en esta entrega, porque el protocolo con el hardware no se ejecutó formalmente ([05](05-Autoevaluacion-Protocolo-de-Pruebas))
 
 ---
 

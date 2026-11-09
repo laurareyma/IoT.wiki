@@ -31,7 +31,7 @@ Fuente de las características del ESP32: [6].
 | Consumo y tamaño | Pocos vatios; cabe en una caja junto al router | Muy bajo | Decenas de vatios; ocupa un puesto de trabajo | La Pi puede quedar encendida todo el año en la sede de la alcaldía |
 | Costo | Medio | Bajo | Alto | **Raspberry Pi** (además, el enunciado la exige como gateway) |
 
-Modelo usado: [definir: modelo de la Raspberry Pi]. Costo en [Modelo de Negocio](02h-Modelo-de-Negocio#32-costo-del-gateway).
+El modelo exacto de la Raspberry Pi no se registró en esta entrega; el diseño no depende de un modelo en particular, porque solo necesita Linux, Wi-Fi y una microSD. Costo en [Modelo de Negocio](02h-Modelo-de-Negocio#32-costo-del-gateway).
 
 **Uso de la red:** el ESP32 se conecta en modo estación a la WLAN de la alcaldía para dos cosas: servir el tablero local y publicar por MQTT en el gateway. El gateway es el único equipo que sale a internet (Ubidots y Gemini). La lógica de fusión y la alerta física corren en el ESP32 y **no dependen de ninguna conexión** (ver [Tableros, MQTT y Seguridad](02e-Tablero-Web-y-Seguridad#61-conexión-a-la-red)).
 
@@ -135,10 +135,10 @@ riesgo = W1·(1 − n) + W2·t + W3·e        con W1 = 0.5, W2 = 0.3, W3 = 0.2
 | Parámetro | Valor | Justificación |
 |---|---|---|
 | `PERIODO_MEDICION_MS` | 5000 ms (prototipo) | Permite ver cambios durante la demostración; en campo se usaría 10 min |
-| `TANQUE_ALTURA_CM` | 100 cm [PENDIENTE: altura real de la maqueta] | Referencia para normalizar el nivel |
+| `TANQUE_ALTURA_CM` | 100 cm (valor por defecto en `config.h`; se ajusta a la altura medida de la maqueta antes de las pruebas, ver [03](03-Configuracion-Experimental#8-procedimiento-general)) | Referencia para normalizar el nivel |
 | `VENTANA_MUESTRAS` | 6 (30 s en el prototipo) | Promedia el ruido del ultrasónico (olas, rebotes) sin retrasar mucho la detección |
 | Tasa máxima esperada | 5 cm por muestra → `t = 1` | Descenso que en la maqueta equivale a vaciado rápido o fuga |
-| Temperatura | 10 °C → `fT = 0`; 35 °C → `fT = 1` | Por debajo de 10 °C la evaporación es baja. En la Sabana las máximas rondan los 20–25 °C, así que en campo `fT` llegaría a ~0.6; los 35 °C dejan margen para las pruebas con lámpara o secador en la maqueta. [PENDIENTE: ajustar el rango con los datos de la prueba P-02] |
+| Temperatura | 10 °C → `fT = 0`; 35 °C → `fT = 1` | Por debajo de 10 °C la evaporación es baja. En la Sabana las máximas rondan los 20–25 °C, así que en campo `fT` llegaría a ~0.6; los 35 °C dejan margen para las pruebas con lámpara o secador en la maqueta. El rango se ajustará con los datos de la prueba P-02 cuando se ejecute el protocolo. |
 | Humedad relativa | 100 % → `fH = 0`; 0 % → `fH = 1` | A menor humedad, mayor déficit de presión de vapor y mayor evaporación [12] |
 | LDR | 0 → `fR = 0`; 4095 → `fR = 1` | Escala completa del ADC de 12 bits |
 | Umbral PRECAUCION | riesgo > 0.40 | Nivel bajo sin agravantes (escenario C-03b del protocolo) |
@@ -185,7 +185,7 @@ En Penman-Monteith, la presión solo interviene a través de la constante psicro
 **Consecuencias verificables** (ver la sección 3.2 del [Protocolo de Pruebas](05-Autoevaluacion-Protocolo-de-Pruebas#32-lógica-de-fusión)):
 
 - Sin el término de nivel, el riesgo máximo es 0.3 + 0.2 = **0.50**. **El clima por sí solo nunca dispara la alerta**, de modo que un día caluroso con el tanque lleno no genera alarmas falsas.
-- Con descenso máximo (`t = 1`) y evaporación moderada (`e = 0.2`), la alerta se activa cuando el nivel baja del **38 %**. [PENDIENTE: después de las pruebas, decidir si se sube `W2` para detectar fugas antes y documentar el resultado]
+- Con descenso máximo (`t = 1`) y evaporación moderada (`e = 0.2`), la alerta se activa cuando el nivel baja del **38 %**. En esta entrega se mantiene `W2 = 0.3`: subirlo detectaría las fugas antes, pero también acercaría al umbral los descensos normales por consumo. La decisión se tomará con los datos de C-03d en el prototipo ([trabajo futuro](06-Conclusiones-Retos-Trabajo-Futuro#3-trabajo-futuro)).
 
 ---
 

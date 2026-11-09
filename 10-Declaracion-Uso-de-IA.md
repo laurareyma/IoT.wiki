@@ -11,6 +11,7 @@
 | Claude Code (asistente en terminal) | Anthropic | Claude Opus 5.5 | Leyó los archivos del proyecto (wiki, firmware del Challenge 1, rúbrica, enunciado, artículo de referencia), propuso cambios, redactó páginas, escribió el firmware y ejecutó verificaciones en el computador del equipo | 22/09/2026 |
 | Claude Code (segunda sesión) | Anthropic | Claude Opus 5.5 | Revisó la coherencia entre la wiki y el firmware, ejecutó las pruebas unitarias, preparó la guía y la lista de chequeo del protocolo de pruebas, subió el firmware al repositorio, hizo la presentación y el guion del video, y corrigió la wiki | 28/09/2026 |
 | Claude Code (sesión del Challenge 3) | Anthropic | Claude Opus 5.5 | Auditó la wiki frente al enunciado del Challenge 3, redactó las actas a partir de la información del equipo, reescribió las páginas que contradecían el nuevo enunciado y propuso el diseño del gateway, la comunicación MQTT, la seguridad y el módulo de IA | 03/11/2026 – 07/11/2026 |
+| Claude Code (revisión final del Challenge 3) | Anthropic | Claude Opus 5.5 | Revisó el diseño de la base de datos y del módulo de IA, corrigió contradicciones entre páginas, amplió el protocolo de pruebas, auditó la wiki frente al enunciado y la retroalimentación del Challenge 2, reemplazó las marcas de pendiente y subió los cambios a la wiki | 09/11/2026 |
 
 > **Gemini no aparece en esta tabla** porque no se usó para desarrollar el proyecto: es un componente del producto (genera la recomendación del módulo de IA en el gateway). Su diseño, sus riesgos y su validación están en [Arquitectura, sección 4](02c-Arquitectura-y-Logica-de-Fusion#4-módulo-de-inteligencia-artificial).
 
@@ -61,6 +62,17 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | 13 | 07/11 | "Para el acta ayer nos reunimos virtualmente y hablamos sobre nuestros avances, para esto Ana me dijo lo siguiente: [...] Pues ya tengo el código [...] Pero todavía me sigue molestando conectar el prototipo y la Raspberry" |
 | 14 | 07/11 | "09" |
 | 15 | 07/11 | "sigue con 10" |
+| 16 | 09/11 | "Claude ayudame a revisar el componente de la base de datos y el modulo de IA" |
+| 17 | 09/11 | "sí, corrige las contradicciones en la wiki" |
+| 18 | 09/11 | "sí, sigue con el protocolo de pruebas" |
+| 19 | 09/11 | "canal de aviso telegram" |
+| 20 | 09/11 | "haz commit de los cambios" |
+| 21 | 09/11 | Respuesta a una pregunta de la IA sobre qué incluir en el commit: "Todo menos .DS_Store (Recomendado)" |
+| 22 | 09/11 | "haz push" |
+| 23 | 09/11 | "Audita el proyecto y dime que falta?" |
+| 24 | 09/11 | "sí, empieza por la 1 y la 2" (reemplazar las marcas de pendiente que no requieren datos del equipo y actualizar esta declaración) |
+| 25 | 09/11 | "acabo de subir unos archivos a la carpeta que modifico ana, podrias revisarlos" |
+| 26 | 09/11 | "sí, haz la 1 y la 2" (mover el código al repositorio y ajustar el cliente MQTT al diseño de la wiki) |
 
 ---
 
@@ -96,8 +108,15 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | Referencias | Agregó las referencias [24] a [28] en formato IEEE | Revisión de que cada referencia exista | [07](07-Referencias) |
 | Roles y esta declaración | Organizó las tablas con la evidencia de las actas y del historial de la wiki | Asignación de responsables, horas y coevaluación | [09](09-Equipo-Roles-y-Contribuciones), esta página |
 | Problema de conexión ESP32 ↔ Raspberry Pi | Sugirió causas probables y cómo probarlas (configuración de Mosquitto, red, dirección IP, tamaño máximo del mensaje en la librería MQTT) | Diagnóstico sobre el prototipo | T-14 del [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
+| Revisión de la base de datos y del módulo de IA (instrucción 16) | Encontró que el orden de los casos del pronóstico impedía reportar "Nivel estable", contradicciones entre 02c, 02e, 02f y 02g (confianza baja, falla de Gemini, origen de los promedios por minuto, plantilla con −1) y mejoras pendientes de SQLite | Aprobó corregir las contradicciones (instrucción 17); las mejoras de SQLite (índices, modo WAL, campos de validez del sensor) quedan para la implementación | [02c](02c-Arquitectura-y-Logica-de-Fusion#42-pronóstico-de-horas-hasta-el-nivel-crítico), [02e](02e-Tablero-Web-y-Seguridad#52-tablas-de-sqlite), [02f](02f-Diagramas-UML#9-actividad-módulo-de-ia), [02g](02g-Estandares-y-Criterios-de-Diseno) |
+| Protocolo de pruebas del Challenge 3 (instrucción 18) | Definió las pruebas M-01 a M-05, N-01 a N-05, IA-01 a IA-03 y R-06, que otras páginas citaban pero no existían, y actualizó las restricciones X-01 a X-07 | Revisión de los criterios de aceptación propuestos (tiempos y tolerancias) | [05](05-Autoevaluacion-Protocolo-de-Pruebas) |
+| Canal de notificación (instrucción 19) | Actualizó 02e y la prueba N-03 | Eligió Telegram | [02e](02e-Tablero-Web-y-Seguridad#81-notificaciones) |
+| Commit y publicación (instrucciones 20 a 22) | Hizo el commit, integró dos ediciones hechas en la web a la página 10 respetando lo que el equipo había borrado, y restauró la carpeta `images/` que OneDrive renombró durante la operación | Eligió qué incluir en el commit | Historial de la wiki |
+| Auditoría final (instrucción 23) | Comparó la wiki y el repositorio con el enunciado del Challenge 3 y con los comentarios del docente al Challenge 2; encontró que el código del Challenge 3 no está en el repositorio, que falta el video, que no hay resultados medidos y que quedaban unas 80 marcas de pendiente | Prioridades para el día de la entrega | Esta página y la lista de la sección 4.2 |
+| Reemplazo de marcas de pendiente (instrucción 24) | Reescribió como frases explícitas las marcas de 02b, 02c, 02e, 02h, 03, 04, 08a y 08b; agregó a 03 la configuración del gateway, la nube y la IA; subió a la wiki los archivos STL de la carcasa. Donde falta un dato que solo tiene el equipo, la página dice "no registrado" o "no cotizado" en vez de inventar un valor | Datos de roles, actas y validación (09, 08c y sección 4.3), que solo puede completar el equipo | [03](03-Configuracion-Experimental), [02h](02h-Modelo-de-Negocio#3-costos), [08b](08b-Esquematicos-Completos) |
+| Revisión y ajuste del cliente MQTT (instrucciones 25 y 26) | Revisó el cliente de Ana: encontró que publicaba desde `loop()` (el hilo principal), sin usuario en el broker, con temas y JSON distintos a la wiki y sin la orden de silenciar. Lo movió al repositorio y lo reorganizó: `TareaMQTT` en su propia tarea FreeRTOS, cola `qMQTT` para los cambios de alarma, temas `sabana/<nodo>/...`, *Last Will*, orden de silenciar o rearmar y diagnóstico de errores de conexión. Ajustó 02e, 02f, 02g, 06 y 08a a lo que permite PubSubClient (alertas con QoS 0, cola y mensaje retenido) | Primera versión del código y configuración de Mosquitto en la Raspberry Pi | `firmware/monitor_hidrico/mqtt_cliente.cpp`, [02e](02e-Tablero-Web-y-Seguridad#41-temas), [08a](08a-Anexos#b7-mqtt_clientecpp--transmisión-mqtt) |
 
-**Lo que la IA no hizo en el Challenge 3:** no escribió el código del gateway ni el cliente MQTT del ESP32, no configuró la Raspberry Pi y no ejecutó pruebas con el hardware. Tampoco se inventaron resultados: donde falta un dato medido o un precio, la página lo marca para que el equipo lo complete.
+**Lo que la IA no hizo en el Challenge 3:** no escribió el código del gateway, no configuró la Raspberry Pi y no ejecutó pruebas con el hardware. El cliente MQTT del ESP32 lo escribió primero el equipo (Ana María Cordero); la IA lo revisó y lo reorganizó el 09/11 (instrucción 26). Tampoco se inventaron resultados: donde falta un dato medido o un precio, la página lo dice explícitamente ("no registrado en esta entrega", "no cotizado").
 
 ---
 
@@ -120,11 +139,14 @@ La herramienta ejecutó estas comprobaciones en el computador del equipo. Se rep
 
 | Verificación | Resultado |
 |---|---|
-| Búsqueda de frases que contradicen el Challenge 3 ("no MQTT", "sin nube", "no Raspberry Pi") en todas las páginas | Corregidas en 01, 02a, 02c, 02e, 02f, 02g, 02h y 06. Quedan en 04 y 05, que se actualizan con los resultados de las pruebas |
+| Búsqueda de frases que contradicen el Challenge 3 ("no MQTT", "sin nube", "no Raspberry Pi") en todas las páginas | Corregidas en 01, 02a, 02c, 02e, 02f, 02g, 02h y 06. El 09/11 se actualizaron también 04 y 05 |
 | Enlaces internos hacia secciones renumeradas (02c y 02e) | Se actualizaron en 02a, 02b, 02c, 02e, 02g y 08a |
 | Errores de la IA detectados y corregidos | Una referencia a la "sección 6.2" de 02e que debía ser la 6.3; anclas rotas al renumerar 02e |
 | Renderizado de los diagramas Mermaid de 02c y 02f | **No verificado:** no había un visor de Mermaid en el computador. Se revisa en GitHub después de subir los cambios (sección 4.3) |
-| Valores que la IA no conoce | Se dejaron marcados para el equipo: precios, modelo de la Raspberry Pi, canal de notificación del tablero global, resultados de pruebas |
+| Valores que la IA no conoce | Precios, modelo de la Raspberry Pi y datos de la maqueta y de la red: la página indica que no se registraron, sin inventar valores. El canal de notificación lo definió el equipo (Telegram) |
+| Pruebas citadas en la wiki (09/11) | Todos los identificadores de prueba citados en otras páginas existen en el protocolo: 57 en total |
+| Diagrama de actividad del módulo de IA, corregido el 09/11 | **No verificado** en un visor de Mermaid; se revisa en la wiki publicada |
+| Cliente MQTT del ESP32 (09/11) | **No compilado para el ESP32:** el computador no tiene `arduino-cli`. Se verificaron la sintaxis y los tipos de `mqtt_cliente.cpp` con encabezados sustitutos y se repitieron las 25 pruebas unitarias (25 de 25). Falta compilarlo en Arduino IDE y probarlo con el broker |
 
 ### 4.3 Validación por el equipo
 

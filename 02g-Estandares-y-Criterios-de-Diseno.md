@@ -24,7 +24,7 @@ Los criterios se derivan de las restricciones del enunciado y de las restriccion
 |---|---|---|---|---|
 | CD-06 | Toda lectura debe quedar guardada en SQLite en el gateway antes de enviarse a la nube | Restricción 1 del enunciado | El gateway escribe en SQLite al recibir cada mensaje y solo después prepara el envío a Ubidots | M-02 |
 | CD-07 | Una caída de internet no debe dejar huecos en el histórico de la nube | Disponibilidad | Tabla `pendientes` en SQLite; envío en orden, con la marca de tiempo original, cuando vuelve la conexión | M-04 |
-| CD-08 | Una alerta debe aparecer en el tablero global en menos de 10 s | Respuesta a emergencias | Los cambios de estado no esperan al promedio por minuto; se publican con QoS 1 | N-02 |
+| CD-08 | Una alerta debe aparecer en el tablero global en menos de 10 s | Respuesta a emergencias | Los cambios de estado no esperan al promedio por minuto; en el ESP32 esperan en la cola `qMQTT` hasta publicarse y se publican retenidos | N-02 |
 | CD-09 | Una orden de silenciar desde el tablero global debe apagar el buzzer en menos de 5 s | Restricción 4 del enunciado | Interruptor de Ubidots → gateway → `sabana/<nodo>/cmd/alarma` con QoS 1 | N-04 |
 | CD-10 | El gateway debe enviar a la nube datos procesados, no cada lectura cruda | Enunciado: "procesados localmente antes de su transferencia" | Promedio por minuto de cada variable; cambios de estado inmediatos | M-03 |
 | CD-11 | Agregar un nodo no debe requerir cambiar el programa del gateway | Escalabilidad | Identificador del nodo en los temas MQTT y en el dispositivo de Ubidots | Revisión de código |
@@ -70,7 +70,7 @@ Los grupos de pruebas M (MQTT y gateway), N (tablero global) e IA (módulo de IA
 
 | Estándar | Qué regula | Cómo se aplicó en el diseño | Dónde se ve |
 |---|---|---|---|
-| **ISO/IEC 20922:2016** — MQTT v3.1.1 [24] | Protocolo de mensajería publicar/suscribir | Temas jerárquicos por nodo (`sabana/<nodo>/…`); QoS 0 para lecturas y QoS 1 para alertas y órdenes; mensaje retenido y *Last Will* para el estado de conexión; autenticación con usuario y contraseña en el broker | [02e, sección 4](02e-Tablero-Web-y-Seguridad#4-comunicación-mqtt-nodo--gateway) |
+| **ISO/IEC 20922:2016** — MQTT v3.1.1 [24] | Protocolo de mensajería publicar/suscribir | Temas jerárquicos por nodo (`sabana/<nodo>/…`); QoS 0 para lecturas, QoS 1 para órdenes y *Last Will*; alertas y estado de conexión retenidos; autenticación con usuario y contraseña en el broker | [02e, sección 4](02e-Tablero-Web-y-Seguridad#4-comunicación-mqtt-nodo--gateway) |
 | **IETF RFC 8446** — TLS 1.3 [25] | Cifrado y autenticación del canal | El enlace gateway → Ubidots usa MQTT sobre TLS (puerto 8883); se negocia la versión más reciente que admita el servidor | [02e, sección 5.4](02e-Tablero-Web-y-Seguridad#54-envío-a-ubidots) |
 | **IEEE 802.11** [15] | Red de área local inalámbrica | El ESP32 se conecta en modo estación (802.11 b/g/n, 2.4 GHz) con WPA2 a la WLAN de la alcaldía | [02e, sección 6.1](02e-Tablero-Web-y-Seguridad#61-conexión-a-la-red) |
 | **IETF RFC 9110** — Semántica HTTP [16] | Métodos y códigos de estado | `GET` para consultar (sin efectos), `POST` para acciones que cambian el estado de la alarma; 401, 403, 404 y 409 con su significado estándar | [02e, sección 6.2](02e-Tablero-Web-y-Seguridad#62-api-del-servidor-embebido) |
@@ -107,7 +107,7 @@ Los grupos de pruebas M (MQTT y gateway), N (tablero global) e IA (módulo de IA
 |---|---|---|
 | ISR mínima | La ISR solo notifica a una tarea; la lectura y la publicación se hacen fuera de la interrupción | Bloquear otras interrupciones y que el watchdog reinicie el ESP32 |
 | Recursos compartidos protegidos | Mutex `mtxEstado` y `mtxI2C`; colas entre tareas | Datos corruptos cuando dos tareas usan el mismo recurso |
-| QoS según la importancia del mensaje | QoS 0 para lecturas frecuentes; QoS 1 para alertas y órdenes | Perder una alerta sin recargar la red con confirmaciones de cada lectura |
+| QoS según la importancia del mensaje | QoS 0 para lecturas frecuentes; QoS 1 para órdenes; alertas con cola en el ESP32 y mensaje retenido | Perder una alerta sin recargar la red con confirmaciones de cada lectura |
 | Almacenar y reenviar | SQLite antes de la nube; cola `pendientes` sin internet | Perder datos cuando se cae la conexión |
 | Credenciales fuera del código | `secrets.h` y el archivo de configuración del gateway no se suben al repositorio | Publicar contraseñas, tokens o claves de API |
 | Configuración separada del código | Parámetros del punto en `config.h` | Tener que modificar la lógica para instalar otro nodo |

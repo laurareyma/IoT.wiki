@@ -39,20 +39,20 @@ El sistema propuesto llena ese vacío en tres niveles:
 | Concepto | Costo (COP) | Fuente |
 |---|---|---|
 | Sensores y actuadores | 101.100 | [Lista de materiales](02b-Seleccion-de-Sensores#5-lista-de-materiales-y-costos) |
-| Componentes pasivos, transistor, protoboard o PCB, cables | [definir] | |
-| Fuente de 5 V | [definir] | |
-| Carcasa IP67 | [definir] | Cotizar |
-| **Costo directo del nodo** | **[definir]** | |
+| Componentes pasivos, transistor, protoboard o PCB, cables | No cotizado | |
+| Fuente de 5 V | No cotizado | |
+| Carcasa IP67 | No cotizado | Requiere cotización con proveedor |
+| **Costo directo del nodo** | **Más de 101.100** | Solo están cotizados los sensores y actuadores |
 
 ### 3.2 Costo del gateway
 
 | Concepto | Costo (COP) | Fuente |
 |---|---|---|
-| Raspberry Pi | [definir: modelo y precio] | |
-| Tarjeta microSD | [definir] | |
-| Fuente de alimentación | [definir] | |
-| Carcasa | [definir] | |
-| **Costo directo del gateway** | **[definir]** | |
+| Raspberry Pi | No cotizado | El modelo no se registró en esta entrega |
+| Tarjeta microSD | No cotizado | |
+| Fuente de alimentación | No cotizado | |
+| Carcasa | No cotizado | |
+| **Costo directo del gateway** | **No calculado** | Faltan las cotizaciones de las filas anteriores |
 
 ### 3.3 Costo por punto de monitoreo
 

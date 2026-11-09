@@ -64,7 +64,7 @@ El ESP32 tiene dos convertidores. El **ADC2 no se puede usar mientras el Wi-Fi e
 
 Ambos módulos comparten GPIO 21 (SDA) y 22 (SCL), lo cual es válido porque tienen direcciones distintas (0x76 y 0x27) [13]. El bus trabaja en modo estándar (100 kHz).
 
-> **Atención:** los módulos PCF8574 del LCD suelen traer resistencias pull-up a su propio VCC. Si el LCD se alimenta a 5 V, las líneas SDA/SCL quedan a 5 V y entran así al ESP32. Hay tres soluciones: quitar esas pull-ups y dejar solo las de 3.3 V, usar un conversor de nivel, o alimentar el módulo a 3.3 V si el contraste del LCD lo permite. [PENDIENTE: indicar cuál se usó en el prototipo]
+> **Atención:** los módulos PCF8574 del LCD suelen traer resistencias pull-up a su propio VCC. Si el LCD se alimenta a 5 V, las líneas SDA/SCL quedan a 5 V y entran así al ESP32. Hay tres soluciones: quitar esas pull-ups y dejar solo las de 3.3 V, usar un conversor de nivel, o alimentar el módulo a 3.3 V si el contraste del LCD lo permite. Cuál de las tres se aplicó en el prototipo no se registró en esta entrega; el [checklist de armado](#5-checklist-de-armado-antes-de-energizar) exige verificarlo antes de energizar.
 
 ### 3.4 Buzzer con transistor
 
