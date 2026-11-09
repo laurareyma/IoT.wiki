@@ -6,43 +6,63 @@
 
 ## 1. Conclusiones
 
-1. **La fusión de señales evita las falsas alarmas más comunes.** Con pesos de 0.5 para el nivel, 0.3 para la tasa de descenso y 0.2 para la evaporación, el clima por sí solo no puede superar un riesgo de 0.50. Un día caluroso con el tanque lleno no genera alarma, mientras que un nivel bajo acompañado de descenso o de alta evaporación sí la genera. La persistencia de tres muestras y la histéresis de 0.05 evitan que una lectura aislada del ultrasónico prenda o apague la alarma. Las pruebas unitarias lo confirman para los cálculos (escenarios C-03a a C-03e, persistencia e histéresis); falta confirmarlo con el prototipo (C-03 y C-05), porque el protocolo no se ejecutó.
+Cada conclusión indica las pruebas del [protocolo](05-Autoevaluacion-Protocolo-de-Pruebas) que la respaldan.
 
-2. **Separar la medición del servidor web en tareas y núcleos distintos protege el periodo de muestreo.** La ISR del timer solo notifica y la tarea de medición en el núcleo 0 hace la lectura lenta, así que atender el tablero, que corre en su propia tarea, no debería retrasar las mediciones. No se midió: queda por confirmar con C-01 y C-02.
+1. **Mantener la decisión de alertar en el ESP32 hace que la alarma no dependa de la red.** El Challenge 3 agrega gateway, nube e IA, pero ninguno de ellos interviene en la decisión de alertar: la fusión y la actuación se ejecutan en el nodo antes de enviar cualquier dato. Si se caen la WLAN, el gateway o internet, la comunidad sigue recibiendo la alerta en el sitio. *Pruebas: R-01, IA-03.*
 
-3. **La alerta local sigue siendo el canal principal y el tablero es un complemento.** Como la decisión y la actuación se ejecutan en el ESP32, una caída del Wi-Fi no deja a la comunidad sin aviso. Es una consecuencia del diseño; falta confirmarla con R-01 y R-02.
+2. **La fusión de señales evita las falsas alarmas más comunes.** Con pesos de 0.5 para el nivel, 0.3 para la tasa de descenso y 0.2 para la evaporación, el clima por sí solo no puede superar un riesgo de 0.50, así que un día caluroso con el tanque lleno no genera alarma. La persistencia de tres muestras y la histéresis de 0.05 evitan que una lectura aislada del ultrasónico prenda o apague la alarma. Las 25 pruebas unitarias del Challenge 2 confirman los cálculos. *Pruebas con el prototipo: C-03a a C-03e, C-05.*
 
-4. **Se puede cumplir el acceso restringido sin infraestructura adicional.** El filtro de subred y la autenticación Digest corren en el mismo ESP32. La limitación principal es la falta de cifrado (HTTPS). Falta confirmarlo en la red real con S-01 a S-06.
+3. **Separar la medición, la fusión, el servidor web y la publicación MQTT en tareas distintas protege el periodo de muestreo.** La ISR del timer solo notifica; la tarea de medición tiene la prioridad más alta, y `TareaMQTT`, la más baja. Así, un broker lento o caído no retrasa las mediciones ni la alarma. *Pruebas: C-01, C-02.*
 
-5. **El índice de evaporación es útil como indicador relativo, no como medida absoluta.** Resume la influencia de temperatura, humedad y radiación, pero no está en mm/día y el LDR solo da una radiación relativa. Para usarlo en campo hay que calibrarlo contra una estación de referencia.
+4. **Guardar primero en SQLite y después enviar a la nube evita perder datos.** El gateway escribe cada lectura antes de reenviarla, y si no hay internet la deja en cola y la envía después con su hora original. Esto también resuelve una limitación del Challenge 2: el histórico del ESP32 duraba 30 minutos y se perdía al reiniciar. *Pruebas: M-02, M-04.*
 
-6. **La causa probable del descenso se calcula como se diseñó.** Las pruebas unitarias distinguen fuga, evaporación y ningún caso; falta comprobar con el prototipo (C-03c y C-03d) que el ruido del ultrasónico no la haga cambiar de una muestra a otra.
+5. **Procesar en el gateway antes de enviar reduce el tráfico sin retrasar las alertas.** Promediar por minuto disminuye unas 12 veces el número de datos enviados a Ubidots, mientras que los cambios de estado de la alarma se envían de inmediato. *Pruebas: M-03, N-02.*
 
-7. **La validación con el hardware quedó incompleta.** El prototipo está armado y funcionando, pero no se ejecutó el protocolo de pruebas, así que las conclusiones 2, 3 y 4 son resultados esperados del diseño, no resultados medidos. El protocolo quedó listo, con criterios de aceptación definidos de antemano, para ejecutarlo.
+6. **Elegir el QoS según la importancia del mensaje equilibra confiabilidad y tráfico.** Las lecturas, frecuentes y reemplazables, van con QoS 0; las alertas y las órdenes de silenciar, con QoS 1. Como silenciar una alarma que ya está silenciada no tiene efecto, un mensaje duplicado no causa problemas. *Pruebas: M-01, N-04.*
+
+7. **El acceso restringido debe protegerse en cada punto de entrada, no solo en el tablero.** El sistema tiene cuatro puntos de acceso: tablero local, broker, enlace a la nube y tablero global. Cada uno tiene su propia protección. La principal limitación es que el tráfico dentro de la WLAN (HTTP y MQTT local) no va cifrado; el que sale a internet sí. *Pruebas: S-01 a S-06, M-05, N-05.*
+
+8. **La IA es útil como apoyo a la decisión, no como mecanismo de control.** El pronóstico de horas hasta el nivel crítico se calcula con datos medidos, y Gemini lo convierte en una recomendación que la autoridad puede leer sin interpretar gráficas. Que la IA no controle la alarma y que su falla no afecte al resto del sistema reduce el riesgo de que una respuesta equivocada o una API caída pongan en peligro a la comunidad. *Pruebas: IA-01 a IA-03.*
+
+9. **El índice de evaporación es útil como indicador relativo, no como medida absoluta.** Resume la influencia de temperatura, humedad y radiación, pero no está en mm/día y el LDR solo da una radiación relativa. Para usarlo en campo hay que calibrarlo contra una estación de referencia. Esa calibración también mejoraría el pronóstico de la IA, que depende de la tasa de descenso.
 
 ---
 
 ## 2. Retos presentados durante el desarrollo
 
+### 2.1 Challenge 3
+
 | Reto | Qué pasó | Cómo se resolvió |
 |---|---|---|
-| Cambio de restricciones entre challenges | El Challenge 1 prohibía cualquier red; el Challenge 2 exige un tablero web en la WLAN | La alerta local se mantuvo autónoma y el servidor web se agregó como una capa que solo lee el estado |
-| Observaciones de la primera entrega | Faltaban umbrales, pesos, justificación de la evaporación, diagrama de bloques, UML y esquemático | Se definieron y justificaron todos los parámetros ([02c](02c-Arquitectura-y-Logica-de-Fusion)), se agregaron diagramas ([02f](02f-Diagramas-UML)) y un protocolo de pruebas ([05](05-Autoevaluacion-Protocolo-de-Pruebas)) |
+| Cambio de restricciones entre challenges | El Challenge 2 prohibía Raspberry Pi, MQTT y nube; el Challenge 3 los exige | Se conservó el nodo del Challenge 2 y se agregaron el gateway, la nube y la IA como capas que reciben el estado, sin cambiar la decisión de alertar |
+| Transmisión en un hilo independiente | El enunciado pide que también la transmisión se ejecute en una ISR o un hilo | Publicación MQTT en `TareaMQTT`, una tarea FreeRTOS con prioridad menor que la medición |
+| Silenciar desde la nube | La orden debe llegar desde Ubidots hasta el buzzer, pasando por dos brokers | Interruptor de Ubidots → gateway → tema `cmd/alarma` con QoS 1; el gateway registra el origen de cada orden |
+| Volumen de datos hacia la nube | Una lectura cada 5 s por variable supera lo razonable para el plan de la plataforma | El gateway promedia por minuto y solo envía de inmediato los cambios de estado |
+| Pertinencia de la IA | El enunciado exige justificar la IA; un modelo generativo puede equivocarse o no responder | La IA se limita a pronosticar y recomendar con datos medidos; no controla la alarma y tiene un comportamiento definido si la API falla |
+| Seguridad con más puntos de acceso | Pasar de un tablero local a broker, nube y tablero global multiplica los puntos de entrada | Una protección por punto de acceso ([02e, sección 9](02e-Tablero-Web-y-Seguridad#9-seguridad)) y credenciales fuera del repositorio |
+| Observaciones del Challenge 2 | Faltaban el esquemático, las actas y la tabla de roles; quedaron etiquetas pendientes; en la sustentación faltó dominio técnico | Se planearon como tareas en el [Acta 01](08c-Actas-de-Reunion#acta-01--inicio-del-challenge-3); se reforzaron las explicaciones de FreeRTOS, mDNS, la presión y las buenas prácticas en la wiki |
+| Tiempo y tamaño del equipo | Seis días entre el enunciado y la entrega, con un equipo de dos personas | División clara de responsabilidades (gateway y wiki) y reuso de todo lo que ya funcionaba del Challenge 2 |
+
+### 2.2 Retos heredados del Challenge 2 que siguen vigentes
+
+| Reto | Qué pasó | Cómo se resolvió |
+|---|---|---|
 | Medir desde una ISR | El DHT22 y el bus I²C no se pueden usar dentro de una interrupción | La ISR solo notifica a una tarea FreeRTOS, que hace la lectura |
 | Bus I²C compartido entre núcleos | El BMP280 se lee en el núcleo 0 y el LCD se escribe en el núcleo 1 | Mutex `mtxI2C` alrededor de cada acceso al bus |
 | Wi-Fi activo y ADC | El ADC2 del ESP32 no funciona con Wi-Fi encendido | El LDR se mantuvo en el GPIO 34 (ADC1) |
-| Energía | El deep-sleep propuesto en el Challenge 1 es incompatible con un servidor siempre disponible, y el panel solar no se alcanzó a implementar | Alimentación de 5 V en el prototipo; energía solar como trabajo futuro |
-| Tablero sin internet | La WLAN de la alcaldía puede no tener salida a internet para cargar librerías de un CDN | Página y gráfica SVG guardadas en la flash del ESP32; hora calculada en el navegador |
-| Tiempo para validar | No hubo tiempo de ejecutar el protocolo de pruebas con el prototipo antes de la entrega | Se validó la lógica con pruebas unitarias y se dejó el protocolo completo, con procedimiento y criterio por prueba, como primer paso del trabajo futuro |
+| Energía | El servidor web y el cliente MQTT necesitan el Wi-Fi siempre encendido, así que no se puede usar deep-sleep | Alimentación de 5 V en el prototipo; energía solar como trabajo futuro |
 
-### Riesgos de diseño: ¿se materializaron?
+### 2.3 Riesgos de diseño: ¿se materializaron?
 
-| Riesgo identificado en el diseño | ¿Ocurrió en las pruebas? | Observación |
-|---|---|---|
-| Lecturas erráticas del HC-SR04 por olas o condensación | No se evaluó | Se comprueba con P-01 y C-05 |
-| LDR poco representativo de la radiación real | No se evaluó | Se comprueba con P-04, que también revela si el divisor está invertido |
-| Líneas I²C a 5 V por las pull-ups del módulo del LCD | No se evaluó | Se comprueba midiendo SDA/SCL con multímetro (checklist de 02d) |
-| Fuga detectada tarde (la alerta llega solo con nivel < 38 %) | Sí, en los cálculos | La prueba unitaria de C-03d (nivel 60 %, descenso máximo) da riesgo 0.54: PRECAUCION, no ALERTA. Falta verlo con el prototipo |
+| Riesgo identificado en el diseño | Cómo se comprueba |
+|---|---|
+| Lecturas erráticas del HC-SR04 por olas o condensación | P-01 y C-05 |
+| LDR poco representativo de la radiación real, o divisor invertido | P-04 |
+| Líneas I²C a 5 V por las pull-ups del módulo del LCD | Medición de SDA/SCL con multímetro (checklist de [02d](02d-Esquematico-ESP32)) |
+| Fuga detectada tarde (la alerta llega solo con nivel < 38 %) | Ya se observó en los cálculos: la prueba unitaria de C-03d (nivel 60 %, descenso máximo) da riesgo 0.54, PRECAUCION y no ALERTA. Falta verlo con el prototipo |
+| Ruido del ultrasónico que haga variar mucho el pronóstico de la IA | IA-01 |
+| Respuesta lenta o caída de la API de IA | IA-03 |
+| Pérdida de datos durante una caída de internet | M-04 |
 
 ---
 
@@ -50,16 +70,17 @@
 
 | Mejora | Motivo |
 |---|---|
-| **Ejecutar el protocolo de pruebas completo** ([página 05](05-Autoevaluacion-Protocolo-de-Pruebas)) | Validar con mediciones lo que hoy solo está verificado en la lógica; empezar por las pruebas prioritarias del resumen de la página 05 |
-| Alimentación solar con batería LiPo y bajo consumo | Autonomía en veredas sin red eléctrica confiable; exige replantear el servidor siempre encendido (por ejemplo, Wi-Fi solo en horarios o bajo demanda) |
-| HTTPS en el servidor embebido | Cifrar datos y credenciales dentro de la WLAN; permitiría notificaciones del sistema operativo en el navegador |
-| Sensor de radiación calibrado y calibración del índice de evaporación con una estación del IDEAM o la CAR | Pasar de un índice relativo a una estimación en mm/día |
+| Cifrado dentro de la WLAN (HTTPS en el tablero local y MQTT sobre TLS entre nodo y gateway) | Hoy solo va cifrado el enlace que sale a internet. HTTPS permitiría además notificaciones del sistema operativo en el tablero local |
+| Pronóstico entrenado con datos de una temporada seca completa | Hoy el pronóstico extrapola la tendencia reciente; con meses de datos en SQLite se podría modelar el consumo por hora y día de la semana |
+| Validar las recomendaciones de la IA con operadores y funcionarios | Comprobar que las recomendaciones son útiles y comprensibles para quien decide los racionamientos |
 | Ajuste de los pesos con datos reales | Detectar fugas antes (hoy la alerta llega con nivel < 38 %) |
+| Sensor de radiación calibrado y calibración del índice de evaporación con una estación del IDEAM o la CAR | Pasar de un índice relativo a una estimación en mm/día y mejorar el pronóstico |
 | Medición de caudal (YF-S201) | El enunciado admite nivel y/o caudal; el caudal ayudaría a confirmar fugas |
-| Histórico persistente en flash y hora real por NTP o RTC | Hoy el histórico se pierde al reiniciar y cubre 30 min en el prototipo |
-| Varios nodos y un tablero consolidado en la red local | Vigilar varios tanques de un mismo municipio |
-| Carcasa IP54 y protección del ultrasónico | Instalación en campo |
-| Varios usuarios con roles (consulta / operador) | Trazabilidad de quién silencia la alarma |
+| Varios nodos funcionando a la vez con un solo gateway | El diseño ya separa los nodos por identificador en los temas MQTT, pero el prototipo se probó con uno solo |
+| Alimentación solar con batería para el nodo y respaldo de energía para el gateway | Autonomía en veredas sin red eléctrica confiable; exige replantear el Wi-Fi siempre encendido |
+| Carcasa IP67 y protección del ultrasónico contra la condensación | Instalación en campo |
+| Varios usuarios con roles (consulta / operador) en ambos tableros | Trazabilidad de quién silencia la alarma y control de quién puede hacerlo |
+| Notificaciones por SMS | Llegar a operadores sin smartphone o sin datos móviles |
 
 ---
 

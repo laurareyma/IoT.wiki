@@ -48,6 +48,16 @@
 
 [23] *Systems and software engineering — Life cycle processes — Requirements engineering*, ISO/IEC/IEEE 29148:2018, 2018.
 
+[24] *Information technology — Message Queuing Telemetry Transport (MQTT) v3.1.1*, ISO/IEC 20922:2016, International Organization for Standardization, Ginebra, Suiza, 2016.
+
+[25] E. Rescorla, "The Transport Layer Security (TLS) Protocol Version 1.3," IETF, RFC 8446, ago. 2018.
+
+[26] D. Mills, J. Martin, J. Burbank y W. Kasch, "Network Time Protocol Version 4: Protocol and Algorithms Specification," IETF, RFC 5905, jun. 2010.
+
+[27] *Information technology — Artificial intelligence — Guidance on risk management*, ISO/IEC 23894:2023, International Organization for Standardization, Ginebra, Suiza, 2023.
+
+[28] Congreso de la República de Colombia, "Ley Estatutaria 1581 de 2012, por la cual se dictan disposiciones generales para la protección de datos personales," Bogotá, Colombia, oct. 2012.
+
 
 ---
 

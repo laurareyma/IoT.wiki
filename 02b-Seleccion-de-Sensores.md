@@ -45,7 +45,7 @@ El LDR **no mide radiación solar en W/m²** como un piranómetro: solo responde
 |---|---|---|
 | Piranómetro | LDR | Un piranómetro cuesta mucho más que el resto del nodo; para el prototipo basta una medida relativa |
 | BME280 (presión + humedad + temperatura) | BMP280 (presión + temperatura) | La humedad ya la mide el DHT22; el BMP280 es más barato y más fácil de conseguir |
-| Sensor de nivel sumergible (presión hidrostática) | HC-SR04 | No toca el agua (no se ensucia ni se corroe) y cuesta menos; a cambio es sensible a la condensación (ver riesgos en [02c](02c-Arquitectura-y-Logica-de-Fusion#6-riesgos-y-trade-offs)) |
+| Sensor de nivel sumergible (presión hidrostática) | HC-SR04 | No toca el agua (no se ensucia ni se corroe) y cuesta menos; a cambio es sensible a la condensación (ver riesgos en [02c](02c-Arquitectura-y-Logica-de-Fusion#7-riesgos-y-trade-offs)) |
 | Caudalímetro YF-S201 | Solo nivel | El enunciado pide nivel **y/o** caudal; el nivel responde directamente a "cuánta agua queda" en un tanque o reservorio |
 
 ---

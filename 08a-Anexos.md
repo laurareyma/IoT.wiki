@@ -87,7 +87,7 @@ Quien llama estas funciones debe tener tomado `mtxEstado`.
 | Función | Qué hace |
 |---|---|
 | `servidorIniciar()` | Wi-Fi en modo estación sin ahorro de energía, reconexión automática, mDNS y rutas |
-| `configurarRutas()` | Middleware de filtro de IP (403), middleware Digest (401) y rutas de la API; ver [02e](02e-Tablero-Web-y-Seguridad#4-api-del-servidor-embebido) |
+| `configurarRutas()` | Middleware de filtro de IP (403), middleware Digest (401) y rutas de la API; ver [02e](02e-Tablero-Web-y-Seguridad#62-api-del-servidor-embebido) |
 | `ipPermitida()` | Misma subred del ESP32 y, si `FILTRAR_POR_LISTA`, IP en `IPS_AUTORIZADAS` |
 | `escribirEstadoJSON()` | Serializa el estado actual |
 | `servidorPublicarLectura()` / `servidorPublicarAlerta()` | Envía los eventos SSE `lectura` y `alerta` si hay clientes conectados |
@@ -123,11 +123,12 @@ Resultado: **25 de 25 pruebas superadas**.
 
 ## D. Actas de reunión
 
-[PENDIENTE: actas de cada reunión del equipo, con fecha, asistentes, temas, decisiones, tareas asignadas con responsable y fecha, y evaluación de lo acordado en la reunión anterior. En la primera entrega no se adjuntaron y la rúbrica las exige]
+Las actas están en [Actas de Reunión](08c-Actas-de-Reunion).
 
 | Fecha | Tema principal | Enlace |
 |---|---|---|
-| | | |
+| 03/11/2026 | Inicio del Challenge 3 | [Acta 01](08c-Actas-de-Reunion#acta-01--inicio-del-challenge-3) |
+| 06/11/2026 | Seguimiento del avance | [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
 
 ---
 

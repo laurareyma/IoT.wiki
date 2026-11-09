@@ -82,7 +82,7 @@ Reproducir en laboratorio las condiciones de un punto de almacenamiento de agua 
 
 ## 7. Procedimiento general
 
-1. Armar el circuito y revisar el [checklist de armado](02d-Esquematico-ESP32#4-checklist-de-armado-antes-de-energizar).
+1. Armar el circuito y revisar el [checklist de armado](02d-Esquematico-ESP32#5-checklist-de-armado-antes-de-energizar).
 2. Medir con la regla la altura sensor–fondo y configurarla en `TANQUE_ALTURA_CM`.
 3. Cargar el firmware, abrir el Monitor Serie y anotar la IP que aparece en el LCD.
 4. Esperar 30 s para que se llene la ventana móvil (`ventana_llena = true` en el tablero).

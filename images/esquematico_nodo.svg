@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1500" height="960" fill="#ffffff"/>
+<style>.w{stroke:#1f2937;stroke-width:2;fill:none}.p5{stroke:#c0392b}.p3{stroke:#d35400}.sda{stroke:#2563eb}.scl{stroke:#7c3aed}.box{fill:#f3f4f6;stroke:#111827;stroke-width:2}.esp{fill:#e8f1fb;stroke:#0b3d91;stroke-width:2.5}.t{fill:#111827}.s{fill:#4b5563;font-size:11px}.h{font-size:15px;font-weight:bold;fill:#111827}</style>
+<text x="750.0" y="32" class="h" text-anchor="middle">Esquemático de interconexión del nodo — ESP32 DevKit (Challenge 3)</text>
+<rect x="620" y="190" width="260" height="650" rx="6" class="esp"/>
+<text x="750.0" y="210" class="h" text-anchor="middle">ESP32 DevKit</text>
+<text x="750.0" y="226" class="s" text-anchor="middle">Wi-Fi 802.11 b/g/n · FreeRTOS</text>
+<text x="690" y="250" class="t" text-anchor="middle">VIN</text>
+<polyline class="w p5" points="690,190 690,170"/>
+<line x1="690" y1="170" x2="690" y2="156" stroke="#c0392b" stroke-width="2"/>
+<line x1="680" y1="156" x2="700" y2="156" stroke="#c0392b" stroke-width="2.5"/>
+<text x="690" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">5 V</text>
+<text x="810" y="250" class="t" text-anchor="middle">3V3</text>
+<polyline class="w p3" points="810,190 810,170"/>
+<line x1="810" y1="170" x2="810" y2="156" stroke="#d35400" stroke-width="2"/>
+<line x1="800" y1="156" x2="820" y2="156" stroke="#d35400" stroke-width="2.5"/>
+<text x="810" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#d35400">3V3</text>
+<text x="750" y="826" class="t" text-anchor="middle">GND</text>
+<polyline class="w" points="750,840 750,850"/>
+<line x1="736" y1="850" x2="764" y2="850" stroke="#1f2937" stroke-width="2"/>
+<line x1="741" y1="855" x2="759" y2="855" stroke="#1f2937" stroke-width="2"/>
+<line x1="746" y1="860" x2="754" y2="860" stroke="#1f2937" stroke-width="2"/>
+<text x="750" y="270" class="s" text-anchor="middle">USB 5 V (fuente o PC)</text>
+<rect x="80" y="200" width="180" height="145" rx="6" class="box"/>
+<text x="170.0" y="220" class="h" text-anchor="middle">HC-SR04</text>
+<text x="170.0" y="236" class="s" text-anchor="middle">ultrasónico</text>
+<text x="252" y="244" class="t" text-anchor="end">VCC</text>
+<text x="252" y="274" class="t" text-anchor="end">TRIG</text>
+<text x="252" y="304" class="t" text-anchor="end">ECHO</text>
+<text x="252" y="334" class="t" text-anchor="end">GND</text>
+<polyline class="w p5" points="260,240 290,240"/>
+<line x1="290" y1="240" x2="290" y2="226" stroke="#c0392b" stroke-width="2"/>
+<line x1="280" y1="226" x2="300" y2="226" stroke="#c0392b" stroke-width="2.5"/>
+<text x="290" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">5 V</text>
+<polyline class="w" points="260,330 275,330"/>
+<polyline class="w" points="275,330 275,340"/>
+<line x1="261" y1="340" x2="289" y2="340" stroke="#1f2937" stroke-width="2"/>
+<line x1="266" y1="345" x2="284" y2="345" stroke="#1f2937" stroke-width="2"/>
+<line x1="271" y1="350" x2="279" y2="350" stroke="#1f2937" stroke-width="2"/>
+<polyline class="w" points="260,270 560,270 560,360 620,360"/>
+<text x="628" y="364" class="t" text-anchor="start">GPIO 5</text>
+<polyline class="w" points="330,300 340,300 345.0,307 355.0,293 365.0,307 375.0,293 385.0,307 395.0,293 400,300 410,300"/>
+<text x="370.0" y="288" class="s" text-anchor="middle">R1 1 kΩ</text>
+<polyline class="w" points="260,300 330,300"/>
+<polyline class="w" points="410,300 500,300 500,410 620,410"/>
+<circle cx="500" cy="410" r="4" fill="#1f2937"/>
+<polyline class="w" points="500,410 500,420 507,423.3333333333333 493,430.0 507,436.6666666666667 493,443.3333333333333 507,450.0 493,456.6666666666667 500,460 500,470"/>
+<text x="488" y="444.0" class="s" text-anchor="end">R2 2 kΩ</text>
+<polyline class="w" points="500,470 500,480"/>
+<line x1="486" y1="480" x2="514" y2="480" stroke="#1f2937" stroke-width="2"/>
+<line x1="491" y1="485" x2="509" y2="485" stroke="#1f2937" stroke-width="2"/>
+<line x1="496" y1="490" x2="504" y2="490" stroke="#1f2937" stroke-width="2"/>
+<text x="628" y="414" class="t" text-anchor="start">GPIO 18</text>
+<text x="512" y="398" class="s" text-anchor="start">≈3.3 V</text>
+<rect x="80" y="470" width="180" height="105" rx="6" class="box"/>
+<text x="170.0" y="490" class="h" text-anchor="middle">DHT22</text>
+<text x="170.0" y="506" class="s" text-anchor="middle">temp. / humedad</text>
+<text x="252" y="504" class="t" text-anchor="end">VCC</text>
+<text x="252" y="529" class="t" text-anchor="end">DATA</text>
+<text x="252" y="559" class="t" text-anchor="end">GND</text>
+<polyline class="w p3" points="260,500 290,500"/>
+<line x1="290" y1="500" x2="290" y2="486" stroke="#d35400" stroke-width="2"/>
+<line x1="280" y1="486" x2="300" y2="486" stroke="#d35400" stroke-width="2.5"/>
+<text x="290" y="480" text-anchor="middle" font-size="12" font-weight="bold" fill="#d35400">3V3</text>
+<polyline class="w" points="260,555 275,555"/>
+<polyline class="w" points="275,555 275,565"/>
+<line x1="261" y1="565" x2="289" y2="565" stroke="#1f2937" stroke-width="2"/>
+<line x1="266" y1="570" x2="284" y2="570" stroke="#1f2937" stroke-width="2"/>
+<line x1="271" y1="575" x2="279" y2="575" stroke="#1f2937" stroke-width="2"/>
+<polyline class="w" points="260,525 620,525"/>
+<circle cx="370" cy="525" r="4" fill="#1f2937"/>
+<text x="628" y="529" class="t" text-anchor="start">GPIO 4</text>
+<polyline class="w" points="370,455 370,465 377,469.1666666666667 363,477.5 377,485.8333333333333 363,494.1666666666667 377,502.5 363,510.8333333333333 370,515 370,525"/>
+<text x="358" y="494.0" class="s" text-anchor="end">R3 10 kΩ</text>
+<polyline class="w p3" points="370,455 370,450"/>
+<line x1="370" y1="450" x2="370" y2="436" stroke="#d35400" stroke-width="2"/>
+<line x1="360" y1="436" x2="380" y2="436" stroke="#d35400" stroke-width="2.5"/>
+<text x="370" y="430" text-anchor="middle" font-size="12" font-weight="bold" fill="#d35400">3V3</text>
+<rect x="80" y="620" width="180" height="95" rx="6" class="box"/>
+<text x="170.0" y="640" class="h" text-anchor="middle">BMP280</text>
+<text x="170.0" y="656" class="s" text-anchor="middle">presión · 0x76</text>
+<text x="252" y="649" class="t" text-anchor="end">VCC</text>
+<text x="252" y="669" class="t" text-anchor="end">SDA</text>
+<text x="252" y="689" class="t" text-anchor="end">SCL</text>
+<text x="252" y="709" class="t" text-anchor="end">GND</text>
+<polyline class="w p3" points="260,645 290,645"/>
+<line x1="290" y1="645" x2="290" y2="631" stroke="#d35400" stroke-width="2"/>
+<line x1="280" y1="631" x2="300" y2="631" stroke="#d35400" stroke-width="2.5"/>
+<text x="290" y="625" text-anchor="middle" font-size="12" font-weight="bold" fill="#d35400">3V3</text>
+<polyline class="w" points="260,705 275,705"/>
+<polyline class="w" points="275,705 275,715"/>
+<line x1="261" y1="715" x2="289" y2="715" stroke="#1f2937" stroke-width="2"/>
+<line x1="266" y1="720" x2="284" y2="720" stroke="#1f2937" stroke-width="2"/>
+<line x1="271" y1="725" x2="279" y2="725" stroke="#1f2937" stroke-width="2"/>
+<rect x="80" y="760" width="180" height="110" rx="6" class="box"/>
+<text x="170.0" y="780" class="h" text-anchor="middle">LCD 16×2 I²C</text>
+<text x="170.0" y="796" class="s" text-anchor="middle">PCF8574 · 0x27</text>
+<text x="252" y="804" class="t" text-anchor="end">VCC</text>
+<text x="252" y="824" class="t" text-anchor="end">SDA</text>
+<text x="252" y="844" class="t" text-anchor="end">SCL</text>
+<text x="252" y="864" class="t" text-anchor="end">GND</text>
+<polyline class="w p5" points="260,800 290,800"/>
+<line x1="290" y1="800" x2="290" y2="786" stroke="#c0392b" stroke-width="2"/>
+<line x1="280" y1="786" x2="300" y2="786" stroke="#c0392b" stroke-width="2.5"/>
+<text x="290" y="780" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">5 V</text>
+<polyline class="w" points="260,860 275,860"/>
+<polyline class="w" points="275,860 275,870"/>
+<line x1="261" y1="870" x2="289" y2="870" stroke="#1f2937" stroke-width="2"/>
+<line x1="266" y1="875" x2="284" y2="875" stroke="#1f2937" stroke-width="2"/>
+<line x1="271" y1="880" x2="279" y2="880" stroke="#1f2937" stroke-width="2"/>
+<polyline class="w sda" points="260,665 620,665"/>
+<polyline class="w scl" points="260,685 620,685"/>
+<polyline class="w sda" points="260,820 450,820 450,665"/>
+<circle cx="450" cy="665" r="4" fill="#1f2937"/>
+<polyline class="w scl" points="260,840 480,840 480,685"/>
+<circle cx="480" cy="685" r="4" fill="#1f2937"/>
+<text x="628" y="669" class="t" text-anchor="start">GPIO 21 (SDA)</text>
+<text x="628" y="689" class="t" text-anchor="start">GPIO 22 (SCL)</text>
+<text x="295" y="742" class="s" text-anchor="start">Bus I²C compartido</text>
+<polyline class="w" points="880,310 1000,310"/>
+<circle cx="1000" cy="310" r="4" fill="#1f2937"/>
+<text x="872" y="314" class="t" text-anchor="end">GPIO 34 (ADC1)</text>
+<polyline class="w" points="1000,220 1000,230 1007,234.16666666666666 993,242.5 1007,250.83333333333334 993,259.1666666666667 1007,267.5 993,275.8333333333333 1000,280 1000,290"/>
+<circle cx="1000" cy="255" r="22" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="1040" y1="225" x2="1026" y2="239" stroke="#1f2937" stroke-width="1.5"/><polygon points="1026,239 1028,231 1034,237" fill="#1f2937"/>
+<line x1="1050" y1="235" x2="1036" y2="249" stroke="#1f2937" stroke-width="1.5"/><polygon points="1036,249 1038,241 1044,247" fill="#1f2937"/>
+<polyline class="w p3" points="1000,220 1000,210"/>
+<line x1="1000" y1="210" x2="1000" y2="196" stroke="#d35400" stroke-width="2"/>
+<line x1="990" y1="196" x2="1010" y2="196" stroke="#d35400" stroke-width="2.5"/>
+<text x="1000" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#d35400">3V3</text>
+<polyline class="w" points="1000,290 1000,310"/>
+<text x="1060" y="262" class="t" text-anchor="start">LDR</text>
+<polyline class="w" points="1000,310 1000,320 1007,323.3333333333333 993,330.0 1007,336.6666666666667 993,343.3333333333333 1007,350.0 993,356.6666666666667 1000,360 1000,370"/>
+<text x="1012" y="344.0" class="s" text-anchor="start">R4 10 kΩ</text>
+<polyline class="w" points="1000,370 1000,380"/>
+<line x1="986" y1="380" x2="1014" y2="380" stroke="#1f2937" stroke-width="2"/>
+<line x1="991" y1="385" x2="1009" y2="385" stroke="#1f2937" stroke-width="2"/>
+<line x1="996" y1="390" x2="1004" y2="390" stroke="#1f2937" stroke-width="2"/>
+<text x="1090" y="330" class="s" text-anchor="start">Más luz → más voltaje → lectura mayor</text>
+<text x="872" y="444" class="t" text-anchor="end">GPIO 26</text>
+<polyline class="w" points="880,440 940,440"/>
+<polyline class="w" points="940,440 950,440 955.0,447 965.0,433 975.0,447 985.0,433 995.0,447 1005.0,433 1010,440 1020,440"/>
+<text x="980.0" y="428" class="s" text-anchor="middle">220 Ω</text>
+<polyline class="w" points="1020,440 1030,440"/>
+<polygon points="1030,430 1030,450 1048,440" fill="#16a34a" stroke="#1f2937" stroke-width="2"/>
+<line x1="1048" y1="430" x2="1048" y2="450" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="1036" y1="427" x2="1042" y2="419" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="1044" y1="427" x2="1050" y2="419" stroke="#1f2937" stroke-width="1.5"/>
+<polyline class="w" points="1048,440 1060,440"/>
+<text x="1039" y="466" class="s" text-anchor="middle">LED verde</text>
+<polyline class="w" points="1060,440 1100,440"/>
+<polyline class="w" points="1100,440 1100,450"/>
+<line x1="1086" y1="450" x2="1114" y2="450" stroke="#1f2937" stroke-width="2"/>
+<line x1="1091" y1="455" x2="1109" y2="455" stroke="#1f2937" stroke-width="2"/>
+<line x1="1096" y1="460" x2="1104" y2="460" stroke="#1f2937" stroke-width="2"/>
+<text x="872" y="504" class="t" text-anchor="end">GPIO 33</text>
+<polyline class="w" points="880,500 940,500"/>
+<polyline class="w" points="940,500 950,500 955.0,507 965.0,493 975.0,507 985.0,493 995.0,507 1005.0,493 1010,500 1020,500"/>
+<text x="980.0" y="488" class="s" text-anchor="middle">220 Ω</text>
+<polyline class="w" points="1020,500 1030,500"/>
+<polygon points="1030,490 1030,510 1048,500" fill="#f59e0b" stroke="#1f2937" stroke-width="2"/>
+<line x1="1048" y1="490" x2="1048" y2="510" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="1036" y1="487" x2="1042" y2="479" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="1044" y1="487" x2="1050" y2="479" stroke="#1f2937" stroke-width="1.5"/>
+<polyline class="w" points="1048,500 1060,500"/>
+<text x="1039" y="526" class="s" text-anchor="middle">LED ámbar</text>
+<polyline class="w" points="1060,500 1100,500"/>
+<polyline class="w" points="1100,500 1100,510"/>
+<line x1="1086" y1="510" x2="1114" y2="510" stroke="#1f2937" stroke-width="2"/>
+<line x1="1091" y1="515" x2="1109" y2="515" stroke="#1f2937" stroke-width="2"/>
+<line x1="1096" y1="520" x2="1104" y2="520" stroke="#1f2937" stroke-width="2"/>
+<text x="872" y="564" class="t" text-anchor="end">GPIO 25</text>
+<polyline class="w" points="880,560 940,560"/>
+<polyline class="w" points="940,560 950,560 955.0,567 965.0,553 975.0,567 985.0,553 995.0,567 1005.0,553 1010,560 1020,560"/>
+<text x="980.0" y="548" class="s" text-anchor="middle">220 Ω</text>
+<polyline class="w" points="1020,560 1030,560"/>
+<polygon points="1030,550 1030,570 1048,560" fill="#dc2626" stroke="#1f2937" stroke-width="2"/>
+<line x1="1048" y1="550" x2="1048" y2="570" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="1036" y1="547" x2="1042" y2="539" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="1044" y1="547" x2="1050" y2="539" stroke="#1f2937" stroke-width="1.5"/>
+<polyline class="w" points="1048,560 1060,560"/>
+<text x="1039" y="586" class="s" text-anchor="middle">LED rojo</text>
+<polyline class="w" points="1060,560 1100,560"/>
+<polyline class="w" points="1100,560 1100,570"/>
+<line x1="1086" y1="570" x2="1114" y2="570" stroke="#1f2937" stroke-width="2"/>
+<line x1="1091" y1="575" x2="1109" y2="575" stroke="#1f2937" stroke-width="2"/>
+<line x1="1096" y1="580" x2="1104" y2="580" stroke="#1f2937" stroke-width="2"/>
+<text x="872" y="704" class="t" text-anchor="end">GPIO 32</text>
+<polyline class="w" points="880,700 940,700"/>
+<polyline class="w" points="940,700 950,700 955.0,707 965.0,693 975.0,707 985.0,693 995.0,707 1005.0,693 1010,700 1020,700"/>
+<text x="980.0" y="688" class="s" text-anchor="middle">R5 1 kΩ</text>
+<polyline class="w" points="1020,700 1180,700"/>
+<line x1="1180" y1="675" x2="1180" y2="725" stroke="#1f2937" stroke-width="3"/>
+<polyline class="w" points="1180,688 1210,665 1210,640"/>
+<polyline class="w" points="1180,712 1210,735 1210,750"/>
+<polygon points="1210,735 1198,733 1204,724" fill="#1f2937"/>
+<circle cx="1192" cy="700" r="34" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="1240" y="705" class="t" text-anchor="start">Q1 2N2222A</text>
+<text x="1240" y="722" class="s" text-anchor="start">(NPN)</text>
+<polyline class="w" points="1210,750 1210,760"/>
+<line x1="1196" y1="760" x2="1224" y2="760" stroke="#1f2937" stroke-width="2"/>
+<line x1="1201" y1="765" x2="1219" y2="765" stroke="#1f2937" stroke-width="2"/>
+<line x1="1206" y1="770" x2="1214" y2="770" stroke="#1f2937" stroke-width="2"/>
+<rect x="1190" y="590" width="40" height="50" rx="4" fill="#fde68a" stroke="#1f2937" stroke-width="2"/>
+<text x="1210" y="620" class="t" text-anchor="middle">BZ</text>
+<text x="1245" y="615" class="t" text-anchor="start">Buzzer activo</text>
+<text x="1245" y="632" class="s" text-anchor="start">5 V</text>
+<polyline class="w p5" points="1210,590 1210,575"/>
+<line x1="1210" y1="575" x2="1210" y2="561" stroke="#c0392b" stroke-width="2"/>
+<line x1="1200" y1="561" x2="1220" y2="561" stroke="#c0392b" stroke-width="2.5"/>
+<text x="1210" y="555" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">5 V</text>
+<rect x="960" y="790" width="500" height="130" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1210" y="812" class="h" text-anchor="middle">Interconexión inalámbrica con el gateway</text>
+<text x="975" y="838" class="t" text-anchor="start">ESP32 ⟶ Wi-Fi 2.4 GHz (WPA2) ⟶ router de la alcaldía ⟶ Raspberry Pi</text>
+<text x="975" y="858" class="s" text-anchor="start">MQTT al broker Mosquitto, puerto 1883 · HTTP del tablero local, puerto 80</text>
+<text x="975" y="878" class="s" text-anchor="start">Raspberry Pi: fuente propia de 5 V; conectada al router por Ethernet o Wi-Fi</text>
+<text x="975" y="898" class="s" text-anchor="start">Sin cables entre el nodo y el gateway: solo comparten la red</text>
+<path d="M880 760 Q 920 780 960 800" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="40" y="940" class="s" text-anchor="start">Todas las tierras (GND) son comunes. Colores: rojo = 5 V, naranja = 3.3 V, azul = SDA, morado = SCL. Pines según config.h del firmware.</text>
+</svg>
