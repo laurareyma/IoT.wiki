@@ -12,6 +12,7 @@ Repositorio: [`laurareyma/IoT`](https://github.com/laurareyma/IoT)
 |---|---|
 | [`firmware/monitor_hidrico/`](https://github.com/laurareyma/IoT/tree/main/firmware/monitor_hidrico) | Firmware del nodo ESP32 (Challenge 2 + cliente MQTT del Challenge 3) |
 | [`firmware/monitor_hidrico/README.md`](https://github.com/laurareyma/IoT/blob/main/firmware/monitor_hidrico/README.md) | Cómo compilar y cargar, librerías, API |
+| [`gateway/`](https://github.com/laurareyma/IoT/tree/main/gateway) | Programa del gateway en Python (`gateway.py`), esquema de SQLite (`schema.sql`), sus 19 pruebas, configuración de Mosquitto (usuarios y lista de control de acceso) y servicio de systemd. Instalación en su [README](https://github.com/laurareyma/IoT/blob/main/gateway/README.md) |
 | [`firmware/pruebas/`](https://github.com/laurareyma/IoT/tree/main/firmware/pruebas) | Pruebas unitarias de la lógica de fusión y de la alarma; `analizar_csv.py` para obtener estadísticas y gráficas del log serie |
 | [`Anexos/reto1.ino`](https://github.com/laurareyma/IoT/blob/main/Anexos/reto1.ino) | Firmware del Challenge 1 (histórico) |
 
@@ -115,6 +116,20 @@ Página HTML/CSS/JS de ~11 KB guardada en la flash. Carga el estado, el históri
 ### B.9 `config.h`, `tipos.h`, `recursos.h`, `sistema.h`
 
 Configuración del punto de monitoreo, estructuras de datos compartidas, mutex y estado global. Toda constante ajustable está en `config.h`, con su justificación en [02c, sección 3.2](02c-Arquitectura-y-Logica-de-Fusion#32-parámetros-y-umbrales-de-todas-las-variables).
+
+### B.10 `gateway/gateway.py` — Gateway (Raspberry Pi)
+
+| Componente | Qué hace |
+|---|---|
+| `BaseDatos` | SQLite en modo WAL con las tablas `lecturas`, `eventos`, `predicciones` y `pendientes`; índice por nodo y hora; promedio por minuto con una consulta |
+| `Gateway._local_mensaje()` | Recibe `sabana/#` de Mosquitto: guarda cada lectura antes de cualquier otra cosa (CD-06); las alertas y la conexión van a Ubidots de inmediato |
+| `Gateway.enviar_promedios()` | Al cerrar cada minuto, envía a Ubidots el promedio de cada variable con la hora de ese minuto |
+| `Gateway.publicar_ubidots()` / `reenviar_pendientes()` | Publica por MQTT sobre TLS; sin conexión guarda en `pendientes` y reenvía en orden al volver (CD-07) |
+| `Gateway._ubi_mensaje()` | Interruptor `silenciar` de Ubidots → `sabana/<nodo>/cmd/alarma`; registra el origen y devuelve el interruptor a 0 |
+| `pronosticar()` / `regresion_lineal()` | Casos de [02c, sección 4.2](02c-Arquitectura-y-Logica-de-Fusion#42-pronóstico-de-horas-hasta-el-nivel-crítico), en orden; excluye las lecturas sin eco del HC-SR04 |
+| `recomendar()` / `consultar_gemini()` / `recomendacion_plantilla()` | API de Gemini con respuesta en JSON y 10 s como máximo; si falla, plantilla de [02c, sección 4.4](02c-Arquitectura-y-Logica-de-Fusion#44-si-la-api-de-gemini-falla) |
+
+Pruebas: `python3 test_gateway.py` (19 pruebas; no necesitan red ni hardware).
 
 ---
 

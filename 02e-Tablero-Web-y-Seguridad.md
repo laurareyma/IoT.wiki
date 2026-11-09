@@ -152,10 +152,12 @@ Usar el mismo formato en la API local y en MQTT evita mantener dos versiones de 
 
 | Tabla | Campos principales | Para qué |
 |---|---|---|
-| `lecturas` | nodo, hora de llegada (UTC), `t` del nodo, nivel, temperatura, humedad, presión, LDR, evaporación, riesgo, estado, causa | Histórico completo (una fila por medición, cada 5 s). Los promedios por minuto que usan Ubidots y el módulo de IA se calculan a partir de esta tabla agrupando por minuto |
+| `lecturas` | nodo, hora de llegada (UTC), `t` del nodo, nivel, temperatura, humedad, presión, LDR, evaporación, riesgo, estado, causa y validez de cada sensor (`nivel_ok`, `dht_ok`, `bmp_ok`) | Histórico completo (una fila por medición, cada 5 s). Los promedios por minuto que usan Ubidots y el módulo de IA se calculan a partir de esta tabla agrupando por minuto |
 | `eventos` | nodo, hora, tipo (alerta, silenciar, rearmar, conexión), origen (tablero local, Ubidots, automático) | Trazabilidad de quién actuó sobre la alarma |
 | `predicciones` | nodo, hora, horas hasta el nivel crítico, recomendación, modelo usado | Registro de lo que dijo la IA y cuándo |
-| `pendientes` | mensaje para Ubidots, hora | Cola de envío cuando no hay internet |
+| `pendientes` | tema y mensaje para Ubidots (con la marca de tiempo original), hora | Cola de envío cuando no hay internet |
+
+La base de datos usa el modo WAL de SQLite, que reduce el riesgo de corrupción de la microSD ante un corte de energía, y un índice por nodo y hora. Las lecturas en que el HC-SR04 no dio eco quedan guardadas, pero el módulo de IA no las usa: el firmware asume tanque vacío en ese caso y eso falsearía el pronóstico. Código: [`gateway/gateway.py`](https://github.com/laurareyma/IoT/blob/main/gateway/gateway.py).
 
 El gateway tiene hora real (NTP), así que cada registro queda con fecha y hora. Así se resuelve una limitación del Challenge 2: el histórico del ESP32 está en RAM, cubre solo 30 min y se pierde al reiniciar.
 

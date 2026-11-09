@@ -72,7 +72,7 @@ El ESP32 nunca sale a internet: solo habla con los navegadores de la WLAN y con 
 
 ## 2. Diagrama de módulos del firmware
 
-Cada clase del diagrama corresponde a un archivo del firmware ([`firmware/monitor_hidrico`](https://github.com/laurareyma/IoT/tree/main/firmware/monitor_hidrico)). El módulo `mqtt.cpp` es el que se agrega en el Challenge 3.
+Cada clase del diagrama corresponde a un archivo del firmware ([`firmware/monitor_hidrico`](https://github.com/laurareyma/IoT/tree/main/firmware/monitor_hidrico)). El módulo `mqtt_cliente.cpp` es el que se agrega en el Challenge 3; los nombres de sus funciones son los del código.
 
 ```mermaid
 classDiagram
@@ -137,13 +137,18 @@ classDiagram
         +servidorPublicarAlerta()
         -ipPermitida(IPAddress) bool
     }
-    class Mqtt["mqtt.cpp"] {
+    class Mqtt["mqtt_cliente.cpp"] {
         -QueueHandle qMQTT
+        -PubSubClient clienteMQTT
         +mqttIniciar()
-        +TareaMQTT()
-        +mqttEncolarLectura(EstadoSistema)
-        +mqttEncolarAlerta(EstadoSistema)
-        -alRecibirOrden(tema, mensaje)
+        +mqttAvisarLectura()
+        +mqttAvisarCambioAlarma(t, estado, riesgo, causa, origen)
+        +mqttConectado() bool
+        -TareaMQTT()
+        -conectarBroker() bool
+        -publicarLectura()
+        -publicarCambio(CambioAlarma) bool
+        -alRecibirOrden(tema, datos, largo)
     }
     Principal --> Sensores : TareaMedicion
     Sensores ..> Lectura : produce
@@ -153,10 +158,11 @@ classDiagram
     Principal --> Actuacion : cada 250 ms
     Principal --> Historico : mtxEstado
     Principal --> Servidor : eventos SSE
-    Principal --> Mqtt : cola qMQTT
+    Principal --> Mqtt : mqttAvisarLectura / cola qMQTT
+    Mqtt --> Servidor : escribirEstadoJSON (mensaje lectura)
     Servidor --> Historico : lee (mtxEstado)
     Servidor --> Principal : silenciar / rearmar (IP)
-    Mqtt --> Principal : silenciar / rearmar (Ubidots)
+    Mqtt --> Principal : alarmaSilenciarRemoto / alarmaRearmarRemoto
 ```
 
 `alarmaSilenciar()` y `alarmaRearmar()` reciben el **origen** de la orden (la IP del cliente local o "Ubidots") para anotarlo en el registro de eventos.
@@ -167,44 +173,50 @@ classDiagram
 
 ```mermaid
 classDiagram
-    class Suscriptor["Suscriptor MQTT local"] {
-        +conectar(Mosquitto)
-        +alRecibir(tema, json)
-        +publicarOrden(nodo, orden)
+    class Gateway["Gateway (gateway.py)"] {
+        +ejecutar()
+        +publicar_ubidots(nodo, mensaje, ts)
+        +reenviar_pendientes()
+        +enviar_promedios(inicio_minuto)
+        +ejecutar_ia()
+        -local_mensaje(msg)
+        -procesar_alerta(nodo, json)
+        -procesar_conexion(nodo, texto)
+        -ubi_mensaje(msg)
     }
-    class Almacen["Almacenamiento SQLite"] {
-        +guardarLectura(nodo, json)
-        +guardarEvento(nodo, tipo, origen)
-        +guardarPrediccion(nodo, horas, texto, modelo)
-        +encolarPendiente(mensaje)
-        +leerPendientes() lista
+    class BaseDatos["BaseDatos (SQLite)"] {
+        +guardar_lectura(nodo, json, ts)
+        +guardar_evento(nodo, tipo, origen, detalle, ts)
+        +guardar_prediccion(nodo, Pronostico, prioridad, texto, modelo, ts)
+        +encolar_pendiente(tema, mensaje, ts)
+        +pendientes() lista
+        +promedio_minuto(nodo, inicio) dict
+        +niveles_por_minuto(nodo, desde) lista
+        +ultima_lectura(nodo)
     }
-    class Procesador["Procesamiento local"] {
-        +promedioPorMinuto(nodo) dict
-        +detectarCambioDeEstado(nodo) bool
+    class ModuloIA["Módulo de IA (funciones)"] {
+        +pronosticar(puntos, nivel_actual) Pronostico
+        +regresion_lineal(puntos) a, b, R2
+        +recomendar(Pronostico, ultima) prioridad, texto, modelo
+        +consultar_gemini(prompt) texto
+        +validar_respuesta(texto)
+        +recomendacion_plantilla(Pronostico, causa)
     }
-    class EnlaceUbidots["Enlace con Ubidots"] {
-        +conectarTLS(token)
-        +publicar(nodo, variables)
-        +alRecibirSilenciar(nodo, valor)
-        +reenviarPendientes()
+    class Pronostico {
+        +int caso
+        +float horas_restantes
+        +float pendiente
+        +float r2
+        +str confianza
+        +bool consultar_gemini
     }
-    class ModuloIA["Módulo de IA"] {
-        +pronosticar(nodo) Pronostico
-        +recomendar(Pronostico) Recomendacion
-        -plantilla(Pronostico) Recomendacion
-    }
-    Suscriptor --> Almacen : cada mensaje
-    Suscriptor --> EnlaceUbidots : alertas y conexión (inmediato)
-    Procesador --> Almacen : lee lecturas
-    Procesador --> EnlaceUbidots : promedios cada minuto
-    ModuloIA --> Almacen : lee lecturas / guarda predicciones
-    ModuloIA --> EnlaceUbidots : horas_restantes + recomendación
-    EnlaceUbidots --> Almacen : pendientes si no hay internet
-    EnlaceUbidots --> Suscriptor : orden silenciar
+    Gateway --> BaseDatos : cada mensaje, antes de enviar
+    Gateway --> ModuloIA : cada 5 min
+    ModuloIA ..> Pronostico : produce
+    Gateway --> BaseDatos : pendientes si no hay internet
 ```
 
-Las tablas de SQLite y las variables de Ubidots están en [Tableros, MQTT y Seguridad, sección 5](02e-Tablero-Web-y-Seguridad#52-tablas-de-sqlite); el módulo de IA, en [Arquitectura, sección 4](02c-Arquitectura-y-Logica-de-Fusion#4-módulo-de-inteligencia-artificial).
+Los métodos que empiezan con `-` son internos (en Python llevan un guion bajo, por ejemplo `_local_mensaje`). Las tablas de SQLite y las variables de Ubidots están en [Tableros, MQTT y Seguridad, sección 5](02e-Tablero-Web-y-Seguridad#52-tablas-de-sqlite); el módulo de IA, en [Arquitectura, sección 4](02c-Arquitectura-y-Logica-de-Fusion#4-módulo-de-inteligencia-artificial).
 
 ---
 
@@ -236,17 +248,15 @@ sequenceDiagram
     F->>H: agregar registro
     F->>W: publicar evento "lectura"
     W-->>N: SSE: lectura (JSON)
-    F->>QM: encolar lectura
-    QM->>TQ: xQueueReceive
-    TQ->>B: PUBLISH sabana/tanque01/lectura (QoS 0)
     alt el estado de la alarma cambió
         F->>W: publicar evento "alerta"
         W-->>N: SSE: alerta → banner + sonido
-        F->>QM: encolar alerta
-        QM->>TQ: xQueueReceive
-        TQ->>B: PUBLISH sabana/tanque01/alerta (retenido)
-        B-->>TQ: PUBACK
+        F->>QM: mqttAvisarCambioAlarma() (xQueueSend)
     end
+    F->>TQ: mqttAvisarLectura() (xTaskNotifyGive)
+    QM->>TQ: xQueuePeek / xQueueReceive
+    TQ->>B: PUBLISH sabana/tanque01/alerta (retenido), si hubo cambio
+    TQ->>B: PUBLISH sabana/tanque01/lectura (QoS 0)
 ```
 
 Si el broker no responde, `TareaMQTT` reintenta la conexión sin bloquear las demás tareas; como tiene la prioridad más baja del núcleo 0, la siguiente medición se ejecuta a tiempo ([02e, sección 3](02e-Tablero-Web-y-Seguridad#3-tareas-concurrentes-en-el-esp32)).
