@@ -6,8 +6,8 @@ El nodo envía sus datos por **MQTT** a un **gateway Raspberry Pi**, que los gua
 
 ## 🎥 Videos
 
-- **Challenge 2 — validación del prototipo:** [Video de validación — Corte 2](https://youtu.be/eUURwKq-KeM)
-- Challenge 1: [Video del proyecto — Corte 1](https://youtu.be/0chmTnOnVls)
+- **Challenge 2:** [Video de validación — Corte 2](https://youtu.be/eUURwKq-KeM)
+- Challenge 1: [Video del proyecto - Corte 1](https://youtu.be/0chmTnOnVls)
 
 ## 🎯 Acceso rápido
 
