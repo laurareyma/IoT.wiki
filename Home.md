@@ -1,4 +1,4 @@
-# Sistema IoT de Monitoreo Hídrico — Sabana Centro
+# Sistema IoT de Monitoreo Hídrico para Sabana Centro
 
 Ante la crisis hídrica agravada por el Fenómeno de El Niño 2026 en Sabana Centro (Cundinamarca), este proyecto propone un ecosistema IoT para vigilar el agua en tanques y reservorios comunitarios. Un nodo ESP32 mide en tiempo real el nivel de agua y las variables meteorológicas asociadas a la evaporación potencial, y una lógica de fusión combina nivel, velocidad de descenso y evaporación para distinguir un descenso normal de uno peligroso. Ante riesgo de desabastecimiento, el nodo activa una alarma física en el sitio (LCD, semáforo y buzzer) que funciona aunque no haya red.
 
