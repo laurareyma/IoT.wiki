@@ -287,7 +287,9 @@ De arriba abajo:
 | Tablero | Cómo notifica |
 |---|---|
 | Local | Al pasar a `ALERTA`, el ESP32 envía el evento SSE `alerta`. El tablero pone el banner en rojo, hace parpadear el título de la pestaña, emite un pitido si el usuario activó el sonido y agrega el evento al registro |
-| Global | Un evento de Ubidots se dispara cuando `estado_alarma` indica ALERTA y envía un mensaje de **Telegram** al personal autorizado. Llega al celular aunque el tablero esté cerrado |
+| Global | El gateway envía un mensaje de **Telegram** al chat o grupo del personal autorizado con cada cambio de estado de la alarma (ALERTA, PRECAUCIÓN, SILENCIADA y vuelta a NORMAL, con el riesgo, la causa y desde dónde se silenció) y cuando un nodo se desconecta. Llega al celular aunque el tablero esté cerrado |
+
+> **Por qué el aviso sale del gateway y no de Ubidots:** el plan de Ubidots del equipo no ofrece la acción Telegram en sus eventos. El gateway usa la API de bots de Telegram (HTTPS) en un hilo propio, para que una red lenta no retrase los mensajes MQTT, y reintenta 3 veces si falla. Los mensajes retenidos (último estado al reiniciar el gateway) no generan aviso, para no repetir alertas viejas. Código: `AvisosTelegram` en [`gateway.py`](https://github.com/laurareyma/IoT/blob/main/gateway/gateway.py).
 
 > En el tablero local, la API de notificaciones del sistema operativo (`Notification`) exige HTTPS y el tablero se sirve por HTTP; por eso el aviso solo se ve con la página abierta. El tablero global cubre ese caso.
 

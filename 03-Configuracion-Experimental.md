@@ -65,7 +65,7 @@ Esta entrega no incluye fotos del montaje real; los renders de la carcasa están
 | Base de datos | SQLite en la microSD de la Raspberry Pi: tablas `lecturas`, `eventos`, `predicciones` y `pendientes` ([02e, sección 5.2](02e-Tablero-Web-y-Seguridad#52-tablas-de-sqlite)) |
 | Programa del gateway | Python: suscripción MQTT, SQLite, promedio por minuto, envío a Ubidots y módulo de IA |
 | Plataforma IoT | Ubidots, por MQTT sobre TLS (puerto 8883), con tablero global de acceso restringido |
-| Notificaciones | Evento de Ubidots que envía un mensaje de Telegram al personal autorizado |
+| Notificaciones | Bot de Telegram (creado con @BotFather): el gateway envía los avisos al chat o grupo del personal autorizado. El plan de Ubidots no incluye la acción Telegram |
 | IA | API de Gemini, llamada desde el gateway cada 5 min ([02c, sección 4](02c-Arquitectura-y-Logica-de-Fusion#4-módulo-de-inteligencia-artificial)) |
 | Herramientas de prueba | `mosquitto_sub` y `mosquitto_pub`, `sqlite3`, cronómetro o video para medir tiempos |
 

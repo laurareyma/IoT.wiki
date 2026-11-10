@@ -75,6 +75,19 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | 26 | 09/11 | "sí, haz la 1 y la 2" (mover el código al repositorio y ajustar el cliente MQTT al diseño de la wiki) |
 | 27 | 09/11 | Texto pegado por el equipo: "Falta el programa (gateway.py) que: 1. Se suscriba al broker local Mosquitto (sabana/#). 2. Almacene las lecturas en la base de datos local SQLite (tablas lecturas, eventos, predicciones, pendientes). 3. Promedie por minuto y transmita por MQTT con TLS hacia Ubidots (/v1.6/devices/tanque01). 4. Ejecute el módulo de IA (regresión de horas restantes + llamada a la API de Gemini con fallback de plantilla). 5. Enrute el comando de silenciar alarma desde Ubidots hacia el ESP32." |
 | 28 | 09/11 | Texto pegado por el equipo con tres cambios: alinear el diagrama de clases de 02f con `mqtt_cliente.cpp`; "corregir los 18 anclajes internos rotos en Markdown" (guiones largos y flechas); agregar `gateway/` al repositorio con `gateway.py`, `schema.sql`, `requirements.txt` y `README.md` |
+| 29 | 09/11 | "haz commit y push de los dos" |
+| 30 | 09/11 | "completa la página 09 con los roles" |
+| 31 | 09/11 | "haz commit y push de los cambios" |
+| 32 | 09/11 | "Falta de Ubidots y la IA?" |
+| 33 | 09/11 | "SQLite ya esta cierto?" |
+| 34 | 09/11 | "agrega la guía de Ubidots al README" |
+| 35 | 09/11 | "haz commit y push" |
+| 36 | 09/11 | "para conectar con gemini se necesita clave?" |
+| 37 | 09/11 | "me sale \"Clave Vacia\" a pesar de que ya puse la key" |
+| 38 | 09/11 | "mira en la carpeta lo que me sale" (captura de la terminal de la Raspberry Pi) |
+| 39 | 09/11 | "Dame una estructura para el video" |
+| 40 | 09/11 | "la idea es que los mensajes lleguen a telegram verdad?" |
+| 41 | 09/11 | "no aparece Telegram" (la acción Telegram no está en los eventos del plan de Ubidots) |
 
 ---
 
@@ -119,6 +132,10 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | Revisión y ajuste del cliente MQTT (instrucciones 25 y 26) | Revisó el cliente de Ana: encontró que publicaba desde `loop()` (el hilo principal), sin usuario en el broker, con temas y JSON distintos a la wiki y sin la orden de silenciar. Lo movió al repositorio y lo reorganizó: `TareaMQTT` en su propia tarea FreeRTOS, cola `qMQTT` para los cambios de alarma, temas `sabana/<nodo>/...`, *Last Will*, orden de silenciar o rearmar y diagnóstico de errores de conexión. Ajustó 02e, 02f, 02g, 06 y 08a a lo que permite PubSubClient (alertas con QoS 0, cola y mensaje retenido) | Primera versión del código y configuración de Mosquitto en la Raspberry Pi | `firmware/monitor_hidrico/mqtt_cliente.cpp`, [02e](02e-Tablero-Web-y-Seguridad#41-temas), [08a](08a-Anexos#b7-mqtt_clientecpp--transmisión-mqtt) |
 | Programa del gateway (instrucción 27) | Escribió `gateway/gateway.py` (Mosquitto → SQLite → Ubidots, promedio por minuto, cola `pendientes`, módulo de IA con Gemini y plantilla, orden de silenciar), 19 pruebas de la lógica, la configuración de Mosquitto con usuarios y lista de control de acceso, y el servicio de systemd | Instalación y configuración en la Raspberry Pi, token de Ubidots, clave de Gemini y prueba con el ESP32 | [`gateway/`](https://github.com/laurareyma/IoT/tree/main/gateway), [08a](08a-Anexos#b10-gatewaygatewaypy--gateway-raspberry-pi) |
 | Revisión pegada por el equipo (instrucción 28) | Actualizó los diagramas de clases del nodo y del gateway y la secuencia del ciclo de medición en 02f con los nombres del código; separó el esquema en `schema.sql`. Sobre las anclas: comparó los 109 enlaces internos con las anclas de la wiki publicada en GitHub y todos coinciden (GitHub conserva el guion doble y las tildes), así que no se cambiaron | Decidir si se aplica cada cambio propuesto | [02f](02f-Diagramas-UML), [`gateway/`](https://github.com/laurareyma/IoT/tree/main/gateway) |
+| Página 09 (instrucción 30) | No la completó: los responsables, las horas y la coevaluación solo los puede dar el equipo | Datos de roles | [09](09-Equipo-Roles-y-Contribuciones) |
+| Guía de Ubidots y clave de Gemini (instrucciones 32 a 38) | Explicó qué faltaba configurar, escribió la guía de Ubidots del README del gateway y explicó cómo obtener la clave de Gemini. Con la captura de la terminal encontró que el mensaje "Clave vacía" lo daba un `grep` demasiado estricto escrito por el equipo, no el gateway, y propuso una verificación con el mismo código del gateway | Configuración de la cuenta de Ubidots y de la clave en la Raspberry Pi | [README del gateway](https://github.com/laurareyma/IoT/blob/main/gateway/README.md) |
+| Estructura del video (instrucción 39) | Propuso un guion de 5 minutos por bloques que sigue la nota del enunciado (adquisición → MQTT → SQLite → tableros → alertas → IA) y lo relacionó con las pruebas | Grabación, reparto de los bloques y edición | Video de validación |
+| Avisos por Telegram (instrucciones 40 y 41) | Como el plan de Ubidots no tiene la acción Telegram, agregó a `gateway.py` el envío directo con la API de bots de Telegram (hilo propio, 3 reintentos, sin avisos por mensajes retenidos) y 5 pruebas; actualizó 02e, 03, 05 y 08a | Crear el bot, obtener el chat_id y ejecutar la prueba N-03 | [02e](02e-Tablero-Web-y-Seguridad#81-notificaciones), `gateway/gateway.py` |
 
 **Lo que la IA no hizo en el Challenge 3:** no configuró la Raspberry Pi ni Ubidots y no ejecutó pruebas con el hardware. El cliente MQTT del ESP32 lo escribió primero el equipo (Ana María Cordero); la IA lo revisó y lo reorganizó el 09/11 (instrucción 26). El programa del gateway (`gateway.py`) lo escribió la IA el 09/11 (instrucción 27), a partir del diseño de 02e y 02c. Tampoco se inventaron resultados: donde falta un dato medido o un precio, la página lo dice explícitamente ("no registrado en esta entrega", "no cotizado").
 

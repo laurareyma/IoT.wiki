@@ -202,6 +202,15 @@ classDiagram
         +validar_respuesta(texto)
         +recomendacion_plantilla(Pronostico, causa)
     }
+    class AvisosTelegram["AvisosTelegram (hilo propio)"] {
+        +avisar(texto)
+        +detener()
+        -trabajar()
+    }
+    class Telegram["Funciones de Telegram"] {
+        +texto_alerta(nodo, json) texto
+        +enviar_telegram(texto) bool
+    }
     class Pronostico {
         +int caso
         +float horas_restantes
@@ -214,6 +223,8 @@ classDiagram
     Gateway --> ModuloIA : cada 5 min
     ModuloIA ..> Pronostico : produce
     Gateway --> BaseDatos : pendientes si no hay internet
+    Gateway --> AvisosTelegram : cambio de alarma o nodo desconectado
+    AvisosTelegram ..> Telegram : usa
 ```
 
 Los métodos que empiezan con `-` son internos (en Python llevan un guion bajo, por ejemplo `_local_mensaje`). Las tablas de SQLite y las variables de Ubidots están en [Tableros, MQTT y Seguridad, sección 5](02e-Tablero-Web-y-Seguridad#52-tablas-de-sqlite); el módulo de IA, en [Arquitectura, sección 4](02c-Arquitectura-y-Logica-de-Fusion#4-módulo-de-inteligencia-artificial).
