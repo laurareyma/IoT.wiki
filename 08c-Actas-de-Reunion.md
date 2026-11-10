@@ -206,7 +206,7 @@ Las demás tareas del Acta 01 mantienen su responsable y su fecha.
 
 | # | Tarea | Responsable | Fecha de entrega |
 |---|---|---|---|
-| T-13 | Entregar en Teams el enlace de la wiki, el video y el .zip | Laura Vanesa Reyes | 10/11/2026, 6:00 |
+| T-13 | Entregar en Teams el enlace de la wiki y el video | Laura Vanesa Reyes | 10/11/2026, 6:00 |
 | T-12 | Sustentación: pitch de 3 min y preguntas | Ambas | 10/11/2026 |
 
 ### 5. Evaluación de lo acordado en la reunión anterior
