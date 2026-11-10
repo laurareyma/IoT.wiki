@@ -8,6 +8,7 @@ Cada acta registra los asistentes, los temas tratados, las decisiones, las tarea
 |---|---|---|
 | 01 | 03/11/2026 | [Inicio del Challenge 3](#acta-01--inicio-del-challenge-3) |
 | 02 | 06/11/2026 | [Seguimiento del avance](#acta-02--seguimiento-del-avance) |
+| 03 | 09/11/2026 | [Verificación final antes de la entrega](#acta-03--verificación-final-antes-de-la-entrega) |
 
 ---
 
@@ -70,9 +71,9 @@ Revisar el enunciado del Challenge 3 y la retroalimentación del Challenge 2, de
 | # | Tarea | Responsable | Fecha de entrega |
 |---|---|---|---|
 | T-01 | Configurar la Raspberry Pi: sistema operativo, red y broker Mosquitto | Ana María Cordero | 03/11/2026|
-| T-02 | Agregar el cliente MQTT al firmware del ESP32 (publicar lecturas y recibir la orden de silenciar) | Ana María Cordero | _completar_ |
-| T-03 | Programa del gateway: suscripción MQTT, almacenamiento en SQLite y reenvío a Ubidots | Ana María Cordero | _completar_ |
-| T-04 | Tablero en Ubidots con acceso restringido a usuarios autorizados | Ana María Cordero | _completar_ |
+| T-02 | Agregar el cliente MQTT al firmware del ESP32 (publicar lecturas y recibir la orden de silenciar) | Ana María Cordero | Sin fecha fijada |
+| T-03 | Programa del gateway: suscripción MQTT, almacenamiento en SQLite y reenvío a Ubidots | Ana María Cordero | Sin fecha fijada |
+| T-04 | Tablero en Ubidots con acceso restringido a usuarios autorizados | Ana María Cordero | Sin fecha fijada |
 | T-05 | Corregir las páginas que contradicen el Challenge 3 (Home, 01, 02a, 02e, 02f, 02g, 02h, 06) | Laura Vanesa Reyes | 03/11/2026 |
 | T-06 | Actualizar arquitectura, diagrama de bloques y UML con el gateway, la nube y la IA (02c, 02f) | Laura Vanesa Reyes | 04/11/2026 |
 | T-07 | Esquemático de interconexión completo (02d, 08b) | Laura Vanesa Reyes | 04/11/2026 |
@@ -81,7 +82,7 @@ Revisar el enunciado del Challenge 3 y la retroalimentación del Challenge 2, de
 | T-10 | Ejecutar y registrar el protocolo de pruebas | Ana María Cordero | 07/11/2026 |
 | T-11 | Grabar el video de validación (máx. 5 min, ambas con cámara encendida) | Ambas | 08/11/2026 |
 | T-12 | Ensayar la sustentación (pitch de 3 min y preguntas sobre los temas observados) | Ambas | 09/11/2026 |
-| T-13 | Entregar en Teams el enlace de la wiki, el video y el .zip | _completar_ | 09/11/2026 |
+| T-13 | Entregar en Teams el enlace de la wiki, el video y el .zip | Laura Vanesa Reyes (D-11) | 09/11/2026 |
 
 ### 6. Evaluación de lo acordado en la reunión anterior
 
@@ -108,8 +109,8 @@ No hay acta previa registrada. Se toma como referencia lo pendiente al cierre de
 | Campo | Detalle |
 |---|---|
 | **Fecha** | 06/11/2026 |
-| **Hora** | _completar_ |
-| **Lugar / medio** | Virtual (_completar: plataforma_) |
+| **Hora** | No registrada |
+| **Lugar / medio** | Virtual |
 | **Asistentes** | Laura Vanesa Reyes Martínez, Ana María Cordero Escobar |
 | **Redactó** | Laura Vanesa Reyes Martínez |
 
@@ -137,8 +138,8 @@ Revisar el avance de cada integrante frente a las tareas del [Acta 01](#acta-01-
 |---|---|
 | Función del módulo de IA y dónde corre | Resuelto (D-06) |
 | Silenciar la alarma desde Ubidots | Resuelto (D-07) |
-| Validación de componentes con el docente | _completar_ |
-| Canal de notificación del tablero global (correo electrónico o Telegram) | Por definir |
+| Validación de componentes con el docente | No se trató en esta reunión |
+| Canal de notificación del tablero global (correo electrónico o Telegram) | Por definir en la reunión. **Definido el 09/11/2026: Telegram.** Como el plan de Ubidots no ofrece esa acción, el aviso lo envía el gateway ([02e, sección 8.1](02e-Tablero-Web-y-Seguridad#81-notificaciones)) |
 
 ### 5. Tareas asignadas
 
@@ -146,8 +147,8 @@ Revisar el avance de cada integrante frente a las tareas del [Acta 01](#acta-01-
 |---|---|---|---|
 | T-14 | Resolver la conexión entre el ESP32 y el broker Mosquitto de la Raspberry Pi | Ana María Cordero | 07/11/2026 |
 | T-06 | Terminar arquitectura (02c) y UML (02f), incluido el diseño del módulo de IA | Laura Vanesa Reyes | 07/11/2026 (nueva fecha) |
-| T-07 | Esquemático de interconexión (02d, 08b) | Laura Vanesa Reyes | _completar: nueva fecha_ |
-| T-10 | Ejecutar y registrar el protocolo de pruebas, una vez resuelta la T-14 | Ana María Cordero | _completar: nueva fecha_ |
+| T-07 | Esquemático de interconexión (02d, 08b) | Laura Vanesa Reyes | Sin fecha nueva |
+| T-10 | Ejecutar y registrar el protocolo de pruebas, una vez resuelta la T-14 | Ana María Cordero | Sin fecha nueva |
 
 Las demás tareas del Acta 01 mantienen su responsable y su fecha.
 
@@ -158,7 +159,7 @@ Las demás tareas del Acta 01 mantienen su responsable y su fecha.
 | T-01 | Configurar la Raspberry Pi y Mosquitto | En curso | Falta la conexión con el ESP32 (T-14) |
 | T-02 | Cliente MQTT en el firmware | Código escrito, sin probar | Depende de la T-14 |
 | T-03 | Programa del gateway | Código escrito, sin probar | Depende de la T-14 |
-| T-04 | Tablero en Ubidots | _completar_ | |
+| T-04 | Tablero en Ubidots | Sin registro en esta reunión | |
 | T-05 | Corregir las páginas que contradicen el Challenge 3 | Cumplida | 02f pasa a la T-06 |
 | T-06 | Arquitectura y UML | Atrasada (fecha original 04/11) | Nueva fecha 07/11 |
 | T-07 | Esquemático de interconexión | Atrasada (fecha original 04/11) | |
@@ -168,7 +169,55 @@ Las demás tareas del Acta 01 mantienen su responsable y su fecha.
 
 | Fecha | Tema previsto |
 |---|---|
-| _completar_ | Verificar la conexión ESP32 ↔ gateway, revisar los resultados de las pruebas y preparar el video |
+| 09/11/2026 ([Acta 03](#acta-03--verificación-final-antes-de-la-entrega)) | Verificar la conexión ESP32 ↔ gateway, revisar los resultados de las pruebas y preparar el video |
+
+---
+
+## Acta 03 — Verificación final antes de la entrega
+
+| Campo | Detalle |
+|---|---|
+| **Fecha** | 09/11/2026 |
+| **Hora** | No registrada |
+| **Lugar / medio** | Virtual |
+| **Asistentes** | Laura Vanesa Reyes Martínez, Ana María Cordero Escobar |
+| **Redactó** | Laura Vanesa Reyes Martínez |
+
+### 1. Objetivo de la reunión
+
+Última reunión de seguimiento: verificar que todo el sistema esté funcionando (nodo ESP32, gateway, Ubidots, módulo de IA y avisos) antes de la entrega de la documentación y de la sustentación.
+
+### 2. Temas tratados
+
+1. **Implementación con el prototipo (Ana).** Revisión del código del ESP32 y del gateway en la Raspberry Pi: cliente MQTT (`TareaMQTT`), `gateway.py` con SQLite, envío a Ubidots, módulo de IA y orden de silenciar.
+2. **Documentación (Laura).** Estado de la wiki: diagramas UML alineados con el código, protocolo de pruebas del Challenge 3, guía de configuración de Ubidots y declaración de uso de IA.
+3. **Notificaciones.** El plan de Ubidots del equipo no ofrece la acción Telegram en sus eventos.
+4. **Entrega.** La entrega en Teams se aplazó hasta las 6:00 del 10/11/2026.
+
+### 3. Decisiones
+
+| # | Decisión |
+|---|---|
+| D-09 | Canal de notificación del tablero global: **Telegram** |
+| D-10 | Como Ubidots no ofrece la acción Telegram en el plan del equipo, el aviso lo envía el gateway con un bot propio ([02e, sección 8.1](02e-Tablero-Web-y-Seguridad#81-notificaciones)) |
+| D-11 | Laura Vanesa Reyes hace la entrega en Teams (wiki, video y .zip) |
+
+### 4. Tareas asignadas
+
+| # | Tarea | Responsable | Fecha de entrega |
+|---|---|---|---|
+| T-13 | Entregar en Teams el enlace de la wiki, el video y el .zip | Laura Vanesa Reyes | 10/11/2026, 6:00 |
+| T-12 | Sustentación: pitch de 3 min y preguntas | Ambas | 10/11/2026 |
+
+### 5. Evaluación de lo acordado en la reunión anterior
+
+| # | Tarea | Estado al 09/11 | Observación |
+|---|---|---|---|
+| T-02 | Cliente MQTT en el firmware | Código en el repositorio | [`firmware/monitor_hidrico/mqtt_cliente.cpp`](https://github.com/laurareyma/IoT/blob/main/firmware/monitor_hidrico/mqtt_cliente.cpp) |
+| T-03 | Programa del gateway | Código en el repositorio, con 24 pruebas de la lógica | [`gateway/`](https://github.com/laurareyma/IoT/tree/main/gateway) · [04, sección 1.2](04-Resultados-y-Analisis) |
+| T-06 | Arquitectura y UML | Cumplida | [02c](02c-Arquitectura-y-Logica-de-Fusion), [02f](02f-Diagramas-UML) |
+| T-08 | Etiquetas pendientes, roles y declaración de IA | Cumplida | [09](09-Equipo-Roles-y-Contribuciones), [10](10-Declaracion-Uso-de-IA) |
+| T-10 / T-14 | Pruebas con el prototipo y conexión ESP32 ↔ Raspberry Pi | Verificado en esta reunión: el gateway funcionó en la Raspberry Pi con el prototipo | Las mediciones formales no alcanzaron a registrarse en la wiki ([04](04-Resultados-y-Analisis)) |
 
 ---
 

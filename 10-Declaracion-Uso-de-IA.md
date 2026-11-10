@@ -32,7 +32,7 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | 3 | "empecemos por los borradores" |
 | 4 | "primero la correccion de las paginas existentes" |
 | 5 | "sigamos con el firmware" |
-| … | _completar: instrucciones de la primera sesión posteriores a la 5, si las hay_ |
+| … | Si la primera sesión tuvo instrucciones después de la 5, no quedaron en el registro conservado |
 | 6 | "podrias ayudarme a verificar que @IoT.wiki/ y tambien firmware?" |
 | 7 | "quiero hacer las pruebas manualmente, dime que tengo que hacer para hacerlo" |
 | 8 | "si" (respuesta a la oferta de una lista de chequeo para las pruebas) |
@@ -88,6 +88,13 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | 39 | 09/11 | "Dame una estructura para el video" |
 | 40 | 09/11 | "la idea es que los mensajes lleguen a telegram verdad?" |
 | 41 | 09/11 | "no aparece Telegram" (la acción Telegram no está en los eventos del plan de Ubidots) |
+| 42 | 09/11 | "te comparto el token del bot?" (la IA respondió que no: el token es secreto y va solo en `gateway.conf`) |
+| 43 | 09/11 | "haz commit y push de los dos" |
+| 44 | 09/11 | "no me esta funcionando el bot" |
+| 45 | 10/11 | "listo volvamos al guion, dame un guion para el inicio y la arquitectura" |
+| 46 | 10/11 | "vuelve a auditar el proyecto" |
+| 47 | 10/11 | "No la entrega la pasaron para las 6 am de hoy, ayudame con lo que falta" |
+| 48 | 10/11 | "yo entrego en teams, ana se encargo de la implemetacion del codigo con el prototipo y las pruebas, yo me encargue de la documentacion ayer fue nuestra ultima reunion de seguimiento para verificar que todo este funcionando, fue virtual el segumiento, para que lo agregues al acta" |
 
 ---
 
@@ -136,6 +143,10 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 | Guía de Ubidots y clave de Gemini (instrucciones 32 a 38) | Explicó qué faltaba configurar, escribió la guía de Ubidots del README del gateway y explicó cómo obtener la clave de Gemini. Con la captura de la terminal encontró que el mensaje "Clave vacía" lo daba un `grep` demasiado estricto escrito por el equipo, no el gateway, y propuso una verificación con el mismo código del gateway | Configuración de la cuenta de Ubidots y de la clave en la Raspberry Pi | [README del gateway](https://github.com/laurareyma/IoT/blob/main/gateway/README.md) |
 | Estructura del video (instrucción 39) | Propuso un guion de 5 minutos por bloques que sigue la nota del enunciado (adquisición → MQTT → SQLite → tableros → alertas → IA) y lo relacionó con las pruebas | Grabación, reparto de los bloques y edición | Video de validación |
 | Avisos por Telegram (instrucciones 40 y 41) | Como el plan de Ubidots no tiene la acción Telegram, agregó a `gateway.py` el envío directo con la API de bots de Telegram (hilo propio, 3 reintentos, sin avisos por mensajes retenidos) y 5 pruebas; actualizó 02e, 03, 05 y 08a | Crear el bot, obtener el chat_id y ejecutar la prueba N-03 | [02e](02e-Tablero-Web-y-Seguridad#81-notificaciones), `gateway/gateway.py` |
+| Diagnóstico del bot (instrucción 44) | Escribió un script que prueba el token, los chats que ve el bot y el envío, y muestra el error de Telegram sin imprimir el token | Ejecutarlo en la Raspberry Pi y corregir la configuración | Raspberry Pi del equipo |
+| Guion del video (instrucción 45) | Redactó el texto hablado de la presentación y la arquitectura (55 s) | Revisar el texto, repartirlo y grabar | Video de validación |
+| Segunda auditoría y cierre (instrucciones 46 y 47) | Comparó de nuevo la wiki y el código con el enunciado; agregó a 04 los resultados de las 24 pruebas de la lógica del gateway, que ejecutó en el computador; actualizó en el Acta 02 el canal de notificación definido después (Telegram); escribió el README de la raíz del repositorio | Video, roles (09), validación (sección 4.3) y resultados con el prototipo | [04](04-Resultados-y-Analisis), [08c](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
+| Acta 03 y roles (instrucción 48) | Redactó el Acta 03 y completó la página 09 con los datos que dio el equipo; donde el equipo no tenía el dato (horas, hora de las reuniones, reparto detallado de los Challenges 1 y 2) la página lo dice en vez de inventarlo | Responsables, fecha y medio de la reunión | [08c](08c-Actas-de-Reunion#acta-03--verificación-final-antes-de-la-entrega), [09](09-Equipo-Roles-y-Contribuciones) |
 
 **Lo que la IA no hizo en el Challenge 3:** no configuró la Raspberry Pi ni Ubidots y no ejecutó pruebas con el hardware. El cliente MQTT del ESP32 lo escribió primero el equipo (Ana María Cordero); la IA lo revisó y lo reorganizó el 09/11 (instrucción 26). El programa del gateway (`gateway.py`) lo escribió la IA el 09/11 (instrucción 27), a partir del diseño de 02e y 02c. Tampoco se inventaron resultados: donde falta un dato medido o un precio, la página lo dice explícitamente ("no registrado en esta entrega", "no cotizado").
 
@@ -168,18 +179,18 @@ La herramienta ejecutó estas comprobaciones en el computador del equipo. Se rep
 | Pruebas citadas en la wiki (09/11) | Todos los identificadores de prueba citados en otras páginas existen en el protocolo: 57 en total |
 | Diagrama de actividad del módulo de IA, corregido el 09/11 | **No verificado** en un visor de Mermaid; se revisa en la wiki publicada |
 | Cliente MQTT del ESP32 (09/11) | **No compilado para el ESP32:** el computador no tiene `arduino-cli`. Se verificaron la sintaxis y los tipos de `mqtt_cliente.cpp` con encabezados sustitutos y se repitieron las 25 pruebas unitarias (25 de 25). Falta compilarlo en Arduino IDE y probarlo con el broker |
-| Programa del gateway (09/11) | 19 pruebas de la lógica: 19 de 19. Además, una simulación de los flujos MQTT con una versión falsa de la librería: lectura a SQLite, alerta inmediata a Ubidots, orden de silenciar al ESP32, cola `pendientes` sin internet y reenvío al reconectar, nodo nuevo y pronóstico con plantilla. **No probado** contra Mosquitto, Ubidots ni Gemini reales: falta hacerlo en la Raspberry Pi |
+| Programa del gateway (09/11) | 19 pruebas de la lógica: 19 de 19 (24 de 24 el 10/11, con las de Telegram; ver [04, sección 1.2](04-Resultados-y-Analisis)). Además, una simulación de los flujos MQTT con una versión falsa de la librería: lectura a SQLite, alerta inmediata a Ubidots, orden de silenciar al ESP32, cola `pendientes` sin internet y reenvío al reconectar, nodo nuevo y pronóstico con plantilla. **No probado** contra Mosquitto, Ubidots ni Gemini reales: falta hacerlo en la Raspberry Pi |
 
 ### 4.3 Validación por el equipo
 
 | Qué se revisa | Cómo | Responsable | Resultado |
 |---|---|---|---|
-| Que el diseño de 02c, 02e y 02f coincida con lo implementado en el gateway y en el ESP32 (temas, QoS, tablas, variables de Ubidots, parámetros del módulo de IA) | Comparar cada tabla con el código | Ana María Cordero | _completar_ |
-| Que los diagramas Mermaid se vean en GitHub | Abrir 02c y 02f en la wiki publicada | Laura Vanesa Reyes | _completar_ |
-| Que las referencias [24] a [28] existan y digan lo que se cita | Buscar cada documento | Laura Vanesa Reyes | _completar_ |
-| Que las afirmaciones técnicas se puedan explicar en la sustentación (FreeRTOS, MQTT y QoS, TLS, SQLite, regresión lineal, Gemini) | Ensayo de preguntas (T-12) | Ambas | _completar_ |
-| Que el pronóstico y la recomendación funcionen y que la falla de Gemini no afecte la alarma | Pruebas IA-01 a IA-03 | Ana María Cordero | _completar_ |
-| Que las pruebas del Challenge 2 sigan pasando (compilación y 25 pruebas unitarias) | Repetir los comandos de [08a](08a-Anexos) | Ana María Cordero | _completar_ |
+| Que el diseño de 02c, 02e y 02f coincida con lo implementado en el gateway y en el ESP32 (temas, QoS, tablas, variables de Ubidots, parámetros del módulo de IA) | Comparar cada tabla con el código | Ana María Cordero | ✅ Ana ejecutó el código con el prototipo y el gateway funcionó en la Raspberry Pi en la reunión de verificación del 09/11 ([Acta 03](08c-Actas-de-Reunion#acta-03--verificación-final-antes-de-la-entrega)). Las mediciones formales no se registraron |
+| Que los diagramas Mermaid se vean en GitHub | Abrir 02c y 02f en la wiki publicada | Laura Vanesa Reyes | No registrado antes de la entrega |
+| Que las referencias [24] a [28] existan y digan lo que se cita | Buscar cada documento | Laura Vanesa Reyes | No registrado antes de la entrega |
+| Que las afirmaciones técnicas se puedan explicar en la sustentación (FreeRTOS, MQTT y QoS, TLS, SQLite, regresión lineal, Gemini) | Ensayo de preguntas (T-12) | Ambas | No registrado antes de la entrega |
+| Que el pronóstico y la recomendación funcionen y que la falla de Gemini no afecte la alarma | Pruebas IA-01 a IA-03 | Ana María Cordero | ✅ El gateway, con el módulo de IA, funcionó en la Raspberry Pi el 09/11 (Acta 03). La lógica del pronóstico y el uso de la plantilla cuando Gemini falla están cubiertos por las 24 pruebas de [04, sección 1.2](04-Resultados-y-Analisis); IA-01 a IA-03 no se registraron formalmente con el prototipo |
+| Que las pruebas del Challenge 2 sigan pasando (compilación y 25 pruebas unitarias) | Repetir los comandos de [08a](08a-Anexos) | Ana María Cordero | No registrado antes de la entrega |
 
 ---
 

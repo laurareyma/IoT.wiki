@@ -4,7 +4,7 @@
 
 > **Estado de la validación (28/09/2026).** El prototipo está armado y funcionando, pero el protocolo de pruebas con el hardware ([página 05](05-Autoevaluacion-Protocolo-de-Pruebas)) **no se ejecutó formalmente** antes de la entrega por falta de tiempo. Esta página reporta solo lo que sí se verificó: la lógica de fusión y la máquina de alarma, con pruebas unitarias en el computador. No se presentan mediciones del prototipo porque no se registraron.
 >
-> **Challenge 3 (09/11/2026).** Tampoco hay resultados medidos del gateway, la nube ni el módulo de IA. La conexión entre el ESP32 y el broker Mosquitto de la Raspberry Pi (T-14 del [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance)) no estaba resuelta al cerrar esta página, y de ella dependen las pruebas M, N e IA del [protocolo](05-Autoevaluacion-Protocolo-de-Pruebas#8-pruebas-de-mqtt-y-del-gateway). Las 25 pruebas unitarias de esta página siguen siendo válidas, porque la lógica de fusión del ESP32 no cambió en el Challenge 3.
+> **Challenge 3 (09/11/2026).** Tampoco hay resultados medidos del gateway, la nube ni el módulo de IA. En la reunión de verificación del 09/11 ([Acta 03](08c-Actas-de-Reunion#acta-03--verificación-final-antes-de-la-entrega)) el gateway funcionó en la Raspberry Pi con el prototipo, pero las pruebas M, N e IA del [protocolo](05-Autoevaluacion-Protocolo-de-Pruebas#8-pruebas-de-mqtt-y-del-gateway) no se registraron con mediciones antes de la entrega. Lo que sí se reporta es la lógica del gateway probada en el computador (sección 1.2). Las 25 pruebas unitarias de esta página siguen siendo válidas, porque la lógica de fusión del ESP32 no cambió en el Challenge 3.
 
 ---
 
@@ -27,7 +27,26 @@ c++ -std=c++17 -I stub -I ../monitor_hidrico test_fusion.cpp ../monitor_hidrico/
 | Máquina de alarma | No alerta sin la ventana llena; una muestra alta solo da PRECAUCION; hacen falta 3 muestras seguidas para ALERTA; histéresis (0.62 sigue en ALERTA); silenciar, rearmar y rearme automático; silenciar fuera de ALERTA se rechaza; ALERTA → NORMAL directo | 13 | ✅ 13 de 13 |
 | **Total** | | **25** | **✅ 25 de 25** |
 
-### 1.2 Firmware en el prototipo
+### 1.2 Pruebas de la lógica del gateway: 24 de 24
+
+`gateway/test_gateway.py` importa `gateway.py`, el mismo programa que corre en la Raspberry Pi, y prueba en el computador la lógica que no necesita red ni hardware. No reemplaza las pruebas M, N e IA con el prototipo (sección 3).
+
+```
+cd gateway && python3 test_gateway.py
+```
+
+| Grupo | Qué se verifica | Pruebas | Resultado |
+|---|---|---|---|
+| Pronóstico (parte de IA-01) | Los 5 casos de [02c, sección 4.2](02c-Arquitectura-y-Logica-de-Fusion#42-pronóstico-de-horas-hasta-el-nivel-crítico) en orden: nivel crítico → 0 h; menos de 5 datos; nivel quieto con ruido de ±0.3 % → "Nivel estable"; datos dispersos (R² bajo); descenso de 2 %/min desde 60 % → 0.1 h, igual al cálculo manual; regresión con una recta conocida | 6 | ✅ 6 de 6 |
+| Recomendación (parte de IA-02 e IA-03) | Rangos de la plantilla (−1 → baja; 0 a 6 h → alta; 6 a 24 h → media); texto de fuga; validación de la respuesta de Gemini (JSON, prioridad válida, texto no vacío); si Gemini no responde o responde mal, se usa la plantilla; el mensaje para Gemini no inventa datos que faltan | 6 | ✅ 6 de 6 |
+| SQLite (parte de M-02 y M-03) | Promedio por minuto; las lecturas sin eco del ultrasónico no entran al pronóstico; cola `pendientes` en orden; eventos y predicciones | 4 | ✅ 4 de 4 |
+| Mensajes para Ubidots | Valor de `estado_alarma`; promedios con la marca de tiempo original; recomendación en el contexto de `horas_restantes` | 3 | ✅ 3 de 3 |
+| Avisos de Telegram (parte de N-03) | Texto de cada estado; envío correcto; errores 401 y sin red; sin configurar no envía; los avisos salen en orden | 5 | ✅ 5 de 5 |
+| **Total** | | **24** | **✅ 24 de 24** |
+
+Ejecutadas el 10/11/2026 con Python 3 en el computador del equipo. Además, una simulación del programa completo con un broker MQTT de prueba verificó el recorrido: lectura → SQLite; alerta → Ubidots de inmediato y aviso de Telegram; orden de silenciar desde Ubidots → `sabana/tanque01/cmd/alarma`; sin conexión → `pendientes` y reenvío al volver.
+
+### 1.3 Firmware en el prototipo
 
 El firmware compila con el core esp32 3.x y está cargado en el ESP32 del prototipo, que funciona. No se registraron mediciones de ese funcionamiento (periodo real, lecturas, tiempos de respuesta), así que no se reportan aquí.
 

@@ -8,8 +8,8 @@
 
 | Integrante | Rol | Responsabilidades en el Challenge 3 |
 |---|---|---|
-| Laura Vanesa Reyes Martínez | Diseño y documentación | Diseñar la arquitectura de tres capas, el módulo de IA, el esquemático y los diagramas UML; corregir y actualizar la wiki; redactar las actas |
-| Ana María Cordero Escobar | Implementación, gateway y pruebas | Configurar la Raspberry Pi y Mosquitto; programar el cliente MQTT del ESP32 y el programa del gateway (SQLite y envío a Ubidots); armar el tablero global; ejecutar y registrar el protocolo de pruebas |
+| Laura Vanesa Reyes Martínez | Diseño y documentación | Diseñar la arquitectura de tres capas, el módulo de IA, el esquemático y los diagramas UML; corregir y actualizar la wiki; redactar las actas; entregar en Teams |
+| Ana María Cordero Escobar | Implementación, gateway y pruebas | Implementar el código con el prototipo: Raspberry Pi y Mosquitto, cliente MQTT del ESP32, programa del gateway (SQLite, envío a Ubidots, módulo de IA) y tablero global; ejecutar las pruebas |
 
 La división se acordó en la decisión D-03 del [Acta 01](08c-Actas-de-Reunion#acta-01--inicio-del-challenge-3).
 
@@ -29,13 +29,13 @@ La división se acordó en la decisión D-03 del [Acta 01](08c-Actas-de-Reunion#
 | Arquitectura, diagrama de bloques y diagramas UML (02c, 02f) | R | | T-06 · [02c](02c-Arquitectura-y-Logica-de-Fusion), [02f](02f-Diagramas-UML) |
 | Esquemático de interconexión (02d, 08b) | R | | T-07 · [02d](02d-Esquematico-ESP32), [08b](08b-Esquematicos-Completos) |
 | Diseño del módulo de IA | R | | T-09 · [02c, sección 4](02c-Arquitectura-y-Logica-de-Fusion#4-módulo-de-inteligencia-artificial) |
-| Implementación del módulo de IA en el gateway | _completar_ | _completar_ | _completar_ |
+| Implementación del módulo de IA en el gateway | A | R | T-09 · [`gateway/gateway.py`](https://github.com/laurareyma/IoT/blob/main/gateway/gateway.py) · código escrito con apoyo de IA ([10](10-Declaracion-Uso-de-IA), instrucción 27) |
 | Ejecución y registro del protocolo de pruebas | | R | T-10 · [04](04-Resultados-y-Analisis), [05](05-Autoevaluacion-Protocolo-de-Pruebas) |
 | Cierre de la documentación: etiquetas pendientes, roles y declaración de IA | R | | T-08 · esta página, [10](10-Declaracion-Uso-de-IA) |
 | Actas de reunión | R | | D-05 · [08c](08c-Actas-de-Reunion) |
 | Video de validación | R | R | T-11 · [Home](Home) |
 | Preparación de la sustentación | R | R | T-12 |
-| Entrega en Teams | _completar_ | _completar_ | T-13 |
+| Entrega en Teams | R | | T-13 · D-11 del [Acta 03](08c-Actas-de-Reunion#acta-03--verificación-final-antes-de-la-entrega) |
 
 > Las casillas vacías se marcan con **A** donde una integrante apoyó a la otra.
 
@@ -43,18 +43,7 @@ La división se acordó en la decisión D-03 del [Acta 01](08c-Actas-de-Reunion#
 
 ## 3. Contribuciones por entregable — Challenges 1 y 2
 
-| Entregable | Laura Vanesa Reyes | Ana María Cordero |
-|---|---|---|
-| Análisis del problema y restricciones | _completar_ | _completar_ |
-| Selección de sensores y lista de materiales | _completar_ | _completar_ |
-| Lógica de fusión: umbrales, pesos y justificación | _completar_ | _completar_ |
-| Montaje del hardware | _completar_ | _completar_ |
-| Firmware: medición con ISR/FreeRTOS | _completar_ | _completar_ |
-| Firmware: servidor web y seguridad | _completar_ | _completar_ |
-| Tablero de control local | _completar_ | _completar_ |
-| Modelo de negocio | _completar_ | _completar_ |
-| Referencias IEEE | _completar_ | _completar_ |
-| Video de validación del Challenge 2 | _completar_ | _completar_ |
+El reparto detallado por entregable de los Challenges 1 y 2 no se registró en actas. La evidencia disponible es el historial de la wiki y de los repositorios, y la declaración de IA del Challenge 2 ([10](10-Declaracion-Uso-de-IA), segunda sesión de Claude Code, instrucción 13: "rol vane; diseño y documentacion ana implementacion y pruebas"), que muestra la misma división de trabajo que en el Challenge 3: Laura, diseño y documentación; Ana, implementación y pruebas.
 
 El historial de la wiki muestra ediciones de las dos integrantes en las páginas 02a, 02b, 02c y 02d durante el Challenge 1 (24/08/2026).
 
@@ -62,15 +51,21 @@ El historial de la wiki muestra ediciones de las dos integrantes en las páginas
 
 ## 4. Registro de actividades — Challenge 3
 
-| Fecha | Integrante | Actividad | Horas | Evidencia |
-|---|---|---|---|---|
-| 03/11/2026 | Ambas | Reunión de inicio del Challenge 3: revisión del enunciado y de la retroalimentación, reparto de tareas | _completar_ | [Acta 01](08c-Actas-de-Reunion#acta-01--inicio-del-challenge-3) |
-| 03/11/2026 | Laura | Auditoría de la wiki frente al enunciado; nuevo resumen y abstract (01), Home, modelo de negocio (02h), referencias (07) y actas (08c) | _completar_ | Historial de la wiki |
-| 03/11 – 06/11/2026 | Ana | Configuración de la Raspberry Pi; código del cliente MQTT y del gateway | _completar_ | [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
-| 06/11/2026 | Laura | Conclusiones, retos y trabajo futuro (06) | _completar_ | Historial de la wiki |
-| 06/11/2026 | Ambas | Reunión virtual de seguimiento | _completar_ | [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
-| 07/11/2026 | Laura | Problema y restricciones (02a), tableros, MQTT y seguridad (02e), estándares (02g), arquitectura y módulo de IA (02c), diagramas UML (02f), roles (09) | _completar_ | Historial de la wiki |
-| 07/11/2026 | Ana | Conexión entre el ESP32 y la Raspberry Pi (T-14) | _completar_ | _completar_ |
+| Fecha | Integrante | Actividad | Evidencia |
+|---|---|---|---|
+| 03/11/2026 | Ambas | Reunión de inicio del Challenge 3: revisión del enunciado y de la retroalimentación, reparto de tareas | [Acta 01](08c-Actas-de-Reunion#acta-01--inicio-del-challenge-3) |
+| 03/11/2026 | Laura | Auditoría de la wiki frente al enunciado; nuevo resumen y abstract (01), Home, modelo de negocio (02h), referencias (07) y actas (08c) | Historial de la wiki |
+| 03/11 – 06/11/2026 | Ana | Configuración de la Raspberry Pi; código del cliente MQTT y del gateway | [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
+| 06/11/2026 | Laura | Conclusiones, retos y trabajo futuro (06) | Historial de la wiki |
+| 06/11/2026 | Ambas | Reunión virtual de seguimiento | [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
+| 07/11/2026 | Laura | Problema y restricciones (02a), tableros, MQTT y seguridad (02e), estándares (02g), arquitectura y módulo de IA (02c), diagramas UML (02f), roles (09) | Historial de la wiki |
+| 07/11/2026 | Ana | Conexión entre el ESP32 y la Raspberry Pi (T-14) | [Acta 02](08c-Actas-de-Reunion#acta-02--seguimiento-del-avance) |
+| 09/11/2026 | Ana | Implementación del código con el prototipo: firmware con MQTT, gateway en la Raspberry Pi, Ubidots, Gemini y bot de Telegram; pruebas | [Acta 03](08c-Actas-de-Reunion#acta-03--verificación-final-antes-de-la-entrega) |
+| 09/11/2026 | Laura | Documentación del gateway y del cliente MQTT, protocolo de pruebas del Challenge 3, guía de Ubidots, avisos por Telegram, actas, roles y declaración de IA | Historial de la wiki y del repositorio |
+| 09/11/2026 | Ambas | Reunión virtual de verificación final | [Acta 03](08c-Actas-de-Reunion#acta-03--verificación-final-antes-de-la-entrega) |
+| 10/11/2026 | Laura | Entrega en Teams | T-13 |
+
+Las horas dedicadas por actividad no se registraron.
 
 La redacción de varias páginas de la wiki se hizo con apoyo de una herramienta de IA; el detalle de qué se hizo con ella y cómo se validó está en la [Declaración de Uso de IA](10-Declaracion-Uso-de-IA).
 
@@ -78,14 +73,11 @@ La redacción de varias páginas de la wiki se hizo con apoyo de una herramienta
 
 ## 5. Autoevaluación y coevaluación
 
-Escala de 1 (muy bajo) a 5 (excelente).
+Escala de 1 (muy bajo) a 5 (excelente). El equipo se evaluó de forma conjunta.
 
-| Evaluado | Evaluado por | Cumplimiento de tareas (1–5) | Calidad (1–5) | Comunicación (1–5) | Comentario |
-|---|---|---|---|---|---|
-| Laura Vanesa Reyes | Ana María Cordero | | | | |
-| Ana María Cordero | Laura Vanesa Reyes | | | | |
-| Laura Vanesa Reyes | Ella misma | | | | |
-| Ana María Cordero | Ella misma | | | | |
+| Evaluadas | Calificación | Comentario del equipo |
+|---|---|---|
+| Laura Vanesa Reyes y Ana María Cordero | **4.6 / 5** | El trabajo conjunto fue bueno. Hubo cosas que no se pudieron implementar porque no dependían del equipo, como la impresión 3D de la carcasa. Nos comunicábamos e intentábamos resolver juntas cuando algo no estaba funcionando |
 
 ---
 
