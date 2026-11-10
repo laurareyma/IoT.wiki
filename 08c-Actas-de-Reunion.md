@@ -200,7 +200,7 @@ Las demás tareas del Acta 01 mantienen su responsable y su fecha.
 |---|---|
 | D-09 | Canal de notificación del tablero global: **Telegram** |
 | D-10 | Como Ubidots no ofrece la acción Telegram en el plan del equipo, el aviso lo envía el gateway con un bot propio ([02e, sección 8.1](02e-Tablero-Web-y-Seguridad#81-notificaciones)) |
-| D-11 | Laura Vanesa Reyes hace la entrega en Teams (wiki, video y .zip) |
+| D-11 | Laura Vanesa Reyes hace la entrega en Teams (wiki, video) |
 
 ### 4. Tareas asignadas
 
