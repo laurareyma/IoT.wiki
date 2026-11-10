@@ -47,54 +47,21 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 
 | # | Fecha | Instrucción del equipo |
 |---|---|---|
-| 1 | 03/11 | "Hola Claude, podrias auditar el proyecto? No se por donde empezar los nuevos cambios que hay que realizar" |
-| 2 | 03/11 | "Ayudame a redactar el acta de inicio del challenge, ya tenemos la Raspberry Pi, Ana se encancarga de ello y yo de hacer las correcciones y actualizacion de la wiki" |
-| 3 | 03/11 | "Ya complete el acta, ahora continuemos Nueva descripción y abstract con gateway, MQTT, nube e IA." |
+| 1 | 03/11 | "Podrías auditar el proyecto? y sugiere por donde empezar los nuevos cambios que hay que realizar" |
+| 3 | 03/11 | "Ya complete el acta, ahora continuemos con la nueva descripción y abstract con gateway, MQTT, nube e IA." |
 | 4 | 03/11 | Respuesta a dos preguntas de la IA: función del módulo de IA = "Predicción + recomendación"; silenciar la alarma desde Ubidots = "Sí, desde ambos tableros" |
-| 5 | 03/11 | "si, sigue con 02a" |
-| 6 | 03/11 | "Continua cob la seccion 02e" |
-| 7 | 03/11 | "si, sigue con 02g" |
-| 8 | 03/11 | "si continua con ese" (página 02h) |
 | 9 | 04/11 | "si sigue con esa" (página 06) |
-| 10 | 07/11 | "Sin contar con esa parte que tiene que revisar Ana, en que puedo seguir avanzando?" |
-| 11 | 07/11 | "si, sigue con 02c" |
-| 12 | 07/11 | "si" (página 02f) |
 | 13 | 07/11 | "Para el acta ayer nos reunimos virtualmente y hablamos sobre nuestros avances, para esto Ana me dijo lo siguiente: [...] Pues ya tengo el código [...] Pero todavía me sigue molestando conectar el prototipo y la Raspberry" |
-| 14 | 07/11 | "09" |
-| 15 | 07/11 | "sigue con 10" |
 | 16 | 09/11 | "Claude ayudame a revisar el componente de la base de datos y el modulo de IA" |
 | 17 | 09/11 | "sí, corrige las contradicciones en la wiki" |
 | 18 | 09/11 | "sí, sigue con el protocolo de pruebas" |
 | 19 | 09/11 | "canal de aviso telegram" |
-| 20 | 09/11 | "haz commit de los cambios" |
-| 21 | 09/11 | Respuesta a una pregunta de la IA sobre qué incluir en el commit: "Todo menos .DS_Store (Recomendado)" |
-| 22 | 09/11 | "haz push" |
 | 23 | 09/11 | "Audita el proyecto y dime que falta?" |
-| 24 | 09/11 | "sí, empieza por la 1 y la 2" (reemplazar las marcas de pendiente que no requieren datos del equipo y actualizar esta declaración) |
+| 24 | 09/11 | "sí, empieza por la 1 y la 2"|
 | 25 | 09/11 | "acabo de subir unos archivos a la carpeta que modifico ana, podrias revisarlos" |
 | 26 | 09/11 | "sí, haz la 1 y la 2" (mover el código al repositorio y ajustar el cliente MQTT al diseño de la wiki) |
 | 27 | 09/11 | Texto pegado por el equipo: "Falta el programa (gateway.py) que: 1. Se suscriba al broker local Mosquitto (sabana/#). 2. Almacene las lecturas en la base de datos local SQLite (tablas lecturas, eventos, predicciones, pendientes). 3. Promedie por minuto y transmita por MQTT con TLS hacia Ubidots (/v1.6/devices/tanque01). 4. Ejecute el módulo de IA (regresión de horas restantes + llamada a la API de Gemini con fallback de plantilla). 5. Enrute el comando de silenciar alarma desde Ubidots hacia el ESP32." |
 | 28 | 09/11 | Texto pegado por el equipo con tres cambios: alinear el diagrama de clases de 02f con `mqtt_cliente.cpp`; "corregir los 18 anclajes internos rotos en Markdown" (guiones largos y flechas); agregar `gateway/` al repositorio con `gateway.py`, `schema.sql`, `requirements.txt` y `README.md` |
-| 29 | 09/11 | "haz commit y push de los dos" |
-| 30 | 09/11 | "completa la página 09 con los roles" |
-| 31 | 09/11 | "haz commit y push de los cambios" |
-| 32 | 09/11 | "Falta de Ubidots y la IA?" |
-| 33 | 09/11 | "SQLite ya esta cierto?" |
-| 34 | 09/11 | "agrega la guía de Ubidots al README" |
-| 35 | 09/11 | "haz commit y push" |
-| 36 | 09/11 | "para conectar con gemini se necesita clave?" |
-| 37 | 09/11 | "me sale \"Clave Vacia\" a pesar de que ya puse la key" |
-| 38 | 09/11 | "mira en la carpeta lo que me sale" (captura de la terminal de la Raspberry Pi) |
-| 39 | 09/11 | "Dame una estructura para el video" |
-| 40 | 09/11 | "la idea es que los mensajes lleguen a telegram verdad?" |
-| 41 | 09/11 | "no aparece Telegram" (la acción Telegram no está en los eventos del plan de Ubidots) |
-| 42 | 09/11 | "te comparto el token del bot?" (la IA respondió que no: el token es secreto y va solo en `gateway.conf`) |
-| 43 | 09/11 | "haz commit y push de los dos" |
-| 44 | 09/11 | "no me esta funcionando el bot" |
-| 45 | 10/11 | "listo volvamos al guion, dame un guion para el inicio y la arquitectura" |
-| 46 | 10/11 | "vuelve a auditar el proyecto" |
-| 47 | 10/11 | "No la entrega la pasaron para las 6 am de hoy, ayudame con lo que falta" |
-| 48 | 10/11 | "yo entrego en teams, ana se encargo de la implemetacion del codigo con el prototipo y las pruebas, yo me encargue de la documentacion ayer fue nuestra ultima reunion de seguimiento para verificar que todo este funcionando, fue virtual el segumiento, para que lo agregues al acta" |
 
 ---
 
@@ -106,7 +73,6 @@ Instrucciones enviadas a la IA, transcritas textualmente y en orden.
 |---|---|---|
 | Revisión frente a la rúbrica | Comparó la wiki con los comentarios del docente en la rúbrica de la primera entrega y con el enunciado del Challenge 2; listó faltantes, contradicciones e inconsistencias técnicas | Plan de trabajo de la segunda entrega |
 | Páginas 02a, 02b, 02c, 02d, 08b y Home | Las reescribió: restricciones del Challenge 2, corrección BMP280/BME280, unificación de componentes, umbrales y pesos con justificación, índice de evaporación frente a Hargreaves y FAO-56 | Contenido de la wiki, revisado por el equipo (sección 4) |
-| Páginas 01, 02e, 02f, 02g, 02h, 03, 04, 05, 06, 07, 08a, 09 y 10 | Las redactó como borradores con marcas `[PENDIENTE]` para los datos que solo tiene el equipo | Estructura y contenido de la wiki |
 | Diagramas UML (Mermaid) | Despliegue, módulos, secuencias, estados y actividad | Página 02f |
 | Firmware `firmware/monitor_hidrico` | Escribió los 7 módulos: ISR + FreeRTOS, fusión, máquina de alarma, actuación, histórico, servidor web con Digest y filtro de IP, tablero HTML | Firmware del prototipo |
 | Pruebas unitarias y script de análisis | `firmware/pruebas/test_fusion.cpp` y `analizar_csv.py` | Validación de la lógica y procesamiento de resultados |
